@@ -1,6 +1,6 @@
 # Utah operational growth readout
 
-State: measurement_operational_outcomes_incomplete. Snapshot: 2026-11-28.
+State: measurement_operational_outcomes_incomplete. Snapshot: 2026-11-29.
 
 Qualified leads, inspections, sold jobs and collected revenue: **not measured** by this search report.
 
@@ -13,17 +13,17 @@ Qualified leads, inspections, sold jobs and collected revenue: **not measured** 
 
 ## Query discovery — exact query/page diagnosis required
 
-- heber: roof repair heber city ut — 2674 impressions, 0 clicks, position 10.1; exact_query_page_diagnosis_ready.
-- heber: roofing heber city ut — 2288 impressions, 0 clicks, position 7.4; exact_query_page_diagnosis_ready.
-- heber: which roofing companies in heber city ut provide roof repair and replacement services? — 800 impressions, 0 clicks, position 4; exact_query_page_diagnosis_ready.
-- hail-service-area: roof repair midway ut — 2075 impressions, 0 clicks, position 6.4; exact_query_page_diagnosis_ready.
-- hail-service-area: roofing midway ut — 1740 impressions, 0 clicks, position 5.9; exact_query_page_diagnosis_ready.
-- davis-hail: which roofing companies in farmington ut handle roof repairs and replacements? — 340 impressions, 0 clicks, position 9.4; exact_query_page_diagnosis_ready.
+- heber: roof repair heber city ut — 2634 impressions, 0 clicks, position 10.2; exact_query_page_diagnosis_ready.
+- heber: roofing heber city ut — 2259 impressions, 0 clicks, position 7.6; exact_query_page_diagnosis_ready.
+- heber: which roofing companies in heber city ut provide roof repair and replacement services? — 826 impressions, 0 clicks, position 4; exact_query_page_diagnosis_ready.
+- hail-service-area: roof repair midway ut — 2047 impressions, 0 clicks, position 6.4; exact_query_page_diagnosis_ready.
+- hail-service-area: roofing midway ut — 1717 impressions, 0 clicks, position 6; exact_query_page_diagnosis_ready.
+- davis-hail: which roofing companies in farmington ut handle roof repairs and replacements? — 350 impressions, 0 clicks, position 9.6; exact_query_page_diagnosis_ready.
 
 ## Priority pages — rolling search window
 
-- slc: 1 clicks / 3837 impressions / position 19.9.
-- heber: 0 clicks / 1978 impressions / position 9.2.
+- slc: 1 clicks / 3906 impressions / position 20.1.
+- heber: 0 clicks / 2014 impressions / position 9.3.
 - midway: 0 clicks / 2 impressions / position 41.5.
 - hideout: 0 clicks / 5 impressions / position 5.6.
 - charleston: not measured or not returned.
