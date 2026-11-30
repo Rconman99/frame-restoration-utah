@@ -14,6 +14,7 @@
 
 import { execFileSync } from "node:child_process";
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 
 const MARKER = "<!-- overlap-check -->";
 const MAX_FILES_LISTED = 12;
@@ -86,7 +87,7 @@ export function render(thisPr, overlaps) {
 
   if (crossLane.length === 0) {
     lines.push(
-      `No other lane has an open pull request on the files this one changes (lane \`${thisPr.lane}\`, ${thisPr.files.length} files).`,
+      `No other lane has an open pull request on the files this one changes (lane \`${thisPr.lane}\`, ${thisPr.files.length} ${thisPr.files.length === 1 ? "file" : "files"}).`,
     );
   } else {
     lines.push(
@@ -202,4 +203,6 @@ function main() {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+// pathToFileURL, not a hand-built "file://" string: a checkout path with a
+// space would otherwise never match and the script would silently do nothing.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

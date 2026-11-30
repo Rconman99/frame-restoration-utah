@@ -126,6 +126,14 @@ test("render stays quiet when no other lane overlaps", () => {
   assert.match(body, /never blocks a merge/);
 });
 
+test("render counts files in the singular and plural correctly", () => {
+  assert.match(render(pr(500, { files: ["index.html"] }), []).body, /\(lane `claude`, 1 file\)/);
+  assert.match(
+    render(pr(500, { files: ["index.html", "404.html"] }), []).body,
+    /\(lane `claude`, 2 files\)/,
+  );
+});
+
 test("render names the owner and counts the cross-lane overlaps", () => {
   const mine = pr(500, { files: ["index.html", "package.json"] });
   const { body, crossLaneCount } = render(
