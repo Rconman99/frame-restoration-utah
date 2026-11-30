@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "decisionId": "frame-utah-slv-weekly-keep-revert-v1",
   "market": "utah-salt-lake-valley",
-  "asOf": "2026-11-23T09:15:54.833Z",
+  "asOf": "2026-11-30T09:16:00.514Z",
   "status": "active-insufficient-four-week-history",
   "publicMutationPerformed": false,
   "policy": {
@@ -15,7 +15,7 @@
   "sources": {
     "portfolio": {
       "file": "data/rank-tracker/SLV-18-CITY-GOAL-PORTFOLIO-2026-08-12.json",
-      "sha256": "c40ebd76b56d64e42daa9f9d36503aa3c4d923c2b42192ef961ba8e7582855e5"
+      "sha256": "26b115c5ec4cd91e0073030f83a5f6229f043f28c2ac181b92da4a4a56f6339b"
     },
     "saltLakeCityExperiment": {
       "file": "data/seo-experiments/utah-slc-entity-trust-correction-2026-08-12.json",
@@ -94,6 +94,10 @@
         {
           "file": "data/rank-tracker/2026-11-23.json",
           "sha256": "d50bb2917998d5261a63574562cd2e89cb9a358c80fb67496c84f1e43e14dc48"
+        },
+        {
+          "file": "data/rank-tracker/2026-11-30.json",
+          "sha256": "158ce60d21b4de4fc794c5a8123abc4fa3b4a9dc0c86ac7eb8297dd30d02d6ba"
         }
       ],
       "millcreek": [
@@ -160,6 +164,10 @@
         {
           "file": "data/rank-tracker/panels/millcreek/2026-11-23.json",
           "sha256": "fa75fa361683b3a3aa810111b6b9ef001034e9ddf1a3be751829448e9b6cfddd"
+        },
+        {
+          "file": "data/rank-tracker/panels/millcreek/2026-11-30.json",
+          "sha256": "7a79c6b4249124f2be926e4ecaf833acb79b4b8821077ff1bdb4508ea9f8488d"
         }
       ],
       "sandy": [
@@ -226,6 +234,10 @@
         {
           "file": "data/rank-tracker/panels/sandy/2026-11-23.json",
           "sha256": "c97f0d35112ed4c3130c9ebe6ebf31f90bf059f53ff6864ea9159fbd3b53429c"
+        },
+        {
+          "file": "data/rank-tracker/panels/sandy/2026-11-30.json",
+          "sha256": "17d210b1e1f4627cc6a682b6e44b99ba6c362462a1715fb1c7009bbe4d11cb0f"
         }
       ],
       "holladay": [
@@ -292,6 +304,10 @@
         {
           "file": "data/rank-tracker/panels/holladay/2026-11-23.json",
           "sha256": "067e815063ed1a83981bdaac698b9dedab836d7bba9de3916620d3e644dfb574"
+        },
+        {
+          "file": "data/rank-tracker/panels/holladay/2026-11-30.json",
+          "sha256": "46b73c8563fc9b2650cd13c7f42bb33941ef3a15f1edfdadd2e8c6382624f60f"
         }
       ],
       "cottonwood-heights": [
@@ -358,6 +374,10 @@
         {
           "file": "data/rank-tracker/panels/cottonwood-heights/2026-11-23.json",
           "sha256": "9afd6fe9763ea5b831842516bea7ff4b2ecddb71e530ad8b980ca4047ed8d2da"
+        },
+        {
+          "file": "data/rank-tracker/panels/cottonwood-heights/2026-11-30.json",
+          "sha256": "995eb0fbe780bfa1d304a08fdac4608a197ec3507eab9d415505d244cbe3fbb1"
         }
       ],
       "draper": [
@@ -424,6 +444,10 @@
         {
           "file": "data/rank-tracker/panels/draper/2026-11-23.json",
           "sha256": "76b34eec7d0376fc90da56e24de8f98e6894bd4a61345c6420b7416320606f29"
+        },
+        {
+          "file": "data/rank-tracker/panels/draper/2026-11-30.json",
+          "sha256": "61b0f0f65aa9a822744a39139e00beabbd546126ecf703adc980204fe9533ffe"
         }
       ],
       "bluffdale": [
@@ -511,8 +535,8 @@
     "protectedGoogleAiOverviewCitations": 1,
     "citiesAtSustainedGoal": 0
   },
-  "nextDecisionDate": "2026-11-30",
-  "nextAction": "Run the scheduled six-city core Google panel on 2026-11-30. Do not admit the 12 expansion cities to recurring paid measurement without explicit spend approval, and do not call a ranking keep/revert before comparable evidence exists.",
+  "nextDecisionDate": "2026-12-07",
+  "nextAction": "Run the scheduled six-city core Google panel on 2026-12-07. Do not admit the 12 expansion cities to recurring paid measurement without explicit spend approval, and do not call a ranking keep/revert before comparable evidence exists.",
   "cities": [
     {
       "city": "Salt Lake City",
@@ -520,9 +544,9 @@
       "cohort": "core-measured",
       "panelId": "utah-salt-lake-city-google-v1",
       "page": "locations/salt-lake-city.html",
-      "latestObservedAt": "2026-11-23T09:15:54.833Z",
-      "rawDatedGoogleReports": 17,
-      "comparableWeeklyGooglePanels": 16,
+      "latestObservedAt": "2026-11-30T09:16:00.514Z",
+      "rawDatedGoogleReports": 18,
+      "comparableWeeklyGooglePanels": 17,
       "consumerAiState": "configured-scheduled-unmeasured-invalid-provider-credential",
       "consumerAi": {
         "comparableWeeklyPanels": 0,
@@ -539,7 +563,7 @@
         "allFourOrganicNumberOneStreak": 0,
         "allFourExactCidMapsNumberOneStreak": 0,
         "allObservedAiOverviewsCitedStreak": 0,
-        "intendedPageSelectionStreak": 16,
+        "intendedPageSelectionStreak": 17,
         "consumerAiCompleteStreak": 0,
         "sameWindowCompleteStreak": 0,
         "integrityGreen": true,
@@ -555,7 +579,7 @@
           "verdict": "hold",
           "reason": "The calendar and panel-count gates have passed, but the running contract remains confounded and requires a fresh same-window consumer-AI reading before attribution.",
           "activeExperiment": "utah-slc-entity-trust-correction-2026-08-12",
-          "postDeploymentGooglePanels": 16,
+          "postDeploymentGooglePanels": 17,
           "requiredGooglePanels": 4,
           "earliestEvaluationAt": "2026-09-09T04:40:58.000Z",
           "calendarGatePassedAtLatestPanel": true,
@@ -631,9 +655,9 @@
       "cohort": "core-measured",
       "panelId": "utah-millcreek-google-v1",
       "page": "locations/millcreek.html",
-      "latestObservedAt": "2026-11-23T09:15:54.833Z",
-      "rawDatedGoogleReports": 16,
-      "comparableWeeklyGooglePanels": 16,
+      "latestObservedAt": "2026-11-30T09:16:00.514Z",
+      "rawDatedGoogleReports": 17,
+      "comparableWeeklyGooglePanels": 17,
       "consumerAiState": "configured-scheduled-unmeasured-invalid-provider-credential",
       "consumerAi": {
         "comparableWeeklyPanels": 0,
@@ -650,7 +674,7 @@
         "allFourOrganicNumberOneStreak": 0,
         "allFourExactCidMapsNumberOneStreak": 0,
         "allObservedAiOverviewsCitedStreak": 0,
-        "intendedPageSelectionStreak": 16,
+        "intendedPageSelectionStreak": 17,
         "consumerAiCompleteStreak": 0,
         "sameWindowCompleteStreak": 0,
         "integrityGreen": false,
@@ -666,7 +690,7 @@
           "verdict": "hold",
           "reason": "No isolated ranking experiment is running; additional observations do not create a keep/revert decision by themselves.",
           "activeExperiment": null,
-          "observedGooglePanels": 16,
+          "observedGooglePanels": 17,
           "requiredGooglePanels": 4
         }
       },
@@ -677,7 +701,7 @@
           "current": {
             "organicRank": null,
             "exactCidMapRank": null,
-            "aiOverviewPresent": false,
+            "aiOverviewPresent": true,
             "aiOverviewCited": false,
             "rankingUrl": null
           },
@@ -735,9 +759,9 @@
       "cohort": "core-measured",
       "panelId": "utah-sandy-google-v1",
       "page": "locations/sandy.html",
-      "latestObservedAt": "2026-11-23T09:15:54.833Z",
-      "rawDatedGoogleReports": 16,
-      "comparableWeeklyGooglePanels": 16,
+      "latestObservedAt": "2026-11-30T09:16:00.514Z",
+      "rawDatedGoogleReports": 17,
+      "comparableWeeklyGooglePanels": 17,
       "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
       "consumerAi": {
         "comparableWeeklyPanels": 0,
@@ -754,7 +778,7 @@
         "allFourOrganicNumberOneStreak": 0,
         "allFourExactCidMapsNumberOneStreak": 0,
         "allObservedAiOverviewsCitedStreak": 0,
-        "intendedPageSelectionStreak": 16,
+        "intendedPageSelectionStreak": 17,
         "consumerAiCompleteStreak": 0,
         "sameWindowCompleteStreak": 0,
         "integrityGreen": false,
@@ -770,7 +794,7 @@
           "verdict": "hold",
           "reason": "No isolated ranking experiment is running; additional observations do not create a keep/revert decision by themselves.",
           "activeExperiment": null,
-          "observedGooglePanels": 16,
+          "observedGooglePanels": 17,
           "requiredGooglePanels": 4
         }
       },
@@ -839,9 +863,9 @@
       "cohort": "core-measured",
       "panelId": "utah-holladay-google-v1",
       "page": "locations/holladay.html",
-      "latestObservedAt": "2026-11-23T09:15:54.833Z",
-      "rawDatedGoogleReports": 16,
-      "comparableWeeklyGooglePanels": 16,
+      "latestObservedAt": "2026-11-30T09:16:00.514Z",
+      "rawDatedGoogleReports": 17,
+      "comparableWeeklyGooglePanels": 17,
       "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
       "consumerAi": {
         "comparableWeeklyPanels": 0,
@@ -858,7 +882,7 @@
         "allFourOrganicNumberOneStreak": 0,
         "allFourExactCidMapsNumberOneStreak": 0,
         "allObservedAiOverviewsCitedStreak": 0,
-        "intendedPageSelectionStreak": 4,
+        "intendedPageSelectionStreak": 5,
         "consumerAiCompleteStreak": 0,
         "sameWindowCompleteStreak": 0,
         "integrityGreen": false,
@@ -874,7 +898,7 @@
           "verdict": "hold",
           "reason": "No isolated ranking experiment is running; additional observations do not create a keep/revert decision by themselves.",
           "activeExperiment": null,
-          "observedGooglePanels": 16,
+          "observedGooglePanels": 17,
           "requiredGooglePanels": 4
         }
       },
@@ -885,7 +909,7 @@
           "current": {
             "organicRank": null,
             "exactCidMapRank": null,
-            "aiOverviewPresent": true,
+            "aiOverviewPresent": false,
             "aiOverviewCited": false,
             "rankingUrl": null
           },
@@ -927,7 +951,7 @@
           "current": {
             "organicRank": null,
             "exactCidMapRank": null,
-            "aiOverviewPresent": false,
+            "aiOverviewPresent": true,
             "aiOverviewCited": false,
             "rankingUrl": null
           },
@@ -943,9 +967,9 @@
       "cohort": "core-measured",
       "panelId": "utah-cottonwood-heights-google-v1",
       "page": "locations/cottonwood-heights.html",
-      "latestObservedAt": "2026-11-23T09:15:54.833Z",
-      "rawDatedGoogleReports": 16,
-      "comparableWeeklyGooglePanels": 16,
+      "latestObservedAt": "2026-11-30T09:16:00.514Z",
+      "rawDatedGoogleReports": 17,
+      "comparableWeeklyGooglePanels": 17,
       "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
       "consumerAi": {
         "comparableWeeklyPanels": 0,
@@ -962,7 +986,7 @@
         "allFourOrganicNumberOneStreak": 0,
         "allFourExactCidMapsNumberOneStreak": 0,
         "allObservedAiOverviewsCitedStreak": 0,
-        "intendedPageSelectionStreak": 16,
+        "intendedPageSelectionStreak": 17,
         "consumerAiCompleteStreak": 0,
         "sameWindowCompleteStreak": 0,
         "integrityGreen": false,
@@ -978,7 +1002,7 @@
           "verdict": "hold",
           "reason": "No isolated ranking experiment is running; additional observations do not create a keep/revert decision by themselves.",
           "activeExperiment": null,
-          "observedGooglePanels": 16,
+          "observedGooglePanels": 17,
           "requiredGooglePanels": 4
         }
       },
@@ -1047,9 +1071,9 @@
       "cohort": "core-measured",
       "panelId": "utah-draper-google-v1",
       "page": "locations/draper.html",
-      "latestObservedAt": "2026-11-23T09:15:54.833Z",
-      "rawDatedGoogleReports": 16,
-      "comparableWeeklyGooglePanels": 16,
+      "latestObservedAt": "2026-11-30T09:16:00.514Z",
+      "rawDatedGoogleReports": 17,
+      "comparableWeeklyGooglePanels": 17,
       "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
       "consumerAi": {
         "comparableWeeklyPanels": 0,
@@ -1066,7 +1090,7 @@
         "allFourOrganicNumberOneStreak": 0,
         "allFourExactCidMapsNumberOneStreak": 0,
         "allObservedAiOverviewsCitedStreak": 0,
-        "intendedPageSelectionStreak": 16,
+        "intendedPageSelectionStreak": 17,
         "consumerAiCompleteStreak": 0,
         "sameWindowCompleteStreak": 0,
         "integrityGreen": false,
@@ -1082,7 +1106,7 @@
           "verdict": "hold",
           "reason": "No isolated ranking experiment is running; additional observations do not create a keep/revert decision by themselves.",
           "activeExperiment": null,
-          "observedGooglePanels": 16,
+          "observedGooglePanels": 17,
           "requiredGooglePanels": 4
         }
       },
@@ -1121,7 +1145,7 @@
           "current": {
             "organicRank": null,
             "exactCidMapRank": null,
-            "aiOverviewPresent": false,
+            "aiOverviewPresent": true,
             "aiOverviewCited": false,
             "rankingUrl": null
           },

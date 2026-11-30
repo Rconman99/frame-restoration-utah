@@ -80,15 +80,15 @@
   "sources": {
     "portfolio": {
       "file": "data/rank-tracker/SLV-18-CITY-GOAL-PORTFOLIO-2026-08-12.json",
-      "sha256": "c40ebd76b56d64e42daa9f9d36503aa3c4d923c2b42192ef961ba8e7582855e5"
+      "sha256": "26b115c5ec4cd91e0073030f83a5f6229f043f28c2ac181b92da4a4a56f6339b"
     },
     "weeklyDecisions": {
       "file": "data/rank-tracker/SLV-WEEKLY-DECISIONS-2026-08-12.json",
-      "sha256": "80735d183fe8256405d7e43e477d3b9dbf6dde549f1146b5af8ad698678e098f"
+      "sha256": "4da79239c6bf23c3cc10cfa032e35ddde70467b860036d7cbec2aef64e20dab5"
     },
     "gscAttribution": {
       "file": "data/rank-tracker/SLV-GSC-URL-ATTRIBUTION-LATEST.json",
-      "sha256": "1bd00173087c81624118ec02abc2a6c03ffe1cbfab861890b8012f6709e78314"
+      "sha256": "f68e96af9108a95d05de0111ebdea851e49c30a5c16ff73e07387cedfdd492f0"
     },
     "gscSplitUrlDiagnosis": {
       "file": "data/rank-tracker/SLV-GSC-SPLIT-URL-DIAGNOSIS-2026-08-12.json",
@@ -96,19 +96,19 @@
     },
     "displacement": {
       "file": "data/rank-tracker/SLV-COMPETITOR-DISPLACEMENT-2026-08-12.json",
-      "sha256": "561fce36ca6f41402b6c43ebd0bf327334f7f5e2357952174dbf0a6356513ccd"
+      "sha256": "a9985d6485d6c7e1db1f100c2c5d73a8c9c60c1263a04f04dc4d11e94110a4bb"
     },
     "entityHealth": {
       "file": "data/rank-tracker/SLV-ENTITY-HEALTH-2026-08-12.json",
-      "sha256": "dc42e3b2c80319f5171cdfb2cfe95de5eaffdba60f8636ce4e0fd0034fd50ba4"
+      "sha256": "e4be16dd1d570f5b421686232192cc720e309c28dc9a0bd348f7882d08379585"
     },
     "mapsReadiness": {
       "file": "data/rank-tracker/SLV-MAPS-READINESS-2026-08-12.json",
-      "sha256": "53a75d29819d7d50c8d4f0018d86adb7c99bc8b2cc78a212b3d8c6d3c2ea9f50"
+      "sha256": "82f1a508445dc49f8a6b851e4c4856bab0cca654be46f62d904818fc0c86e899"
     },
     "expansionArchitecture": {
       "file": "data/rank-tracker/SLV-EXPANSION-ARCHITECTURE-2026-08-12.json",
-      "sha256": "5ac7a08e338f6239c76725865b950234281f8c45f8add450399a492256fd0177"
+      "sha256": "42d13b1be0fcb966106d02848d75c5a0356d2f03b584c33025d880fef6fb0034"
     },
     "corePriority": {
       "file": "data/rank-tracker/SLV-PRIORITY-2026-08-12.json",
@@ -240,7 +240,7 @@
       "lane": "observe-time-gated-slc-experiment",
       "decision": "Monitor",
       "evidenceFeatures": {
-        "observedAt": "2026-11-23T09:15:54.833Z",
+        "observedAt": "2026-11-30T09:16:00.514Z",
         "organicRanks": [
           null,
           null,
@@ -251,17 +251,17 @@
         "measuredMeanOrganicRank": null,
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
-        "mapsPacksPresent": 3,
+        "mapsPacksPresent": 4,
         "mapsReadinessLane": "exact-cid-review-and-owner-profile-audit",
         "dominantMapsDisplacer": {
           "name": "Shingle Pro Roofing",
           "cid": "9926634112120129216",
           "domain": "shingleproroofing.com",
           "appearances": 3,
-          "numberOneQueries": 1,
+          "numberOneQueries": 3,
           "bestRank": 1,
           "keywords": [
-            "roof repair salt lake city",
+            "roofing contractor salt lake city",
             "roof replacement salt lake city",
             "roofer salt lake city"
           ]
@@ -284,7 +284,7 @@
         "architectureState": "not-separately-diagnosed",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-scheduled-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 16,
+        "comparableWeeklyGooglePanels": 17,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
@@ -344,7 +344,7 @@
       "lane": "owner-gated-verified-identity-and-integrity-cleanup",
       "decision": "Request input",
       "evidenceFeatures": {
-        "observedAt": "2026-11-23T09:15:54.833Z",
+        "observedAt": "2026-11-30T09:16:00.514Z",
         "organicRanks": [
           null,
           null,
@@ -358,11 +358,11 @@
         "mapsPacksPresent": 4,
         "mapsReadinessLane": "owner-gated-page-identity-correction",
         "dominantMapsDisplacer": {
-          "name": "RoofTek",
-          "cid": "2008385778269964311",
-          "domain": null,
+          "name": "Whitaker Roofing Services",
+          "cid": "11316815627233980109",
+          "domain": "whitakerroofing.com",
           "appearances": 4,
-          "numberOneQueries": 2,
+          "numberOneQueries": 4,
           "bestRank": 1,
           "keywords": [
             "roofing contractor millcreek",
@@ -371,7 +371,7 @@
             "roofer millcreek"
           ]
         },
-        "googleAiOverviewsPresent": 2,
+        "googleAiOverviewsPresent": 3,
         "googleAiOverviewOwnedQueries": [],
         "protectedOrganicNumberOneQueries": [],
         "intendedPageSelectedForEveryMeasuredRank": true,
@@ -386,7 +386,7 @@
         "architectureState": "not-evidenced",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-scheduled-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 16,
+        "comparableWeeklyGooglePanels": 17,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
@@ -658,7 +658,7 @@
       "lane": "owner-gated-core-integrity-then-single-variable-intent-test",
       "decision": "Request input",
       "evidenceFeatures": {
-        "observedAt": "2026-11-23T09:15:54.833Z",
+        "observedAt": "2026-11-30T09:16:00.514Z",
         "organicRanks": [
           null,
           null,
@@ -676,7 +676,7 @@
           "cid": "5187111774548334344",
           "domain": "roofingcenter.com",
           "appearances": 4,
-          "numberOneQueries": 4,
+          "numberOneQueries": 3,
           "bestRank": 1,
           "keywords": [
             "roofing contractor sandy",
@@ -700,7 +700,7 @@
         "architectureState": "not-evidenced",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 16,
+        "comparableWeeklyGooglePanels": 17,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
@@ -763,7 +763,7 @@
       "lane": "diagnose-url-consolidation-before-intent-change",
       "decision": "Monitor",
       "evidenceFeatures": {
-        "observedAt": "2026-11-23T09:15:54.833Z",
+        "observedAt": "2026-11-30T09:16:00.514Z",
         "organicRanks": [
           null,
           null,
@@ -777,11 +777,11 @@
         "mapsPacksPresent": 4,
         "mapsReadinessLane": "service-area-proof-before-exact-cid-planning",
         "dominantMapsDisplacer": {
-          "name": "Utah Roofing Pros",
-          "cid": "4118570990011609504",
-          "domain": "utahroofingpros.com",
+          "name": "True North Roofing",
+          "cid": "5387650211366766810",
+          "domain": "truenorthroof.com",
           "appearances": 4,
-          "numberOneQueries": 3,
+          "numberOneQueries": 2,
           "bestRank": 1,
           "keywords": [
             "roofing contractor holladay",
@@ -809,7 +809,7 @@
         "architectureState": "not-evidenced",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 16,
+        "comparableWeeklyGooglePanels": 17,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
@@ -872,7 +872,7 @@
       "lane": "diagnose-url-consolidation-before-intent-change",
       "decision": "Monitor",
       "evidenceFeatures": {
-        "observedAt": "2026-11-23T09:15:54.833Z",
+        "observedAt": "2026-11-30T09:16:00.514Z",
         "organicRanks": [
           null,
           null,
@@ -916,7 +916,7 @@
         "architectureState": "not-evidenced",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 16,
+        "comparableWeeklyGooglePanels": 17,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
@@ -1812,7 +1812,7 @@
       "lane": "owner-gated-core-integrity-then-single-variable-intent-test",
       "decision": "Request input",
       "evidenceFeatures": {
-        "observedAt": "2026-11-23T09:15:54.833Z",
+        "observedAt": "2026-11-30T09:16:00.514Z",
         "organicRanks": [
           null,
           null,
@@ -1830,7 +1830,7 @@
           "cid": "15206834657984643450",
           "domain": "prideroofing.net",
           "appearances": 4,
-          "numberOneQueries": 4,
+          "numberOneQueries": 3,
           "bestRank": 1,
           "keywords": [
             "roofing contractor draper",
@@ -1839,7 +1839,7 @@
             "roofer draper"
           ]
         },
-        "googleAiOverviewsPresent": 3,
+        "googleAiOverviewsPresent": 4,
         "googleAiOverviewOwnedQueries": [],
         "protectedOrganicNumberOneQueries": [],
         "intendedPageSelectedForEveryMeasuredRank": true,
@@ -1854,7 +1854,7 @@
         "architectureState": "not-evidenced",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 16,
+        "comparableWeeklyGooglePanels": 17,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
