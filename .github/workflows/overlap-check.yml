@@ -1,0 +1,69 @@
+name: Overlap check
+
+# Several AI lanes open pull requests in this repository and cannot see each
+# other. This lists the other open pull requests that change the same files as
+# the one under test, names who owns those files (earliest open PR, unless it
+# has been idle for a week), writes a job summary, warns when a different lane
+# overlaps, and keeps one comment on the pull request up to date.
+#
+# ADVISORY ONLY. The job carries continue-on-error, so it never fails and never
+# blocks a merge. Protocol: agentic-context-hub/ACTIVE-LANES.md.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+
+# One run per pull request; an amended push supersedes the run it replaced.
+concurrency:
+  group: overlap-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  overlap:
+    name: Other lanes on the same files (advisory)
+    # Plain ubuntu-latest on purpose, NOT the FRAME_CI_RUNNER variable the rest
+    # of this repository routes through. Utah has no Mac-runner hardening, and
+    # this is the one job here that holds a write token (pull-requests: write,
+    # for the comment), so it must never be schedulable onto a self-hosted
+    # machine.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Advisory: a failure here is never a reason to hold a merge.
+    continue-on-error: true
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      # Base commit only, and only the two files the check needs. The script
+      # that runs is the one already on main, never the pull request's copy:
+      # pull-request-controlled code must not run with a write token.
+      - name: Check out the base commit's checker only
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts
+            .github/overlap-shared-files.txt
+          sparse-checkout-cone-mode: false
+
+      - name: Skip when the checker is not on the base commit yet
+        id: present
+        run: |
+          set -euo pipefail
+          if [ -f .github/scripts/overlap-check.mjs ]; then
+            echo "present=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=no" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Overlap check::The checker is not on this pull request's base commit yet, so there is nothing to run. It starts working for pull requests opened after this merges."
+          fi
+
+      - name: List other open pull requests on the same files
+        if: steps.present.outputs.present == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: node .github/scripts/overlap-check.mjs "$GITHUB_REPOSITORY" "$PR_NUMBER"

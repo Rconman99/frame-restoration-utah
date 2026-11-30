@@ -32,6 +32,12 @@ name: hook-guards
 #                   20261027230000 is applied with its history row missing. The
 #                   stub-driven suite discards that SQL, so without this job it
 #                   is never executed anywhere.
+#   overlap-check   the pure functions behind .github/scripts/overlap-check.mjs
+#                   (lane parsing, the shared-file list, ownership and staleness,
+#                   the rendered comment) still behave. Fixtures only — no
+#                   network and no `gh` call. The overlap check itself is
+#                   advisory, but this test of it is blocking, so a wrong
+#                   ownership verdict cannot ship unnoticed.
 #   lead-migration-rollback
 #                   the rollback SQL printed in
 #                   docs/runbooks/utah-lead-migrations.md really does leave the
@@ -63,6 +69,9 @@ on:
       - "supabase/migrations/20260401000004_baseline_phone_clicks.sql"
       - "supabase/migrations/20260510_add_attribution_columns.sql"
       - "docs/runbooks/utah-lead-migrations.md"
+      - ".github/scripts/overlap-check.mjs"
+      - ".github/scripts/overlap-check.test.mjs"
+      - ".github/overlap-shared-files.txt"
       - "index.html"
       - "404.html"
       - "review.html"
@@ -117,6 +126,16 @@ jobs:
         with:
           node-version: 22
       - run: npm run test:no-prices-blog
+  overlap-check:
+    name: Overlap check pure functions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 22
+      - run: npm run test:overlap-check
   lead-migration-runner:
     name: Lead migration runner fails closed on every gate
     runs-on: ubuntu-latest
