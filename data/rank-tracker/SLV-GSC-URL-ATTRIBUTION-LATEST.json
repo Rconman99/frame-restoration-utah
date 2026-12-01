@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "ledgerId": "frame-utah-slv-18-city-gsc-url-attribution-v1",
   "market": "utah-salt-lake-valley",
-  "asOfSnapshotDate": "2026-11-30",
-  "latestSeoSnapshotDate": "2026-11-30",
+  "asOfSnapshotDate": "2026-12-01",
+  "latestSeoSnapshotDate": "2026-12-01",
   "measurementFreshness": "latest-snapshot-measured",
   "status": "complete-targeted-request-evidence",
   "publicMutationPerformed": false,
   "evidenceWindow": {
-    "startDate": "2026-10-31",
-    "endDate": "2026-11-27"
+    "startDate": "2026-11-01",
+    "endDate": "2026-11-28"
   },
   "measurementContract": {
     "workflowTargetQueries": 72,
@@ -32,12 +32,12 @@
       "sha256": "272b73505c7100ba3002fbc2f47bd04463f37759966ad689d76e334871576195"
     },
     "gscSnapshot": {
-      "file": "data/seo/snapshots/2026-11-30.json",
-      "sha256": "8209eca9cc533da3e81af9328896aad8faf4c19ff6b930b94f794bf131acefbc"
+      "file": "data/seo/snapshots/2026-12-01.json",
+      "sha256": "879990233c37edb98477aa00dfcdce03fc769cc938c50b4e882754a83199a8af"
     },
     "latestSeoSnapshot": {
-      "file": "data/seo/snapshots/2026-11-30.json",
-      "sha256": "8209eca9cc533da3e81af9328896aad8faf4c19ff6b930b94f794bf131acefbc"
+      "file": "data/seo/snapshots/2026-12-01.json",
+      "sha256": "879990233c37edb98477aa00dfcdce03fc769cc938c50b4e882754a83199a8af"
     }
   },
   "policy": {
@@ -51,9 +51,9 @@
     "fixedQueries": 72,
     "requestedQueries": 72,
     "queriesWithRows": 36,
-    "exactRows": 44,
-    "intendedUrlOnlyQueries": 30,
-    "multiUrlIncludingIntendedQueries": 5,
+    "exactRows": 45,
+    "intendedUrlOnlyQueries": 29,
+    "multiUrlIncludingIntendedQueries": 6,
     "alternateUrlOnlyQueries": 1,
     "requestedNoRowQueries": 36,
     "unrequestedQueries": 0,
@@ -320,8 +320,8 @@
                 "https://www.framerestorationutah.com/locations/salt-lake-city"
               ],
               "clicks": 0,
-              "impressions": 940,
-              "position": 23.2,
+              "impressions": 948,
+              "position": 23.4,
               "intended": true
             },
             {
@@ -330,8 +330,8 @@
                 "https://www.framerestorationutah.com/locations/salt-lake-city/roof-replacement"
               ],
               "clicks": 0,
-              "impressions": 52,
-              "position": 19,
+              "impressions": 53,
+              "position": 18.8,
               "intended": false
             },
             {
@@ -363,8 +363,8 @@
                 "https://www.framerestorationutah.com/locations/salt-lake-city"
               ],
               "clicks": 0,
-              "impressions": 190,
-              "position": 21.5,
+              "impressions": 191,
+              "position": 22.1,
               "intended": true
             },
             {
@@ -406,8 +406,8 @@
                 "https://www.framerestorationutah.com/locations/salt-lake-city"
               ],
               "clicks": 0,
-              "impressions": 14,
-              "position": 42.9,
+              "impressions": 15,
+              "position": 43.3,
               "intended": true
             }
           ],
@@ -594,8 +594,8 @@
                 "https://www.framerestorationutah.com/locations/sandy"
               ],
               "clicks": 0,
-              "impressions": 45,
-              "position": 25.3,
+              "impressions": 46,
+              "position": 27.4,
               "intended": true
             }
           ],
@@ -652,7 +652,7 @@
         "fixedQueries": 4,
         "requestedQueries": 4,
         "returnedQueries": 4,
-        "exactRows": 7
+        "exactRows": 8
       },
       "protectedFootholds": {
         "organicNumberOneQueries": [],
@@ -681,8 +681,8 @@
                 "https://www.framerestorationutah.com/locations/holladay"
               ],
               "clicks": 0,
-              "impressions": 14,
-              "position": 12.5,
+              "impressions": 13,
+              "position": 13.1,
               "intended": true
             },
             {
@@ -702,7 +702,7 @@
           "queryId": "holladay-roof-repair",
           "keyword": "roof repair holladay",
           "requested": true,
-          "state": "intended-url-only",
+          "state": "multi-url-including-intended",
           "intendedCanonical": "https://www.framerestorationutah.com/locations/holladay",
           "intendedPageObserved": true,
           "highestImpressionUrl": "framerestorationutah.com/locations/holladay",
@@ -717,9 +717,19 @@
               "impressions": 6,
               "position": 11.5,
               "intended": true
+            },
+            {
+              "normalizedUrl": "framerestorationutah.com/blog/holladay/roof-replacement-holladay-utah",
+              "urlVariants": [
+                "https://www.framerestorationutah.com/blog/holladay/roof-replacement-holladay-utah"
+              ],
+              "clicks": 0,
+              "impressions": 1,
+              "position": 19,
+              "intended": false
             }
           ],
-          "interpretation": "Only the intended city hub appears in the exact query-to-page rows; preserve that route and canonical."
+          "interpretation": "The intended hub and at least one other Frame URL appear in the 28-day window; diagnose timing, redirects, canonicals, and intent before any architecture change."
         },
         {
           "queryId": "holladay-roof-replacement",
@@ -980,8 +990,8 @@
                 "https://www.framerestorationutah.com/locations/draper"
               ],
               "clicks": 0,
-              "impressions": 45,
-              "position": 18.8,
+              "impressions": 46,
+              "position": 18.6,
               "intended": true
             }
           ],
@@ -1004,7 +1014,7 @@
               ],
               "clicks": 0,
               "impressions": 54,
-              "position": 17.8,
+              "position": 17.7,
               "intended": true
             }
           ],
@@ -1159,8 +1169,8 @@
                 "https://www.framerestorationutah.com/locations/herriman"
               ],
               "clicks": 0,
-              "impressions": 37,
-              "position": 23.8,
+              "impressions": 38,
+              "position": 23.7,
               "intended": true
             }
           ],
@@ -1182,8 +1192,8 @@
                 "https://www.framerestorationutah.com/locations/herriman"
               ],
               "clicks": 0,
-              "impressions": 56,
-              "position": 16.3,
+              "impressions": 58,
+              "position": 16.4,
               "intended": true
             }
           ],
@@ -1490,7 +1500,7 @@
                 "https://www.framerestorationutah.com/locations/murray"
               ],
               "clicks": 0,
-              "impressions": 33,
+              "impressions": 35,
               "position": 17.6,
               "intended": true
             }
@@ -1646,7 +1656,7 @@
                 "https://www.framerestorationutah.com/locations/south-jordan"
               ],
               "clicks": 0,
-              "impressions": 17,
+              "impressions": 16,
               "position": 26.4,
               "intended": true
             }
@@ -1669,8 +1679,8 @@
                 "https://www.framerestorationutah.com/locations/south-jordan"
               ],
               "clicks": 0,
-              "impressions": 6,
-              "position": 18.7,
+              "impressions": 7,
+              "position": 18.6,
               "intended": true
             }
           ],
@@ -1898,8 +1908,8 @@
                 "https://www.framerestorationutah.com/locations/west-jordan"
               ],
               "clicks": 0,
-              "impressions": 79,
-              "position": 26,
+              "impressions": 84,
+              "position": 25.7,
               "intended": true
             }
           ],
@@ -1921,8 +1931,8 @@
                 "https://www.framerestorationutah.com/locations/west-jordan"
               ],
               "clicks": 0,
-              "impressions": 49,
-              "position": 20,
+              "impressions": 50,
+              "position": 19.9,
               "intended": true
             }
           ],
@@ -1944,7 +1954,7 @@
                 "https://www.framerestorationutah.com/locations/west-jordan"
               ],
               "clicks": 0,
-              "impressions": 67,
+              "impressions": 66,
               "position": 18.6,
               "intended": true
             }

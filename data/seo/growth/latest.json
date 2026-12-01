@@ -1,8 +1,8 @@
 {
   "artifact": "frame-utah-growth-operations",
   "version": 1,
-  "generatedAt": "2026-11-30T12:43:17.491Z",
-  "snapshotDate": "2026-11-30",
+  "generatedAt": "2026-12-01T12:52:35.955Z",
+  "snapshotDate": "2026-12-01",
   "sourceAgeHours": 0,
   "state": "measurement_operational_outcomes_incomplete",
   "northStar": "qualified_organic_leads",
@@ -16,8 +16,8 @@
     "nextAction": "Reconcile existing lead source/city/page attribution with owner-confirmed CRM outcomes through the approved read-only lane; do not infer jobs from clicks or change CRM truth."
   },
   "searchWindow": {
-    "startDate": "2026-10-31",
-    "endDate": "2026-11-27"
+    "startDate": "2026-11-01",
+    "endDate": "2026-11-28"
   },
   "blockers": [],
   "crawlErrors": [],
@@ -29,8 +29,8 @@
       "state": "observed_rolling_window",
       "metrics": {
         "clicks": 1,
-        "impressions": 4017,
-        "averagePosition": 20.2
+        "impressions": 4142,
+        "averagePosition": 20.3
       }
     },
     {
@@ -39,8 +39,8 @@
       "state": "observed_rolling_window",
       "metrics": {
         "clicks": 0,
-        "impressions": 2076,
-        "averagePosition": 9.3
+        "impressions": 2110,
+        "averagePosition": 9.2
       }
     },
     {
@@ -87,8 +87,8 @@
       "region": "slc",
       "query": "in salt lake city, ut, who replaces roofs after storm damage?",
       "clicks": 0,
-      "impressions": 34,
-      "averagePosition": 4.9,
+      "impressions": 35,
+      "averagePosition": 4.8,
       "state": "exact_query_page_diagnosis_ready",
       "nextAction": "Obtain an exact query + intended-page baseline; check current URL selection and running experiments before drafting one isolated change.",
       "limitation": "Query-level discovery only: these metrics are not a page baseline, lead count or revenue estimate."
@@ -97,7 +97,7 @@
       "region": "heber",
       "query": "roof repair heber city ut",
       "clicks": 0,
-      "impressions": 2639,
+      "impressions": 2640,
       "averagePosition": 10.4,
       "state": "exact_query_page_diagnosis_ready",
       "nextAction": "Obtain an exact query + intended-page baseline; check current URL selection and running experiments before drafting one isolated change.",
@@ -107,8 +107,8 @@
       "region": "heber",
       "query": "roofing heber city ut",
       "clicks": 0,
-      "impressions": 2244,
-      "averagePosition": 7.8,
+      "impressions": 2259,
+      "averagePosition": 7.9,
       "state": "exact_query_page_diagnosis_ready",
       "nextAction": "Obtain an exact query + intended-page baseline; check current URL selection and running experiments before drafting one isolated change.",
       "limitation": "Query-level discovery only: these metrics are not a page baseline, lead count or revenue estimate."
@@ -117,7 +117,7 @@
       "region": "heber",
       "query": "which roofing companies in heber city ut provide roof repair and replacement services?",
       "clicks": 0,
-      "impressions": 857,
+      "impressions": 868,
       "averagePosition": 4,
       "state": "exact_query_page_diagnosis_ready",
       "nextAction": "Obtain an exact query + intended-page baseline; check current URL selection and running experiments before drafting one isolated change.",
@@ -127,8 +127,8 @@
       "region": "hail-service-area",
       "query": "roof repair midway ut",
       "clicks": 0,
-      "impressions": 2006,
-      "averagePosition": 6.4,
+      "impressions": 2009,
+      "averagePosition": 6.3,
       "state": "exact_query_page_diagnosis_ready",
       "nextAction": "Obtain an exact query + intended-page baseline; check current URL selection and running experiments before drafting one isolated change.",
       "limitation": "Query-level discovery only: these metrics are not a page baseline, lead count or revenue estimate."
@@ -137,8 +137,18 @@
       "region": "hail-service-area",
       "query": "roofing midway ut",
       "clicks": 0,
-      "impressions": 1701,
-      "averagePosition": 6.1,
+      "impressions": 1699,
+      "averagePosition": 6.2,
+      "state": "exact_query_page_diagnosis_ready",
+      "nextAction": "Obtain an exact query + intended-page baseline; check current URL selection and running experiments before drafting one isolated change.",
+      "limitation": "Query-level discovery only: these metrics are not a page baseline, lead count or revenue estimate."
+    },
+    {
+      "region": "hail-service-area",
+      "query": "which roofing companies in midway ut provide roof repair and replacement?",
+      "clicks": 0,
+      "impressions": 793,
+      "averagePosition": 4.1,
       "state": "exact_query_page_diagnosis_ready",
       "nextAction": "Obtain an exact query + intended-page baseline; check current URL selection and running experiments before drafting one isolated change.",
       "limitation": "Query-level discovery only: these metrics are not a page baseline, lead count or revenue estimate."
@@ -147,8 +157,8 @@
       "region": "davis-hail",
       "query": "which roofing companies in farmington ut handle roof repairs and replacements?",
       "clicks": 0,
-      "impressions": 362,
-      "averagePosition": 9.7,
+      "impressions": 370,
+      "averagePosition": 9.8,
       "state": "exact_query_page_diagnosis_ready",
       "nextAction": "Obtain an exact query + intended-page baseline; check current URL selection and running experiments before drafting one isolated change.",
       "limitation": "Query-level discovery only: these metrics are not a page baseline, lead count or revenue estimate."
@@ -218,8 +228,8 @@
   },
   "sources": [
     {
-      "file": "data/seo/snapshots/2026-11-30.json",
-      "sha256": "8209eca9cc533da3e81af9328896aad8faf4c19ff6b930b94f794bf131acefbc"
+      "file": "data/seo/snapshots/2026-12-01.json",
+      "sha256": "879990233c37edb98477aa00dfcdce03fc769cc938c50b4e882754a83199a8af"
     },
     {
       "file": "data/seo-experiments/utah-homepage-commercial-title-2026-08-09.json",
