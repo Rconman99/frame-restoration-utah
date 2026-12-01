@@ -3,13 +3,14 @@ import { createClient } from "npm:@supabase/supabase-js@2.105.4";
 import { applySender } from "../_shared/twilio-sender.ts";
 import { shouldSendCustomerAutoText, smsDeliveryEnabled } from "../_shared/lead-sms.ts";
 import { readSmsSuppression, smsSendAllowed } from "../_shared/sms-suppression.ts";
+import { REVIEW_URL, reviewUrlForCity } from "../_shared/review-destination.ts";
 
 // TCPA / FCC 26-67 (2026-11-25): the review-ask text is business-initiated, so
 // it needs the form's SMS consent, the market-wide SMS gate, the opt-out line,
 // and a clean suppression lookup. Email review asks are unchanged.
 export const REVIEW_STOP_LINE = "Reply STOP to opt out.";
-export function reviewSmsBody(firstName: string): string {
-  return `Hi ${firstName}! Thanks for choosing Frame Roofing Utah ⭐ Would you take 30 sec to leave us a review? It means a lot! ${REVIEW_URL} - Landon\n${REVIEW_STOP_LINE}`;
+export function reviewSmsBody(firstName: string, reviewUrl: string = REVIEW_URL): string {
+  return `Hi ${firstName}! Thanks for choosing Frame Roofing Utah ⭐ Would you take 30 sec to leave us a review? It means a lot! ${reviewUrl} - Landon\n${REVIEW_STOP_LINE}`;
 }
 
 // review-request v2 (2026-05-16) — bugfix: filter on status='won' + job_completed_at,
@@ -19,7 +20,6 @@ export function reviewSmsBody(firstName: string): string {
 
 const SUPABASE_URL = "https://hdcflshhomzildwqlmwh.supabase.co";
 const SUPABASE_SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
-const REVIEW_URL = "https://www.framerestorationutah.com/review";
 
 // Auth key lives in the REVIEW_REQUEST_KEY function secret, not in source.
 // Transition: until that secret is set, the legacy shared key (read from the
@@ -82,7 +82,7 @@ async function sendTwilioSMS(config: Record<string, string>, to: string, body: s
   return false;
 }
 
-async function sendReviewEmail(to: string, name: string): Promise<boolean> {
+async function sendReviewEmail(to: string, name: string, reviewUrl: string = REVIEW_URL): Promise<boolean> {
   const firstName = (name || "there").split(" ")[0];
   try {
     const resp = await fetch("https://formspree.io/f/meeroaqa", {
@@ -93,7 +93,7 @@ async function sendReviewEmail(to: string, name: string): Promise<boolean> {
         _replyto: "landon@framerestorations.com",
         _subject: "How did we do? — Frame Restoration Utah",
         name: "Frame Restoration Utah",
-        message: `Hi ${firstName},\n\nThank you for choosing Frame Restoration Utah! We hope you're happy with the work.\n\nWould you mind taking 30 seconds to leave us a quick review? It really helps other homeowners find us.\n\n${REVIEW_URL}\n\nThank you!\nLandon Yokers\nFrame Restoration Utah LLC\n(435) 292-8802`,
+        message: `Hi ${firstName},\n\nThank you for choosing Frame Restoration Utah! We hope you're happy with the work.\n\nWould you mind taking 30 seconds to leave us a quick review? It really helps other homeowners find us.\n\n${reviewUrl}\n\nThank you!\nLandon Yokers\nFrame Restoration Utah LLC\n(435) 292-8802`,
       }),
     });
     return resp.ok;
@@ -111,19 +111,21 @@ function normalizePhone(p: string): string {
 async function sendOne(lead: any, twilioConfig: any, supabase: any) {
   const firstName = (lead.name || "there").split(" ")[0];
   let smsSent = false, emailSent = false;
+  // Salt Lake Valley customers review the Salt Lake Valley profile.
+  const reviewUrl = reviewUrlForCity(lead.city);
   const phone = lead.phone ? normalizePhone(lead.phone) : null;
   const consent = shouldSendCustomerAutoText(lead.sms_consent, phone);
   if (phone && twilioConfig && consent.send && smsDeliveryEnabled(Deno.env.get("UTAH_LEAD_SMS_ENABLED"))) {
     const suppression = await readSmsSuppression(supabase, phone);
     if (smsSendAllowed(suppression)) {
-      smsSent = await sendTwilioSMS(twilioConfig, phone, reviewSmsBody(firstName));
+      smsSent = await sendTwilioSMS(twilioConfig, phone, reviewSmsBody(firstName, reviewUrl));
     } else {
       console.log("Review SMS skipped:", suppression.ok ? "opted_out" : suppression.error);
     }
   } else if (lead.phone) {
     console.log("Review SMS skipped:", consent.send ? "sms_disabled" : consent.reason);
   }
-  if (lead.email) emailSent = await sendReviewEmail(lead.email, lead.name || "there");
+  if (lead.email) emailSent = await sendReviewEmail(lead.email, lead.name || "there", reviewUrl);
   return { smsSent, emailSent };
 }
 
@@ -143,7 +145,7 @@ Deno.serve(async (req: Request) => {
       if (!leadId) return new Response(JSON.stringify({ error: "lead_id required" }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
       const sendNow = body.send_now === true;
       const { data: lead, error: fetchErr } = await supabase.from("leads")
-        .select("id, name, email, phone, sms_consent, review_requested_at, job_completed_at, status")
+        .select("id, name, email, phone, city, sms_consent, review_requested_at, job_completed_at, status")
         .eq("id", leadId).single();
       if (fetchErr || !lead) return new Response(JSON.stringify({ error: fetchErr?.message || "Lead not found" }), { status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" } });
       if (!lead.job_completed_at) {
@@ -167,7 +169,7 @@ Deno.serve(async (req: Request) => {
     const threeDaysAgo = new Date(Date.now() - 3 * 86400000).toISOString();
     const { data: leads, error } = await supabase
       .from("leads")
-      .select("id, name, email, phone, sms_consent")
+      .select("id, name, email, phone, city, sms_consent")
       .eq("status", "won")
       .not("job_completed_at", "is", null)
       .is("review_requested_at", null)
