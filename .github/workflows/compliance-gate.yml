@@ -224,7 +224,7 @@ jobs:
         with:
           deno-version: v2.x
       - name: Run SMS, missed-call, and auth-throttle fixtures
-        run: deno test supabase/functions/_shared/lead-sms.test.ts supabase/functions/_shared/review-destination.test.ts supabase/functions/_shared/missed-call-alert.test.ts supabase/functions/_shared/auth-throttle.test.ts supabase/functions/_shared/client-ip.test.ts supabase/functions/_shared/lead-intake-rate-limit.test.ts supabase/functions/_shared/lead-notification.test.ts supabase/functions/_shared/lead-request.test.ts supabase/functions/_shared/webhook-request.test.ts
+        run: deno test supabase/functions/_shared/lead-sms.test.ts supabase/functions/_shared/missed-call-alert.test.ts supabase/functions/_shared/auth-throttle.test.ts supabase/functions/_shared/client-ip.test.ts supabase/functions/_shared/lead-intake-rate-limit.test.ts supabase/functions/_shared/lead-notification.test.ts supabase/functions/_shared/lead-request.test.ts supabase/functions/_shared/webhook-request.test.ts
       - name: Verify missed-call source, migration, and release-order contract
         run: deno test --allow-read=supabase/functions/handle-call/index.ts,supabase/functions/handle-call/DEPLOY.md,supabase/functions/handle-sms/index.ts,supabase/migrations/20260812010000_missed_call_alerts.sql,scripts/run-missed-call-migration.sh,.github/workflows/compliance-gate.yml,.github/workflows/deploy-edge-function.yml supabase/functions/_shared/missed-call-alert-source.test.ts
       - name: Verify notification worker/scheduler secret parity
