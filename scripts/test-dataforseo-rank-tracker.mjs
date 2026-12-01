@@ -116,6 +116,7 @@ assert.equal(tasks[0].device, 'mobile');
 assert.equal(tasks[0].depth, 30);
 assert.equal(tasks[0].tag, 'slc-repair');
 assert.equal(tasks[0].priority, 2, 'tasks must be posted at high priority so the panel lands inside the poll window');
+assert.equal(tasks[0].resolve_goto_urls, true, 'priority 2 defaults this to false, which blinded the panel for five weeks');
 assert.equal(buildTaskMatrix([config]).length, 1);
 assert.throws(() => buildTaskMatrix([config, config]), /Duplicate keyword id across rank panels/);
 assert.equal(estimatedPanelCost(config), 0.0048); // priority 2 = 2x
@@ -165,6 +166,92 @@ const urlOnlyTarget = extractRank({ items: [{
 }] }, config.target);
 assert.equal(urlOnlyTarget.organicRank, 1);
 assert.equal(urlOnlyTarget.organicLeaders[0].isTarget, true);
+
+// Google wrapped every organic link behind https://google.com/goto from
+// 2026-11-02. Observed shape: domain "google.com", an opaque payload, and the
+// real destination left only in the breadcrumb Google rendered.
+const GOTO = 'https://google.com/goto?url=CAESdAHEIkXXopaquepayload&gsessionid=opaque';
+
+const wrappedResolvable = extractRank({
+  items: [
+    { type: 'organic', rank_group: 1, domain: 'google.com', url: GOTO, breadcrumb: 'https://www.competitor.example', website_name: 'Competitor', title: 'Competitor roofing page' },
+    { type: 'organic', rank_group: 9, domain: 'google.com', url: GOTO, breadcrumb: 'https://www.framerestorationutah.com', website_name: 'Frame Restoration Utah', title: 'Frame' },
+  ],
+}, config.target);
+assert.equal(wrappedResolvable.organicRank, 9, 'the breadcrumb host must still find the target behind a wrapper');
+assert.equal(wrappedResolvable.rankingUrl, null, 'a wrapper hides the path, so no page URL may be claimed');
+assert.equal(wrappedResolvable.organicStatus, 'measured');
+assert.equal(wrappedResolvable.unresolvedOrganicItems, 0);
+assert.deepEqual(wrappedResolvable.organicLeaders, [{
+  rank: 1,
+  domain: 'competitor.example',
+  url: null,
+  title: 'Competitor roofing page',
+  isTarget: false,
+}]);
+
+// Social and video results print engagement text where the display URL goes, so
+// a wrapped one of those leaves nothing to resolve.
+const wrappedBlind = extractRank({
+  items: [
+    { type: 'organic', rank_group: 1, domain: 'google.com', url: GOTO, breadcrumb: '480+ followers', website_name: 'Facebook · A Roofing Group', title: 'A Roofing Group' },
+    { type: 'organic', rank_group: 2, domain: 'google.com', url: GOTO, breadcrumb: 'https://www.competitor.example', title: 'Competitor roofing page' },
+  ],
+}, config.target);
+assert.equal(wrappedBlind.organicRank, null);
+assert.equal(wrappedBlind.unresolvedOrganicItems, 1);
+assert.equal(wrappedBlind.organicStatus, 'unmeasured', 'an unreadable result makes a missing rank unmeasured, never unranked');
+assert.equal(wrappedBlind.organicLeaders[0].domain, null);
+
+// A readable SERP without the target is a real miss and must stay a real miss.
+const readableMiss = extractRank({
+  items: [{ type: 'organic', rank_group: 1, domain: 'competitor.example', url: 'https://competitor.example/slc', title: 'Competitor' }],
+}, config.target);
+assert.equal(readableMiss.organicRank, null);
+assert.equal(readableMiss.organicStatus, 'measured', 'null must still mean not-in-depth when every destination was readable');
+assert.equal(readableMiss.unresolvedOrganicItems, 0);
+
+// The pre-wrapper shape still has to parse exactly as it did before.
+const plainUrlShape = extractRank(fixture, config.target);
+assert.equal(plainUrlShape.organicRank, 7);
+assert.equal(plainUrlShape.rankingUrl, 'https://www.framerestorationutah.com/locations/salt-lake-city');
+assert.equal(plainUrlShape.organicStatus, 'measured');
+assert.equal(plainUrlShape.unresolvedOrganicItems, 0);
+assert.equal(plainUrlShape.aiOverviewCitationStatus, 'measured');
+
+// An AI Overview whose references are wrapped cannot prove the target is absent.
+const wrappedOverview = extractRank({
+  items: [{
+    type: 'ai_overview',
+    references: [
+      { url: GOTO, domain: 'google.com', source: 'Reddit', title: 'Roofer recommendation' },
+      { url: 'https://competitor.example/slc', domain: 'competitor.example', source: 'competitor.example', title: 'Competitor' },
+    ],
+  }],
+}, config.target);
+assert.equal(wrappedOverview.aiOverviewCited, false);
+assert.equal(wrappedOverview.unresolvedAiOverviewSources, 1);
+assert.equal(wrappedOverview.aiOverviewCitationStatus, 'unmeasured');
+assert.deepEqual(wrappedOverview.aiOverviewSources.map(({ domain }) => domain), ['competitor.example']);
+
+// A wrapped reference whose source names the real host is still measurable.
+const wrappedOverviewBySource = extractRank({
+  items: [{
+    type: 'ai_overview',
+    references: [{ url: GOTO, domain: 'google.com', source: 'www.framerestorationutah.com', title: 'Frame' }],
+  }],
+}, config.target);
+assert.equal(wrappedOverviewBySource.aiOverviewCited, true);
+assert.equal(wrappedOverviewBySource.unresolvedAiOverviewSources, 0);
+assert.equal(wrappedOverviewBySource.aiOverviewCitationStatus, 'measured');
+
+const blindReport = buildReport(config, new Map([['slc-repair', {
+  items: [{ type: 'organic', rank_group: 1, domain: 'google.com', url: GOTO, breadcrumb: '480+ followers', title: 'A Roofing Group' }],
+}]]), '2026-11-30T09:16:00.000Z');
+assert.equal(blindReport.summary.organicRanked, 0);
+assert.equal(blindReport.summary.organicUnmeasured, 1);
+assert.match(markdownReport(blindReport), /Unmeasured \(1 unreadable result\(s\)\)/);
+assert.match(markdownReport(blindReport), /Unmeasured is not a ranking claim/);
 
 assert.throws(
   () => validateConfig({ ...config, keywords: [{ id: 'same', keyword: 'one' }, { id: 'same', keyword: 'two' }] }),
