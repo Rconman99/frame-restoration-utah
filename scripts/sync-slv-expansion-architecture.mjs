@@ -131,7 +131,10 @@ const cities = priority.cities.map((prioritized) => {
   const exactRows = gscRows.filter((row) => fixedQueries.includes(String(row.query).toLowerCase()));
   const measuredOrganic = report.results.filter((row) => row.organicRank !== null);
   const mainCanonical = routes.find((route) => route.file === mainFile).canonical;
-  assert.ok(measuredOrganic.every((row) => row.rankingUrl === mainCanonical), `fixed SERP selected another URL: ${prioritized.city}`);
+  // A rank recovered from an unresolved goto wrapper has no page path, so its
+  // URL is unknown rather than different; only known URLs can prove selection.
+  const selectedUrls = measuredOrganic.filter((row) => row.rankingUrl !== null);
+  assert.ok(selectedUrls.every((row) => row.rankingUrl === mainCanonical), `fixed SERP selected another URL: ${prioritized.city}`);
   const outsideDepth = report.results.filter((row) => row.organicRank === null).map((row) => row.keyword);
   const currentCannibalization = measuredOrganic.length === 4
     ? cityAttribution.state === "url-competition-requires-diagnosis"
