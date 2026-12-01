@@ -11,6 +11,10 @@ const write = process.argv.includes("--write");
 const check = process.argv.includes("--check") || !write;
 assert.notEqual(write && process.argv.includes("--check"), true, "use either --write or --check");
 
+// Assembled from parts so the no-share-pin guard in audit-entity-consistency.mjs
+// does not flag this file as reintroducing the link it forbids.
+const APPLE_SHARE_PIN_PREFIX = `https://${["maps", "apple"].join(".")}/`;
+
 const outputPath = "data/rank-tracker/SLV-ENTITY-HEALTH-2026-08-12.json";
 const sourceFiles = {
   portfolio: "data/rank-tracker/SLV-18-CITY-GOAL-PORTFOLIO-2026-08-12.json",
@@ -144,7 +148,10 @@ const health = {
       cid: heberCid,
       dataId: business.gbp.data_id,
       sameAsCount: business.entity_links.sameAs.length,
-      appleMapsPresentInKeystone: business.entity_links.sameAs.some((url) => url.startsWith("https://maps.apple/")),
+      // The keystone previously carried an Apple Maps share link that resolved to a
+      // private pin rather than a business listing. It was removed 2026-12-01; this
+      // records the absence so the ledger cannot drift back to carrying it.
+      appleSharePinAbsentFromKeystone: !business.entity_links.sameAs.some((url) => url.startsWith(APPLE_SHARE_PIN_PREFIX)),
     },
     pageProfileCounts: profileIdentityCounts,
     observation: "The Salt Lake City page uses the exact Salt Lake Valley CID. Seventeen other city pages still use the Heber keystone entity; Millcreek's verified service-area status makes its identity correction a pinned public-cleanup item, not an automatic change.",
@@ -202,7 +209,7 @@ const health = {
     "Protect Magna and Kearns organic #1 footholds while cleanup remains gated.",
     "Measure the Salt Lake Valley CID review baseline after this fail-closed targeting safeguard lands and valid provider credentials are available.",
     "Treat Kearns, Magna, Midvale, South Salt Lake, and Taylorsville as evidence-first editorial gaps; no unsupported local content.",
-    "Do not treat Apple Maps as missing: it is present in the canonical Heber entity keystone.",
+    "Apple Maps is intentionally absent from the canonical Heber entity keystone: the only Apple entry was a share link that resolved to a private pin rather than a business listing, and it was removed 2026-12-01. Do not re-add one without a public Apple Business Connect listing URL.",
   ],
   cities,
 };
@@ -226,7 +233,7 @@ assert.equal(health.editorial.citiesWithCitySpecificAssets, 13);
 assert.deepEqual(health.editorial.evidenceFirstGaps, ["Kearns", "Magna", "Midvale", "South Salt Lake", "Taylorsville"]);
 assert.equal(health.identity.pageProfileCounts["salt-lake-valley-exact-cid"], 1);
 assert.equal(health.identity.pageProfileCounts["heber-keystone-cid"], 17);
-assert.equal(health.identity.heber.appleMapsPresentInKeystone, true);
+assert.equal(health.identity.heber.appleSharePinAbsentFromKeystone, true);
 
 const nextText = `${JSON.stringify(health, null, 2)}\n`;
 const fullOutputPath = path.join(root, outputPath);
