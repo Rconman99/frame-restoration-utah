@@ -44,6 +44,19 @@ name: hook-guards
 #                   (compliance-gate), which is why this test of it is blocking
 #                   too: a detector that silently stopped detecting would make
 #                   that gate pass on a photo that still carries a GPS fix.
+#   sitemap-images  the extraction rules behind the Google image-sitemap entries
+#                   in sitemap.xml (scripts/lib/sitemap-images.mjs) still exclude
+#                   brand marks, icons and off-site sources, still collapse width
+#                   and format variants to one entry per photo, and still fail
+#                   closed on an image that is untracked, undeployable or blocked
+#                   by robots.txt. The last three are proven by driving the real
+#                   scripts/sync-sitemap-images.mjs against a throwaway git
+#                   repository built in code — no fixture photo is committed.
+#                   The sync itself is blocking inside `npm run audit:public-seo`
+#                   (compliance-gate's "Public SEO surface drift" job), which is
+#                   why this test of it is blocking too: rules that quietly
+#                   stopped excluding the logo would publish it to Google Images
+#                   as a job photo with the gate still green.
 #   overlap-check   the pure functions behind .github/scripts/overlap-check.mjs
 #                   (lane parsing, the shared-file list, ownership and staleness,
 #                   the rendered comment) still behave. Fixtures only — no
@@ -73,6 +86,12 @@ on:
       - "scripts/image-location-metadata.test.mjs"
       - "scripts/audit-image-location-metadata.mjs"
       - "scripts/strip-image-location-metadata.mjs"
+      - "scripts/lib/sitemap-images.mjs"
+      - "scripts/lib/sitemap-images.test.mjs"
+      - "scripts/sync-sitemap-images.mjs"
+      - "sitemap.xml"
+      - "robots.txt"
+      - ".vercelignore"
       - "scripts/run-lead-migrations.sh"
       - "scripts/run-lead-migrations.test.mjs"
       - "supabase/migrations/20261027221000_lead_spam_classification.sql"
@@ -152,6 +171,18 @@ jobs:
         with:
           node-version: 22
       - run: npm run test:image-location
+  sitemap-images:
+    name: Sitemap image extraction rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 22
+      - run: npm run test:sitemap-images
+      - name: Sitemap image entries are in sync with the pages
+        run: npm run audit:sitemap-images
   overlap-check:
     name: Overlap check pure functions
     runs-on: ubuntu-latest
