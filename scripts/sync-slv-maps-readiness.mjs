@@ -6,7 +6,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { aggregateMapsLeaders, assertMapsReadinessCity, mapsReadinessLane } from "./lib/slv-maps-readiness.mjs";
-import { MEASURED_STATUS, validateOwnerEvidenceReceipt } from "./lib/slv-gbp-owner-evidence.mjs";
+import {
+  MEASURED_STATUS,
+  effectiveOwnerEvidence,
+  latestCoreGooglePanelObservedAt,
+} from "./lib/slv-gbp-owner-evidence.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const write = process.argv.includes("--write");
@@ -29,8 +33,11 @@ const displacement = read(sourceFiles.displacement);
 const entityHealth = read(sourceFiles.entityHealth);
 const serviceAreaRequest = read(sourceFiles.serviceAreaRequest);
 const ownerProfileAuditRequest = read(sourceFiles.ownerProfileAuditRequest);
-const ownerViewEvidence = read(sourceFiles.ownerViewEvidence);
-validateOwnerEvidenceReceipt(ownerViewEvidence, { expectedCities: portfolio.cityGoals.map((goal) => goal.city) });
+// Runs inside the paid weekly tracker: an aged-out receipt reads as awaiting and never throws.
+const ownerViewEvidence = effectiveOwnerEvidence(read(sourceFiles.ownerViewEvidence), {
+  expectedCities: portfolio.cityGoals.map((goal) => goal.city),
+  asOf: latestCoreGooglePanelObservedAt(root),
+});
 const ownerProfileCompletenessState = ownerViewEvidence.status === MEASURED_STATUS
   ? ownerViewEvidence.summary.knownProfileFields === 12
     ? "measured-exact-cid-owner-view"

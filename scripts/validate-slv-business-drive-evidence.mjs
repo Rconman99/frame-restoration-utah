@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { isFrameWorkspaceIdentity } from "./lib/frame-workspace-identity.mjs";
+import { effectiveOwnerEvidence, latestCoreGooglePanelObservedAt } from "./lib/slv-gbp-owner-evidence.mjs";
 
 const root = process.cwd();
 const receiptPath = "data/rank-tracker/evidence/SLV-BUSINESS-DRIVE-CONNECTOR-2026-08-12.json";
@@ -16,7 +17,11 @@ const receipt = read(receiptPath);
 const serviceAreaRequest = read(serviceAreaRequestPath);
 const program = read(programPath);
 const portfolio = read(portfolioPath);
-const ownerViewEvidence = read("data/rank-tracker/evidence/SLV-GBP-OWNER-VIEW-LATEST.json");
+// Read the receipt the same way the syncs do, so an aged-out receipt is expected as awaiting.
+const ownerViewEvidence = effectiveOwnerEvidence(read("data/rank-tracker/evidence/SLV-GBP-OWNER-VIEW-LATEST.json"), {
+  expectedCities: portfolio.cityGoals.map((goal) => goal.city),
+  asOf: latestCoreGooglePanelObservedAt(root),
+});
 
 const exactKeys = (value, expected, label) => {
   assert.deepEqual(Object.keys(value).sort(), [...expected].sort(), `${label} contains an unexpected or missing field`);

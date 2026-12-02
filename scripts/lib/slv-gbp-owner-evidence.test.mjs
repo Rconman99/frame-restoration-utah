@@ -1,7 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import {
+  OWNER_EVIDENCE_MAX_AGE_DAYS,
   baselineServiceAreaStatus,
+  effectiveOwnerEvidence,
+  latestCoreGooglePanelObservedAt,
+  ownerEvidenceIsCurrentAt,
   sanitizeOwnerEvidenceInput,
   serviceAreaStatusFromReceipt,
   validateOwnerEvidenceReceipt,
@@ -80,11 +87,119 @@ test("wrong account, wrong CID, edit activity, and stale evidence fail closed", 
   stale.observedAt = "2026-07-01T12:00:00Z";
   assert.throws(() => sanitizeOwnerEvidenceInput(stale, { expectedCities: cities, now }));
 
-  const staleReceipt = sanitizeOwnerEvidenceInput(validInput(), { expectedCities: cities, now });
-  assert.throws(() => validateOwnerEvidenceReceipt(staleReceipt, {
-    expectedCities: cities,
-    now: new Date("2026-08-27T23:00:00Z"),
-  }));
+  // Exactly at the limit is still importable; one second past it is not.
+  const atLimit = validInput();
+  atLimit.observedAt = "2026-07-29T23:00:00Z";
+  assert.doesNotThrow(() => sanitizeOwnerEvidenceInput(atLimit, { expectedCities: cities, now }));
+  const pastLimit = validInput();
+  pastLimit.observedAt = "2026-07-29T22:59:59Z";
+  assert.throws(() => sanitizeOwnerEvidenceInput(pastLimit, { expectedCities: cities, now }), /no more than 14 days old/u);
+});
+
+test("a stored receipt may age without failing and is read as awaiting once out of date for the panel", () => {
+  assert.equal(OWNER_EVIDENCE_MAX_AGE_DAYS, 14);
+  const receipt = sanitizeOwnerEvidenceInput(validInput(), { expectedCities: cities, now });
+  const muchLater = new Date("2026-12-31T00:00:00Z");
+
+  // The structure check no longer depends on how old the stored receipt is. This is the check
+  // that used to throw inside the weekly tracker once a receipt passed 14 days.
+  assert.doesNotThrow(() => validateOwnerEvidenceReceipt(receipt, { expectedCities: cities, now: muchLater }));
+
+  // Current: a panel taken before the readout, on the same day, and exactly 14 days after it.
+  for (const asOf of ["2026-08-10T09:00:00.000Z", "2026-08-12T23:00:00.000Z", "2026-08-26T22:45:00.000Z"]) {
+    assert.equal(ownerEvidenceIsCurrentAt(receipt, asOf), true, asOf);
+    assert.equal(effectiveOwnerEvidence(receipt, { expectedCities: cities, asOf, now: muchLater }), receipt, asOf);
+  }
+
+  // Aged out: one second past the window, and a panel months later.
+  for (const asOf of ["2026-08-26T22:45:01.000Z", "2026-12-21T09:16:00.514Z"]) {
+    assert.equal(ownerEvidenceIsCurrentAt(receipt, asOf), false, asOf);
+    const effective = effectiveOwnerEvidence(receipt, { expectedCities: cities, asOf, now: muchLater });
+    assert.notEqual(effective, receipt);
+    assert.equal(effective.status, "AWAITING_CURRENT_OWNER_VIEW_EVIDENCE");
+    assert.equal(effective.observedAt, null);
+    assert.equal(effective.observerAccount, null);
+    assert.equal(effective.profile, null);
+    assert.deepEqual(effective.serviceAreas, []);
+    assert.deepEqual(effective.summary, {
+      citiesExpected: 3,
+      citiesMeasured: 0,
+      saved: 0,
+      notSaved: 0,
+      unknown: 3,
+      knownProfileFields: 0,
+    });
+    // The stand-in is itself a well-formed awaiting receipt.
+    assert.doesNotThrow(() => validateOwnerEvidenceReceipt(effective, { expectedCities: cities, now: muchLater }));
+  }
+
+  // Reading it as awaiting never rewrites the stored receipt.
+  assert.equal(receipt.status, "MEASURED_EXACT_CID_OWNER_VIEW");
+  assert.equal(receipt.serviceAreas.length, 3);
+});
+
+test("an aged-out receipt sends derived city states back to their baseline", () => {
+  const receipt = sanitizeOwnerEvidenceInput(validInput(), { expectedCities: cities, now });
+  const stateFor = (goal, asOf) => {
+    const effective = effectiveOwnerEvidence(receipt, { expectedCities: cities, asOf, now: new Date("2026-12-31T00:00:00Z") });
+    const row = new Map(effective.serviceAreas.map((area) => [area.city, area])).get(goal.city);
+    return serviceAreaStatusFromReceipt(baselineServiceAreaStatus(goal), row);
+  };
+  const millcreek = { city: "Millcreek", identityEvidence: "verified-profile-saved-service-area" };
+  const saltLakeCity = { city: "Salt Lake City", identityEvidence: "verified-profile-identity-city" };
+
+  const whileCurrent = "2026-08-17T09:00:00.000Z";
+  assert.equal(stateFor(millcreek, whileCurrent), "saved-current-profile-service-area-observed");
+  assert.equal(stateFor(saltLakeCity, whileCurrent), "verified-profile-identity-city");
+
+  const afterExpiry = "2026-09-07T09:00:00.000Z";
+  assert.equal(stateFor(millcreek, afterExpiry), "saved-service-area-observed");
+  assert.equal(stateFor(saltLakeCity, afterExpiry), "verified-profile-identity-city");
+});
+
+test("awaiting receipts pass through, and bad receipts or a missing panel time still fail closed", () => {
+  const receipt = sanitizeOwnerEvidenceInput(validInput(), { expectedCities: cities, now });
+  const awaiting = effectiveOwnerEvidence(receipt, { expectedCities: cities, asOf: "2026-12-21T09:16:00.514Z", now: new Date("2026-12-31T00:00:00Z") });
+  assert.equal(ownerEvidenceIsCurrentAt(awaiting, "2026-08-12T23:00:00.000Z"), false);
+  assert.equal(effectiveOwnerEvidence(awaiting, { expectedCities: cities, asOf: "2026-08-12T23:00:00.000Z", now }), awaiting);
+
+  // A stored receipt dated after "now" is still rejected.
+  assert.throws(
+    () => validateOwnerEvidenceReceipt(receipt, { expectedCities: cities, now: new Date("2026-08-01T00:00:00Z") }),
+    /cannot be dated in the future/u,
+  );
+  // Without a usable panel time there is nothing to judge a measured receipt against.
+  assert.throws(() => effectiveOwnerEvidence(receipt, { expectedCities: cities, asOf: undefined, now }), /weekly panel observation time/u);
+  assert.throws(() => effectiveOwnerEvidence(receipt, { expectedCities: cities, asOf: "not a date", now }), /weekly panel observation time/u);
+  // Age tolerance does not loosen the structure checks.
+  const inconsistent = structuredClone(receipt);
+  inconsistent.summary.saved = 99;
+  assert.throws(() => effectiveOwnerEvidence(inconsistent, { expectedCities: cities, asOf: "2026-08-12T23:00:00.000Z", now }));
+  const wrongCid = structuredClone(receipt);
+  wrongCid.targetProfile.cid = "8458659884566588108";
+  assert.throws(() => effectiveOwnerEvidence(wrongCid, { expectedCities: cities, asOf: "2026-12-21T09:16:00.514Z", now }));
+});
+
+test("the panel time is the newest report in the core registry", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "slv-core-panel-"));
+  try {
+    const writeJson = (file, value) => {
+      fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
+      fs.writeFileSync(path.join(dir, file), JSON.stringify(value));
+    };
+    writeJson("panels.json", { panels: [{ id: "a", configPath: "a/config.json" }, { id: "b", configPath: "b/config.json" }] });
+    writeJson("a/latest.json", { observedAt: "2026-11-23T09:16:00.514Z" });
+    writeJson("b/latest.json", { observedAt: "2026-11-30T09:16:00.514Z" });
+    assert.equal(latestCoreGooglePanelObservedAt(dir, "panels.json"), "2026-11-30T09:16:00.514Z");
+
+    writeJson("b/latest.json", { observedAt: "not a date" });
+    assert.throws(() => latestCoreGooglePanelObservedAt(dir, "panels.json"), /no usable observedAt/u);
+
+    writeJson("panels.json", { panels: [] });
+    assert.throws(() => latestCoreGooglePanelObservedAt(dir, "panels.json"), /no panels/u);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("incomplete or duplicate city matrices fail closed", () => {

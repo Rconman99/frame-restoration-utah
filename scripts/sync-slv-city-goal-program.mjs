@@ -5,8 +5,9 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   baselineServiceAreaStatus,
+  effectiveOwnerEvidence,
+  latestCoreGooglePanelObservedAt,
   serviceAreaStatusFromReceipt,
-  validateOwnerEvidenceReceipt,
 } from "./lib/slv-gbp-owner-evidence.mjs";
 
 const repoRoot = process.cwd();
@@ -29,13 +30,20 @@ const consumerAi = JSON.parse(fs.readFileSync(path.join(repoRoot, consumerAiPath
 const consumerAiByCity = new Map(consumerAi.cities.map((city) => [city.city, city]));
 const next = structuredClone(current);
 const ownerEvidencePath = next.authoritativeSources.ownerViewGbpEvidence;
-const ownerEvidence = JSON.parse(fs.readFileSync(path.join(repoRoot, ownerEvidencePath), "utf8"));
 const ownerEvidenceCities = [
   ...next.cityTracks.map((track) => track.city),
   "Bluffdale", "Herriman", "Kearns", "Magna", "Midvale", "Murray", "Riverton",
   "South Jordan", "South Salt Lake", "Taylorsville", "West Jordan", "West Valley City",
 ];
-validateOwnerEvidenceReceipt(ownerEvidence, { expectedCities: ownerEvidenceCities });
+// This runs inside the paid weekly tracker. A stored receipt that has aged past the freshness
+// window for this week's panel is read as awaiting; it must not stop the run.
+const ownerEvidence = effectiveOwnerEvidence(
+  JSON.parse(fs.readFileSync(path.join(repoRoot, ownerEvidencePath), "utf8")),
+  {
+    expectedCities: ownerEvidenceCities,
+    asOf: latestCoreGooglePanelObservedAt(repoRoot, current.authoritativeSources.googlePanelRegistry),
+  },
+);
 const serviceAreaByCity = new Map(ownerEvidence.serviceAreas.map((row) => [row.city, row]));
 const ownerEvidenceComplete = ownerEvidence.status === "MEASURED_EXACT_CID_OWNER_VIEW"
   && ownerEvidence.summary.knownProfileFields === 12
