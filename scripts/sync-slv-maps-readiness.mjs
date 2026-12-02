@@ -137,6 +137,7 @@ const cities = portfolio.cityGoals.map((goal) => {
   return row;
 });
 
+const citiesPendingServiceAreaEvidence = cities.filter((city) => city.googleRankingAxes.relevance.serviceAreaEvidence.startsWith("pending-")).length;
 const laneCounts = Object.fromEntries([...new Set(cities.map((city) => city.lane))].sort().map((lane) => [lane, cities.filter((city) => city.lane === lane).length]));
 const ledger = {
   schemaVersion: 1,
@@ -203,8 +204,14 @@ const ledger = {
   },
   systemNextActions: [
     "Land the exact-CID review measurement workflow, then measure the Salt Lake Valley review baseline without storing reviewer identity or review text.",
-    "Collect the read-only exact-CID owner profile audit under ryan@framerestorations.com; no profile edit is authorized.",
-    "Collect current service-area evidence for the 16 pending cities before exact-CID page identity planning.",
+    // Ask only for evidence that is still missing. Both lines used to be fixed text, which kept
+    // requesting the owner audit and proof for "16 pending cities" after a readout supplied them.
+    ...(ownerProfileCompletenessState === "measured-exact-cid-owner-view" ? [] : [
+      "Collect the read-only exact-CID owner profile audit under ryan@framerestorations.com; no profile edit is authorized.",
+    ]),
+    ...(citiesPendingServiceAreaEvidence > 0 ? [
+      `Collect current service-area evidence for the ${citiesPendingServiceAreaEvidence} pending cities before exact-CID page identity planning.`,
+    ] : []),
     "Keep fixed city/device panels and compare exact competing CIDs weekly; never interpret distance as permission for a fake location or duplicate profile."
   ],
   prohibited: [

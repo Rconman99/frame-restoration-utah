@@ -387,8 +387,16 @@ assert.equal(new Set(candidates.map((candidate) => candidate.city)).size, 18);
 assert.deepEqual(candidates.map((candidate) => candidate.city), interventionOrder);
 assert.deepEqual(candidates.map((candidate) => candidate.interventionPriority), interventionOrder.map((_, index) => index));
 assert.equal(candidates.find((candidate) => candidate.city === "Salt Lake City").lane, "observe-time-gated-slc-experiment");
-assert.equal(candidates.find((candidate) => candidate.city === "Millcreek").lane, "owner-gated-verified-identity-and-integrity-cleanup");
-assert.ok(["Magna", "Kearns"].every((city) => candidates.find((candidate) => candidate.city === city).lane === "protect-foothold-before-cleanup-or-intent-change"));
+// These city-specific expectations hold only while the city is not excluded. A readout that
+// reports a city as not saved moves it to the not-saved lane (asserted for every such city
+// below); that is a valid state and must not fail the weekly run this script is part of.
+const candidateFor = (city) => candidates.find((candidate) => candidate.city === city);
+const reportedNotSaved = (city) => candidateFor(city).evidenceFeatures.serviceAreaStatus.startsWith("not-saved-");
+assert.equal(
+  candidateFor("Millcreek").lane,
+  reportedNotSaved("Millcreek") ? "not-saved-service-area-no-exact-cid-planning" : "owner-gated-verified-identity-and-integrity-cleanup",
+);
+assert.ok(["Magna", "Kearns"].every((city) => reportedNotSaved(city) || candidateFor(city).lane === "protect-foothold-before-cleanup-or-intent-change"));
 assert.deepEqual([...gscSplitUrlDiagnosisByCity.keys()].sort(), ["Herriman", "Holladay"]);
 assert.equal(candidates.find((candidate) => candidate.city === "Holladay").lane, "diagnose-url-consolidation-before-intent-change");
 if (gscSplitUrlDiagnosisIsCurrent) {

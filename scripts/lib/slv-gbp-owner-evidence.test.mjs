@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   OWNER_EVIDENCE_MAX_AGE_DAYS,
   baselineServiceAreaStatus,
@@ -192,13 +193,66 @@ test("the panel time is the newest report in the core registry", () => {
     writeJson("b/latest.json", { observedAt: "2026-11-30T09:16:00.514Z" });
     assert.equal(latestCoreGooglePanelObservedAt(dir, "panels.json"), "2026-11-30T09:16:00.514Z");
 
+    // Compared as instants, not strings: "…:00Z" sorts after "…:00.584Z" as text but is earlier.
+    writeJson("a/latest.json", { observedAt: "2026-11-30T09:16:00Z" });
+    writeJson("b/latest.json", { observedAt: "2026-11-30T09:16:00.584Z" });
+    assert.equal(latestCoreGooglePanelObservedAt(dir, "panels.json"), "2026-11-30T09:16:00.584Z");
+
+    // A timestamp without an explicit UTC marker would be read in the machine's own time zone.
+    writeJson("b/latest.json", { observedAt: "2026-11-30T09:16:00" });
+    assert.throws(() => latestCoreGooglePanelObservedAt(dir, "panels.json"), /must be UTC ISO-8601/u);
     writeJson("b/latest.json", { observedAt: "not a date" });
-    assert.throws(() => latestCoreGooglePanelObservedAt(dir, "panels.json"), /no usable observedAt/u);
+    assert.throws(() => latestCoreGooglePanelObservedAt(dir, "panels.json"), /must be UTC ISO-8601/u);
 
     writeJson("panels.json", { panels: [] });
     assert.throws(() => latestCoreGooglePanelObservedAt(dir, "panels.json"), /no panels/u);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("the panel time given to the freshness check must be explicit UTC", () => {
+  const receipt = sanitizeOwnerEvidenceInput(validInput(), { expectedCities: cities, now });
+  assert.throws(() => ownerEvidenceIsCurrentAt(receipt, "2026-08-12T23:00:00"), /in UTC/u);
+  assert.throws(() => ownerEvidenceIsCurrentAt(receipt, Date.parse("2026-08-12T23:00:00Z")), /in UTC/u);
+  assert.equal(ownerEvidenceIsCurrentAt(receipt, "2026-08-12T23:00:00Z"), true);
+});
+
+test("whatever the importer writes stays valid for good", () => {
+  const later = [now, new Date("2026-08-12T23:00:01Z"), new Date("2027-03-01T00:00:00Z")];
+
+  // Observed at the very instant of import: the receipt's sanitizedAt equals its observedAt.
+  const sameInstant = validInput();
+  sameInstant.observedAt = "2026-08-12T23:00:00Z";
+  const receipt = sanitizeOwnerEvidenceInput(sameInstant, { expectedCities: cities, now });
+  assert.ok(Date.parse(receipt.sanitizedAt) >= Date.parse(receipt.observedAt));
+  for (const when of later) {
+    assert.doesNotThrow(() => validateOwnerEvidenceReceipt(receipt, { expectedCities: cities, now: when }));
+  }
+
+  // One second ahead of the import clock used to be accepted, and produced a receipt whose
+  // sanitizedAt predated its observedAt: invalid on every later validation, inside the weekly run.
+  const ahead = validInput();
+  ahead.observedAt = "2026-08-12T23:00:01Z";
+  assert.throws(() => sanitizeOwnerEvidenceInput(ahead, { expectedCities: cities, now }), /cannot be dated after the import time/u);
+});
+
+test("every script that reads the stored receipt goes through effectiveOwnerEvidence", () => {
+  const scriptsDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+  // The importer writes the receipt and the standalone validator reports on the stored file
+  // itself; the import CLI test only drives the importer. Everything else must read the
+  // effective view, or an aged receipt would be treated as current by that one script.
+  const allowed = new Set([
+    "import-slv-gbp-owner-evidence.mjs",
+    "validate-slv-gbp-owner-evidence.mjs",
+    "test-import-slv-gbp-owner-evidence.mjs",
+  ]);
+  const readers = fs.readdirSync(scriptsDir)
+    .filter((name) => name.endsWith(".mjs") && !allowed.has(name))
+    .filter((name) => /SLV-GBP-OWNER-VIEW-LATEST|ownerViewGbpEvidence|ownerViewEvidence/u.test(fs.readFileSync(path.join(scriptsDir, name), "utf8")));
+  assert.ok(readers.length >= 7, `expected the known receipt readers, found ${readers.length}`);
+  for (const name of readers) {
+    assert.match(fs.readFileSync(path.join(scriptsDir, name), "utf8"), /effectiveOwnerEvidence\(/u, `${name} reads the owner-view receipt without effectiveOwnerEvidence`);
   }
 });
 

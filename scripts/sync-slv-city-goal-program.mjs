@@ -35,14 +35,14 @@ const ownerEvidenceCities = [
   "Bluffdale", "Herriman", "Kearns", "Magna", "Midvale", "Murray", "Riverton",
   "South Jordan", "South Salt Lake", "Taylorsville", "West Jordan", "West Valley City",
 ];
+// One panel time for the whole ledger: the newest core report, compared as an instant. It is
+// both the ledger's own "as of" time and the reference for judging the owner-view receipt.
+const latestGoogleObservedAt = latestCoreGooglePanelObservedAt(repoRoot, current.authoritativeSources.googlePanelRegistry);
 // This runs inside the paid weekly tracker. A stored receipt that has aged past the freshness
 // window for this week's panel is read as awaiting; it must not stop the run.
 const ownerEvidence = effectiveOwnerEvidence(
   JSON.parse(fs.readFileSync(path.join(repoRoot, ownerEvidencePath), "utf8")),
-  {
-    expectedCities: ownerEvidenceCities,
-    asOf: latestCoreGooglePanelObservedAt(repoRoot, current.authoritativeSources.googlePanelRegistry),
-  },
+  { expectedCities: ownerEvidenceCities, asOf: latestGoogleObservedAt },
 );
 const serviceAreaByCity = new Map(ownerEvidence.serviceAreas.map((row) => [row.city, row]));
 const ownerEvidenceComplete = ownerEvidence.status === "MEASURED_EXACT_CID_OWNER_VIEW"
@@ -55,7 +55,6 @@ let mapsNumberOneQueries = 0;
 let mapsQueriesMeasured = 0;
 let aiOverviewsPresent = 0;
 let aiOverviewCitations = 0;
-let latestGoogleObservedAt = "";
 
 for (const track of next.cityTracks) {
   const registryPanel = registryByPanel.get(track.panelId);
@@ -85,13 +84,12 @@ for (const track of next.cityTracks) {
   mapsQueriesMeasured += report.results.length;
   aiOverviewsPresent += report.summary.aiOverviewsPresent;
   aiOverviewCitations += report.summary.aiOverviewCitations;
-  if (report.observedAt > latestGoogleObservedAt) latestGoogleObservedAt = report.observedAt;
 }
 
 assert.equal(registryByPanel.size, next.cityTracks.length);
 next.authoritativeSources.googlePanelObservedAt = latestGoogleObservedAt;
 next.authoritativeSources.consumerAiLedger = consumerAiPath;
-next.asOf = [next.asOf, latestGoogleObservedAt].sort().at(-1);
+next.asOf = Date.parse(next.asOf) >= Date.parse(latestGoogleObservedAt) ? next.asOf : latestGoogleObservedAt;
 next.currentScore = {
   organicNumberOneQueries,
   organicQueriesMeasured,

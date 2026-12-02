@@ -86,7 +86,9 @@ const assertNotFutureEvidenceTimestamp = (observedAt, now) => {
   assert.ok(Date.parse(observedAt) <= now.getTime() + 5 * 60 * 1000, "owner-view evidence cannot be dated in the future");
 };
 const assertImportableEvidenceTimestamp = (observedAt, now) => {
-  assertNotFutureEvidenceTimestamp(observedAt, now);
+  // No tolerance at import. The receipt is stamped sanitizedAt = now, and a stored receipt whose
+  // sanitizedAt predates its observedAt fails validation for good, inside the weekly run.
+  assert.ok(Date.parse(observedAt) <= now.getTime(), "owner-view evidence cannot be dated after the import time");
   assert.ok(
     Date.parse(observedAt) >= now.getTime() - OWNER_EVIDENCE_MAX_AGE_MS,
     `owner-view evidence must be no more than ${OWNER_EVIDENCE_MAX_AGE_DAYS} days old`,
@@ -290,8 +292,12 @@ export function validateOwnerEvidenceReceipt(receipt, { expectedCities, now = ne
 
 // The observation time of the newest report in the fixed weekly core Google panel. Every SLV
 // ledger is "as of" this moment, so it is the shared reference for judging whether a stored
-// receipt is still current. Using it instead of the wall clock keeps a --check run a pure
-// function of committed files: it cannot turn red on its own as days pass.
+// receipt is still current. Judging age against it instead of the wall clock means a receipt
+// that validates today cannot turn a --check red merely because days have passed. The clock is
+// still consulted for one thing, in validateOwnerEvidenceReceipt: a receipt stamped more than
+// five minutes in the future is rejected until that time arrives.
+// Timestamps must be explicit UTC so the answer does not depend on the machine's time zone, and
+// they are compared as instants, never as strings.
 export function latestCoreGooglePanelObservedAt(root = process.cwd(), registryPath = CORE_GOOGLE_PANEL_REGISTRY) {
   const registry = JSON.parse(fs.readFileSync(path.join(root, registryPath), "utf8"));
   assert.ok(Array.isArray(registry.panels) && registry.panels.length > 0, "the core Google panel registry has no panels");
@@ -299,7 +305,7 @@ export function latestCoreGooglePanelObservedAt(root = process.cwd(), registryPa
   for (const panel of registry.panels) {
     const reportPath = panel.configPath.replace(/config\.json$/u, "latest.json");
     const report = JSON.parse(fs.readFileSync(path.join(root, reportPath), "utf8"));
-    assert.ok(Number.isFinite(Date.parse(report.observedAt)), `${reportPath} has no usable observedAt`);
+    isoTimestamp(report.observedAt, `${reportPath} observedAt`);
     if (latest === null || Date.parse(report.observedAt) > Date.parse(latest)) latest = report.observedAt;
   }
   return latest;
@@ -309,9 +315,11 @@ export function latestCoreGooglePanelObservedAt(root = process.cwd(), registryPa
 // panel time. A readout taken after that panel is current as well.
 export function ownerEvidenceIsCurrentAt(receipt, asOf) {
   if (receipt?.status !== MEASURED_STATUS) return false;
-  const asOfMs = Date.parse(asOf);
-  assert.ok(Number.isFinite(asOfMs), "the weekly panel observation time is required to judge owner-view evidence");
-  return Date.parse(receipt.observedAt) >= asOfMs - OWNER_EVIDENCE_MAX_AGE_MS;
+  assert.ok(
+    typeof asOf === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/u.test(asOf) && Number.isFinite(Date.parse(asOf)),
+    "the weekly panel observation time is required, in UTC, to judge owner-view evidence",
+  );
+  return Date.parse(receipt.observedAt) >= Date.parse(asOf) - OWNER_EVIDENCE_MAX_AGE_MS;
 }
 
 function awaitingOwnerEvidence(expectedCities) {
