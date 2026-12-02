@@ -219,6 +219,143 @@ const PAGE = [
 const VERCELIGNORE = "scripts/\n*.md\nimages/brand-source/\n";
 const ROBOTS = "User-agent: *\nAllow: /\nDisallow: /thank-you\n";
 
+test("incomplete entries warn and exit 0; --strict fails on the same drift", () => {
+  const dir = fixtureRepo({
+    "sitemap.xml": SITEMAP,
+    "robots.txt": ROBOTS,
+    ".vercelignore": VERCELIGNORE,
+    "locations/example.html": PAGE,
+    "images/logo-white.png": "x",
+    "images/projects/cities/example-reroof.webp": "x",
+  });
+
+  // This is exactly what a blog-publish PR leaves behind: a valid <url> block
+  // for a page with a hero photo, carrying no image entries. It must not go red
+  // on main, because the gate never ran on the PR that merged it.
+  const lenient = runSync(dir);
+  assert.equal(lenient.status, 0, "merely-incomplete entries are not a defect");
+  assert.match(lenient.stderr, /::warning::sitemap\.xml image entries are behind the pages: 1 missing entry/u);
+  assert.match(lenient.stderr, /Run: npm run sync:sitemap-images/u);
+
+  const strict = runSync(dir, ["--strict"]);
+  assert.equal(strict.status, 1, "--strict still fails closed on drift");
+  assert.match(strict.stderr, /FAILED \(--strict\)/u);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("a stale entry for a photo the page no longer shows warns and exits 0", () => {
+  // The photo file is still tracked and still served — the page simply stopped
+  // showing it. Valid sitemap, nothing broken, so: warn, do not fail.
+  const stale = SITEMAP.replace(
+    "  </url>",
+    [
+      "    <image:image>",
+      "      <image:loc>https://www.framerestorationutah.com/images/projects/cities/example-reroof.webp</image:loc>",
+      "    </image:image>",
+      "    <image:image>",
+      "      <image:loc>https://www.framerestorationutah.com/images/projects/cities/retired-reroof.webp</image:loc>",
+      "    </image:image>",
+      "  </url>",
+    ].join("\n"),
+  );
+  const dir = fixtureRepo({
+    "sitemap.xml": stale,
+    "robots.txt": ROBOTS,
+    ".vercelignore": VERCELIGNORE,
+    "locations/example.html": PAGE,
+    "images/logo-white.png": "x",
+    "images/projects/cities/example-reroof.webp": "x",
+    "images/projects/cities/retired-reroof.webp": "x",
+  });
+
+  const result = runSync(dir);
+  assert.equal(result.status, 0);
+  assert.match(result.stderr, /1 stale entry/u);
+  assert.equal(runSync(dir, ["--strict"]).status, 1);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("a listed image whose file is gone is a defect, not drift", () => {
+  const listed = SITEMAP.replace(
+    "  </url>",
+    [
+      "    <image:image>",
+      "      <image:loc>https://www.framerestorationutah.com/images/projects/cities/deleted-reroof.webp</image:loc>",
+      "    </image:image>",
+      "  </url>",
+    ].join("\n"),
+  );
+  const dir = fixtureRepo({
+    "sitemap.xml": listed,
+    "robots.txt": ROBOTS,
+    ".vercelignore": VERCELIGNORE,
+    "locations/example.html": PAGE,
+    "images/logo-white.png": "x",
+    "images/projects/cities/example-reroof.webp": "x",
+  });
+  const result = runSync(dir);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /is not a tracked file: \/images\/projects\/cities\/deleted-reroof\.webp/u);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("an off-site entry and a deprecated image tag are defects", () => {
+  const offsite = SITEMAP.replace(
+    "  </url>",
+    "    <image:image>\n      <image:loc>https://cdn.example.com/roof.webp</image:loc>\n    </image:image>\n  </url>",
+  );
+  const a = fixtureRepo({
+    "sitemap.xml": offsite,
+    "robots.txt": ROBOTS,
+    ".vercelignore": VERCELIGNORE,
+    "locations/example.html": PAGE,
+    "images/logo-white.png": "x",
+    "images/projects/cities/example-reroof.webp": "x",
+  });
+  const offsiteRun = runSync(a);
+  assert.equal(offsiteRun.status, 1);
+  assert.match(offsiteRun.stderr, /lists an image that is not on this site/u);
+  fs.rmSync(a, { recursive: true, force: true });
+
+  const deprecated = SITEMAP.replace(
+    "  </url>",
+    [
+      "    <image:image>",
+      "      <image:loc>https://www.framerestorationutah.com/images/projects/cities/example-reroof.webp</image:loc>",
+      "      <image:geo_location>Salt Lake City, Utah</image:geo_location>",
+      "    </image:image>",
+      "  </url>",
+    ].join("\n"),
+  );
+  const b = fixtureRepo({
+    "sitemap.xml": deprecated,
+    "robots.txt": ROBOTS,
+    ".vercelignore": VERCELIGNORE,
+    "locations/example.html": PAGE,
+    "images/logo-white.png": "x",
+    "images/projects/cities/example-reroof.webp": "x",
+  });
+  const deprecatedRun = runSync(b);
+  assert.equal(deprecatedRun.status, 1);
+  assert.match(deprecatedRun.stderr, /deprecated tag <image:geo_location>/u);
+  fs.rmSync(b, { recursive: true, force: true });
+});
+
+test("a malformed sitemap is a defect", () => {
+  const dir = fixtureRepo({
+    "sitemap.xml": SITEMAP.replace("</url>", ""),
+    "robots.txt": ROBOTS,
+    ".vercelignore": VERCELIGNORE,
+    "locations/example.html": PAGE,
+    "images/logo-white.png": "x",
+    "images/projects/cities/example-reroof.webp": "x",
+  });
+  const result = runSync(dir);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /is malformed/u);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
 test("the script rewrites the sitemap idempotently and leaves lastmod alone", () => {
   const dir = fixtureRepo({
     "sitemap.xml": SITEMAP,
@@ -229,7 +366,7 @@ test("the script rewrites the sitemap idempotently and leaves lastmod alone", ()
     "images/projects/cities/example-reroof.webp": "x",
   });
 
-  assert.equal(runSync(dir).status, 1, "a sitemap with no image entries is out of date");
+  assert.equal(runSync(dir, ["--strict"]).status, 1, "a sitemap with no image entries is out of date");
   assert.equal(runSync(dir, ["--write"]).status, 0);
 
   const written = fs.readFileSync(path.join(dir, "sitemap.xml"), "utf8");

@@ -20,6 +20,7 @@
     "audit:csp": "node scripts/audit-csp-contract.mjs",
     "audit:static-assets": "node scripts/audit-static-assets.mjs",
     "audit:sitemap-images": "node scripts/sync-sitemap-images.mjs --check",
+    "audit:sitemap-images:strict": "node scripts/sync-sitemap-images.mjs --check --strict",
     "sync:sitemap-images": "node scripts/sync-sitemap-images.mjs --write",
     "test:sitemap-images": "node --test scripts/lib/sitemap-images.test.mjs",
     "audit:image-location": "node scripts/audit-image-location-metadata.mjs",

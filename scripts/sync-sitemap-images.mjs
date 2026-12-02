@@ -3,12 +3,31 @@
  * Keep the Google image-sitemap entries in sitemap.xml synchronized with the
  * photographs the pages actually show.
  *
- * sitemap.xml is hand-maintained in this repo (there is no page generator; new
- * pages are added by hand and scripts/check-published-sitemap.mjs fails CI when
- * a published page is missing). So this follows the repo's other hand-file
- * convention instead: `npm run sync:sitemap-images` rewrites the file, and the
- * default --check mode fails closed on drift, the same shape as
- * scripts/sync-shared-asset-versions.mjs.
+ * sitemap.xml is hand-maintained in this repo apart from one writer:
+ * scripts/blog-publish.py appends a <url> block per published post. So
+ * `npm run sync:sitemap-images` rewrites the file, and blog-publish calls that
+ * same --write right after it edits the sitemap.
+ *
+ * WHAT --check FAILS ON, AND WHY IT IS NOT FAIL-ON-DRIFT:
+ *
+ * The "Approve to publish" PRs blog-publish produces are opened by
+ * app/github-actions, which does not trigger the compliance gate. A check that
+ * failed on merely-incomplete entries would therefore go red on main AFTER such
+ * a PR merged — taking the push gate, the production deploy gate and every
+ * later PR with it, for a sitemap that is still perfectly valid. Incomplete
+ * image entries cost nothing: Google indexes the pages exactly as before and
+ * finds the photos on its next crawl.
+ *
+ * So --check fails only on a real defect — something that is wrong, not merely
+ * behind:
+ *   - sitemap.xml is structurally broken, or a <url> has no <loc>
+ *   - a listed image does not exist, is not tracked, is excluded from the
+ *     deployment by .vercelignore, or is blocked by robots.txt
+ *   - a listed image points at another host
+ *   - a deprecated image tag (caption/title/geo_location/license) is present
+ *   - a sitemap size, URL-count or images-per-URL limit is exceeded
+ * and warns, exiting 0, when entries are simply incomplete or stale relative to
+ * the pages. --strict restores fail-on-any-drift for local use.
  *
  * It touches ONLY the image entries. <loc>, <lastmod>, <changefreq> and
  * <priority> are never read for their value, never reordered and never
@@ -31,6 +50,7 @@ import { fileURLToPath } from "node:url";
 import {
   absoluteImageUrl,
   contentImagesForPage,
+  resolveSiteImage,
   robotsBlocks,
   robotsDisallowRules,
 } from "./lib/sitemap-images.mjs";
@@ -42,8 +62,10 @@ const root = rootFlag === -1
   ? path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
   : path.resolve(process.argv[rootFlag + 1] ?? ".");
 const write = process.argv.includes("--write");
+const strict = process.argv.includes("--strict");
 const json = process.argv.includes("--json");
 const IMAGE_NS = "http://www.google.com/schemas/sitemap-image/1.1";
+const DEPRECATED_TAGS = ["image:caption", "image:title", "image:geo_location", "image:license"];
 
 // Sitemap protocol limits, plus Google's image-extension limit.
 const MAX_URLS = 50_000;
@@ -124,34 +146,64 @@ const original = fs.readFileSync(sitemapPath, "utf8");
 const tracked = trackedFiles();
 const robotsRules = robotsDisallowRules(fs.readFileSync(path.join(root, "robots.txt"), "utf8"));
 
+// --- structural sanity, without a parser dependency --------------------------
+for (const [open, close] of [["<urlset", "</urlset>"], ["<url>", "</url>"],
+  ["<image:image>", "</image:image>"], ["<image:loc>", "</image:loc>"]]) {
+  const opens = original.split(open).length - 1;
+  const closes = original.split(close).length - 1;
+  if (opens !== closes) {
+    failures.push(`sitemap.xml is malformed: ${opens} ${open} but ${closes} ${close}`);
+  }
+}
+for (const tag of DEPRECATED_TAGS) {
+  if (original.includes(`<${tag}`)) {
+    failures.push(`sitemap.xml carries the deprecated tag <${tag}> — Google ignores it, and geo_location would claim where a photo was taken`);
+  }
+}
+
 // --- collect, per sitemap URL, the photographs its page shows -----------------
 const blocks = [...original.matchAll(/<url>[\s\S]*?<\/url>/gu)];
 const perUrl = [];
 const wanted = new Set();
+const listed = new Set();
 
 for (const match of blocks) {
   const block = match[0];
   const loc = /<loc>\s*([^<]+?)\s*<\/loc>/u.exec(block)?.[1];
   if (!loc) {
     failures.push("sitemap.xml contains a <url> block with no <loc>");
-    perUrl.push({ block: match, images: [] });
+    perUrl.push({ block: match, images: [], existing: [] });
     continue;
   }
+
+  // What the file already lists for this URL, so a bad entry is caught even
+  // when nothing about the page changed.
+  const existing = [];
+  for (const entry of block.matchAll(/<image:loc>\s*([^<]+?)\s*<\/image:loc>/gu)) {
+    const value = entry[1];
+    existing.push(value);
+    const rel = resolveSiteImage(value, "index.html");
+    if (!rel) failures.push(`${loc} lists an image that is not on this site: ${value}`);
+    else listed.add(rel);
+  }
+
   const page = localPageForUrl(loc);
   if (!page) {
     failures.push(`${loc} has no local page file`);
-    perUrl.push({ block: match, loc, images: [] });
+    perUrl.push({ block: match, loc, images: [], existing });
     continue;
   }
   const html = fs.readFileSync(path.join(root, page), "utf8");
   const images = contentImagesForPage(html, page);
   for (const rel of images) wanted.add(rel);
-  perUrl.push({ block: match, loc, page, images });
+  perUrl.push({ block: match, loc, page, images, existing });
 }
 
-// --- every listed image must exist, be tracked, be deployed and be crawlable --
-const ignored = ignoredDeploymentFiles([...wanted]);
-for (const rel of [...wanted].sort()) {
+// --- every image, listed or about to be, must exist, be tracked, be deployed
+// --- and be crawlable. A photo Vercel does not serve is a broken promise.
+const checked = new Set([...wanted, ...listed]);
+const ignored = ignoredDeploymentFiles([...checked]);
+for (const rel of [...checked].sort()) {
   if (!tracked.has(rel)) failures.push(`image is not a tracked file: /${rel}`);
   else if (!fs.existsSync(path.join(root, rel)) || !fs.statSync(path.join(root, rel)).isFile()) {
     failures.push(`image is missing from the working tree: /${rel}`);
@@ -160,8 +212,9 @@ for (const rel of [...wanted].sort()) {
   if (robotsBlocks(robotsRules, `/${rel}`)) failures.push(`image is blocked by robots.txt: /${rel}`);
 }
 for (const entry of perUrl) {
-  if (entry.images.length > MAX_IMAGES_PER_URL) {
-    failures.push(`${entry.loc} lists ${entry.images.length} images, over Google's ${MAX_IMAGES_PER_URL} per URL`);
+  const most = Math.max(entry.images.length, entry.existing?.length ?? 0);
+  if (most > MAX_IMAGES_PER_URL) {
+    failures.push(`${entry.loc} lists ${most} images, over Google's ${MAX_IMAGES_PER_URL} per URL`);
   }
 }
 if (blocks.length > MAX_URLS) failures.push(`sitemap.xml holds ${blocks.length} URLs, over the ${MAX_URLS} limit`);
@@ -201,6 +254,20 @@ if (!new RegExp(`xmlns:image\\s*=\\s*["']${IMAGE_NS}["']`, "u").test(rebuilt)) {
 const bytes = Buffer.byteLength(rebuilt, "utf8");
 if (bytes > MAX_BYTES) failures.push(`sitemap.xml would be ${bytes} bytes, over the ${MAX_BYTES} limit`);
 
+// --- drift: entries merely behind the pages, which is not a defect -----------
+let urlsMissingEntries = 0;
+let missingEntries = 0;
+let staleEntries = 0;
+for (const entry of perUrl) {
+  const have = new Set(entry.existing ?? []);
+  const want = new Set((entry.images ?? []).map(absoluteImageUrl));
+  const absent = [...want].filter((url) => !have.has(url)).length;
+  if (absent) urlsMissingEntries += 1;
+  missingEntries += absent;
+  staleEntries += [...have].filter((url) => !want.has(url)).length;
+}
+const drift = rebuilt !== original;
+
 // --- report ------------------------------------------------------------------
 const withImages = perUrl.filter((entry) => entry.images.length);
 const totalEntries = withImages.reduce((sum, entry) => sum + entry.images.length, 0);
@@ -210,6 +277,10 @@ const summary = {
   imageEntries: totalEntries,
   distinctImageFiles: wanted.size,
   bytes,
+  urlsMissingEntries,
+  missingEntries,
+  staleEntries,
+  drift,
   topPages: [...withImages]
     .sort((a, b) => b.images.length - a.images.length || a.loc.localeCompare(b.loc))
     .slice(0, 5)
@@ -218,14 +289,14 @@ const summary = {
 
 if (failures.length) {
   for (const failure of failures) console.error(`::error::${failure}`);
-  console.error(`Sitemap image sync FAILED: ${failures.length} issue(s)`);
+  console.error(`Sitemap image sync FAILED: ${failures.length} defect(s)`);
   process.exit(1);
 }
 
-if (json) console.log(JSON.stringify({ ...summary, drift: rebuilt !== original }, null, 2));
+if (json) console.log(JSON.stringify(summary, null, 2));
 
 if (write) {
-  if (rebuilt !== original) fs.writeFileSync(sitemapPath, rebuilt);
+  if (drift) fs.writeFileSync(sitemapPath, rebuilt);
   if (!json) {
     console.log(
       `Updated sitemap.xml image entries: ${summary.imageEntries} entry/entries across ` +
@@ -236,10 +307,27 @@ if (write) {
   process.exit(0);
 }
 
-if (rebuilt !== original) {
-  console.error("Sitemap image audit FAILED: sitemap.xml image entries are out of date");
-  console.error("Run: npm run sync:sitemap-images");
-  process.exit(1);
+if (drift) {
+  const detail = `${missingEntries} missing entry/entries across ${urlsMissingEntries} URL(s), ${staleEntries} stale entry/entries`;
+  if (strict) {
+    console.error(`::error::sitemap.xml image entries are out of date: ${detail}`);
+    console.error("Sitemap image audit FAILED (--strict): image entries are out of date");
+    console.error("Run: npm run sync:sitemap-images");
+    process.exit(1);
+  }
+  // Not a defect: the sitemap is valid and every listed photo is real and
+  // served. Google indexes the pages exactly as before and finds the rest on
+  // its next crawl. Failing here would redden main for a blog post that
+  // merged through a PR the compliance gate never saw.
+  console.warn(`::warning::sitemap.xml image entries are behind the pages: ${detail}`);
+  console.warn("Run: npm run sync:sitemap-images");
+  if (!json) {
+    console.log(
+      `PASS sitemap images (with warning): ${summary.urls} URL(s) valid, every listed photo is tracked, ` +
+      `deployed and crawlable; ${detail}`,
+    );
+  }
+  process.exit(0);
 }
 
 if (!json) {

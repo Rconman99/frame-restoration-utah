@@ -48,15 +48,26 @@ name: hook-guards
 #                   in sitemap.xml (scripts/lib/sitemap-images.mjs) still exclude
 #                   brand marks, icons and off-site sources, still collapse width
 #                   and format variants to one entry per photo, and still fail
-#                   closed on an image that is untracked, undeployable or blocked
-#                   by robots.txt. The last three are proven by driving the real
-#                   scripts/sync-sitemap-images.mjs against a throwaway git
-#                   repository built in code — no fixture photo is committed.
-#                   The sync itself is blocking inside `npm run audit:public-seo`
+#                   closed on a real defect — a malformed sitemap, a deprecated
+#                   image tag, an off-site entry, or an image that is untracked,
+#                   undeployable or blocked by robots.txt — while entries that
+#                   are merely incomplete or stale relative to the pages only
+#                   WARN and exit 0. That split is the point: scripts/
+#                   blog-publish.py appends a <url> block per post and its
+#                   "Approve to publish" PRs are opened by app/github-actions,
+#                   which the compliance gate does not run on, so a check that
+#                   failed on incomplete entries would redden main (and the
+#                   deploy gate, and every later PR) the moment one merged.
+#                   blog-publish calls the --write sync itself, so the gap closes
+#                   where it opens; --strict restores fail-on-drift locally.
+#                   The defect cases are proven by driving the real
+#                   scripts/sync-sitemap-images.mjs against throwaway git
+#                   repositories built in code — no fixture photo is committed.
+#                   The audit itself runs inside `npm run audit:public-seo`
 #                   (compliance-gate's "Public SEO surface drift" job), which is
-#                   why this test of it is blocking too: rules that quietly
-#                   stopped excluding the logo would publish it to Google Images
-#                   as a job photo with the gate still green.
+#                   why this test of it is blocking: rules that quietly stopped
+#                   excluding the logo would publish it to Google Images as a job
+#                   photo with the gate still green.
 #   overlap-check   the pure functions behind .github/scripts/overlap-check.mjs
 #                   (lane parsing, the shared-file list, ownership and staleness,
 #                   the rendered comment) still behave. Fixtures only — no
@@ -89,6 +100,7 @@ on:
       - "scripts/lib/sitemap-images.mjs"
       - "scripts/lib/sitemap-images.test.mjs"
       - "scripts/sync-sitemap-images.mjs"
+      - "scripts/blog-publish.py"
       - "sitemap.xml"
       - "robots.txt"
       - ".vercelignore"
