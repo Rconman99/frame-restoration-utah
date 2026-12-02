@@ -32,6 +32,18 @@ name: hook-guards
 #                   20261027230000 is applied with its history row missing. The
 #                   stub-driven suite discards that SQL, so without this job it
 #                   is never executed anywhere.
+#   image-location-metadata
+#                   the detector and stripper behind the NO-IMAGE-LOCATION guard
+#                   (scripts/lib/image-location-metadata.mjs) still find embedded
+#                   location metadata and still remove it losslessly, including
+#                   preserving a non-1 EXIF Orientation. Fixtures are built in
+#                   code into a temp directory — no photograph with real
+#                   coordinates is ever committed as test data, and nothing the
+#                   test writes can be seen by the repo-wide scan. The guard
+#                   itself is blocking inside scripts/audit-static-assets.mjs
+#                   (compliance-gate), which is why this test of it is blocking
+#                   too: a detector that silently stopped detecting would make
+#                   that gate pass on a photo that still carries a GPS fix.
 #   overlap-check   the pure functions behind .github/scripts/overlap-check.mjs
 #                   (lane parsing, the shared-file list, ownership and staleness,
 #                   the rendered comment) still behave. Fixtures only — no
@@ -57,6 +69,10 @@ on:
       - "scripts/roof-cost-calculator.test.mjs"
       - "scripts/no-published-prices.test.mjs"
       - "scripts/no-published-prices-blog.test.mjs"
+      - "scripts/lib/image-location-metadata.mjs"
+      - "scripts/image-location-metadata.test.mjs"
+      - "scripts/audit-image-location-metadata.mjs"
+      - "scripts/strip-image-location-metadata.mjs"
       - "scripts/run-lead-migrations.sh"
       - "scripts/run-lead-migrations.test.mjs"
       - "supabase/migrations/20261027221000_lead_spam_classification.sql"
@@ -126,6 +142,16 @@ jobs:
         with:
           node-version: 22
       - run: npm run test:no-prices-blog
+  image-location-metadata:
+    name: Image location-metadata detector and stripper
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 22
+      - run: npm run test:image-location
   overlap-check:
     name: Overlap check pure functions
     runs-on: ubuntu-latest
