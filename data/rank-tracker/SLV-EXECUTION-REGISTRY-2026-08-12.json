@@ -23,7 +23,7 @@
   "sources": {
     "portfolio": {
       "file": "data/rank-tracker/SLV-18-CITY-GOAL-PORTFOLIO-2026-08-12.json",
-      "sha256": "f885699e3b55192aefade484d9ec974f65372133c8a11bfa17923fec7338b739"
+      "sha256": "9bf91b4a0e0c6cd65fb18499ae0dce5d6e78045db9e40c0820f924b2678ac22b"
     },
     "corePriority": {
       "file": "data/rank-tracker/SLV-PRIORITY-2026-08-12.json",
@@ -51,19 +51,19 @@
     },
     "expansionArchitecture": {
       "file": "data/rank-tracker/SLV-EXPANSION-ARCHITECTURE-2026-08-12.json",
-      "sha256": "dd476598cb46747729fe979c051beab1e3ce18e6f8ce4e5e8f36e8a883eb4a85"
+      "sha256": "7ffbcef7ea3874057f7cb12b69b6058cba74e51e98408e14a762410e9cfaaaf3"
     },
     "entityHealth": {
       "file": "data/rank-tracker/SLV-ENTITY-HEALTH-2026-08-12.json",
-      "sha256": "907fad71ba8575d7e74a22daf9239f2aa2587eaf6fc1e2f7b2d082a5b15de9a0"
+      "sha256": "4a4516091c988b4be2113774f2ed942c66aebfb45a60fa23ac3a012804630209"
     },
     "weeklyDecisions": {
       "file": "data/rank-tracker/SLV-WEEKLY-DECISIONS-2026-08-12.json",
-      "sha256": "04219771062011c023455e99c0ae6a81ad8245807f1fa3bbcae44c7972d77677"
+      "sha256": "8ed418e3e03325dcadd12c05a9ab87933700bf381ed6a9298f8704a6f9229a8a"
     },
     "gscAttribution": {
       "file": "data/rank-tracker/SLV-GSC-URL-ATTRIBUTION-LATEST.json",
-      "sha256": "ea0e942e5339ae5d1def4dfc4d2d2ef8d4c8825b63541650ccf32eb4ede25c59"
+      "sha256": "b54aebe5cc37f4446d3d5190b133176f91118467f1996bd22845d4f0309d4109"
     },
     "consumerAi": {
       "file": "data/rank-tracker/SLV-CONSUMER-AI-LATEST.json",
@@ -71,11 +71,11 @@
     },
     "interventions": {
       "file": "data/rank-tracker/SLV-INTERVENTION-QUEUE-2026-08-12.json",
-      "sha256": "7890f400b41d69c1f7f41dc070513071cdc9b1076539c340808fedcdffd8ce94"
+      "sha256": "a3a368036894697050eb0924aeff830474b6029a09dc83630ecce95f29185899"
     },
     "mapsReadiness": {
       "file": "data/rank-tracker/SLV-MAPS-READINESS-2026-08-12.json",
-      "sha256": "571e839e0a48c3ac5fd5e7ee21f05caa09ed6fe3a5430da088521d1187e1b87d"
+      "sha256": "df739f109cafffc3ef8401f3ebd429f1a5d1a1e723262937011198bd77637f84"
     },
     "ownerProfileAuditRequest": {
       "file": "data/authority/SLV-GBP-OWNER-AUDIT-REQUEST-2026-08-12.json",
@@ -87,7 +87,7 @@
     },
     "ownerViewGbpEvidence": {
       "file": "data/rank-tracker/evidence/SLV-GBP-OWNER-VIEW-LATEST.json",
-      "sha256": "2053be6282edf2bfa5820dbd1d2718c291b23e623fcbf520e32ceed27dd879b5"
+      "sha256": "264eedbed6376a1e7ad0b8f158713b18de981d97bce31363bcbd396887e2eebf"
     },
     "diagnosisBundleRelease": {
       "file": "data/rank-tracker/evidence/SLV-DIAGNOSIS-BUNDLE-RELEASE-2026-08-12.json",
@@ -189,10 +189,10 @@
     {
       "id": "exact-cid-maps-readiness",
       "class": "system-fixable-on-evidence-refresh",
-      "state": "owner-evidence-and-exact-cid-review-baselines-needed",
+      "state": "city-maps-lanes-ready-for-reviewed-selection",
       "source": "data/rank-tracker/SLV-MAPS-READINESS-2026-08-12.json",
       "exactCidReturned": 0,
-      "citiesPendingServiceAreaEvidence": 16,
+      "citiesPendingServiceAreaEvidence": 0,
       "decision": "Use Google's relevance, distance, and prominence model per city; measure distance, verify relevance facts, and earn prominence without fake locations, duplicate profiles, name/category stuffing, or review manipulation."
     }
   ],
@@ -233,21 +233,7 @@
       "publicMutationPerformed": false
     }
   ],
-  "ownerEvidenceNeeded": [
-    {
-      "id": "frame-utah-slv-exact-cid-owner-profile-audit-v1",
-      "state": "draft-only-not-sent",
-      "file": "data/authority/SLV-GBP-OWNER-AUDIT-REQUEST-2026-08-12.json",
-      "publicMutationPerformed": false
-    },
-    {
-      "id": "frame-utah-slv-current-service-area-evidence-v1",
-      "state": "ready-not-sent",
-      "file": "data/authority/SLV-SERVICE-AREA-EVIDENCE-REQUEST-2026-08-12.json",
-      "cities": 16,
-      "publicMutationPerformed": false
-    }
-  ],
+  "ownerEvidenceNeeded": [],
   "prohibited": [
     "No public page edit before the exact governing owner approval is recorded.",
     "No GBP, review, directory, service-area, indexing, outreach, DNS, ads, owner-message, or other public-account mutation from this registry.",
@@ -327,7 +313,7 @@
         }
       },
       "mapsReadiness": {
-        "lane": "exact-cid-review-and-owner-profile-audit",
+        "lane": "weekly-exact-cid-displacement-measurement",
         "packsPresent": 4,
         "exactCidReturned": 0,
         "exactCidNumberOne": 0,
@@ -344,7 +330,7 @@
             "roofer salt lake city"
           ]
         },
-        "nextAction": "Keep the Salt Lake City page frozen, measure the exact-CID review baseline, collect the owner-view profile audit, and compare the next fixed weekly panel before proposing a relevance or prominence change.",
+        "nextAction": "Continue the fixed weekly exact-CID panel and isolate only one separately approved relevance or prominence intervention after owner evidence is complete.",
         "mutationAuthorized": false
       },
       "universalDependencies": [
@@ -501,13 +487,13 @@
         "acceptanceCheck": "The Magna cleanup passes all release gates and roof replacement magna remains protected through the declared observation window.",
         "scoreVector": {
           "businessValue": 10,
-          "confidence": 8,
+          "confidence": 10,
           "leadValue": 10,
           "authorityValue": 10,
           "learningValue": 6,
           "implementationCost": 5,
           "complianceRisk": 8,
-          "customerBlockerRisk": 8,
+          "customerBlockerRisk": 4,
           "maintenanceCost": 2,
           "sourceBiasRisk": 2,
           "recencyBiasRisk": 1
@@ -522,7 +508,7 @@
         }
       },
       "mapsReadiness": {
-        "lane": "service-area-proof-before-exact-cid-planning",
+        "lane": "owner-gated-page-identity-correction",
         "packsPresent": 4,
         "exactCidReturned": 0,
         "exactCidNumberOne": 0,
@@ -539,7 +525,7 @@
             "roof replacement magna"
           ]
         },
-        "nextAction": "Obtain current owner-view service-area evidence for Magna and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
+        "nextAction": "Collect the exact-CID review and owner-profile baselines, then request the pinned Millcreek page-identity correction separately; preserve the owned AIO citation and do not edit GBP from this ledger.",
         "mutationAuthorized": false
       },
       "universalDependencies": [
@@ -598,13 +584,13 @@
         "acceptanceCheck": "The Kearns cleanup passes all release gates and roof replacement kearns remains protected through the declared observation window.",
         "scoreVector": {
           "businessValue": 10,
-          "confidence": 8,
+          "confidence": 10,
           "leadValue": 10,
           "authorityValue": 5,
           "learningValue": 6,
           "implementationCost": 5,
           "complianceRisk": 8,
-          "customerBlockerRisk": 8,
+          "customerBlockerRisk": 4,
           "maintenanceCost": 2,
           "sourceBiasRisk": 2,
           "recencyBiasRisk": 1
@@ -619,7 +605,7 @@
         }
       },
       "mapsReadiness": {
-        "lane": "service-area-proof-before-exact-cid-planning",
+        "lane": "owner-gated-page-identity-correction",
         "packsPresent": 4,
         "exactCidReturned": 0,
         "exactCidNumberOne": 0,
@@ -637,7 +623,7 @@
             "roofer kearns"
           ]
         },
-        "nextAction": "Obtain current owner-view service-area evidence for Kearns and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
+        "nextAction": "Collect the exact-CID review and owner-profile baselines, then request the pinned Millcreek page-identity correction separately; preserve the owned AIO citation and do not edit GBP from this ledger.",
         "mutationAuthorized": false
       },
       "universalDependencies": [
@@ -694,13 +680,13 @@
         "acceptanceCheck": "Keep only if roofing contractor sandy is position 12 or better in each of the final two weekly panels and the four-query mean rank is 11.5 or better in both panels. A current receipt separately classifies Sandy for CID 5689850818145735734.",
         "scoreVector": {
           "businessValue": 10,
-          "confidence": 6,
+          "confidence": 8,
           "leadValue": 3,
           "authorityValue": 7,
           "learningValue": 6,
           "implementationCost": 5,
           "complianceRisk": 8,
-          "customerBlockerRisk": 8,
+          "customerBlockerRisk": 4,
           "maintenanceCost": 2,
           "sourceBiasRisk": 2,
           "recencyBiasRisk": 1
@@ -715,7 +701,7 @@
         }
       },
       "mapsReadiness": {
-        "lane": "service-area-proof-before-exact-cid-planning",
+        "lane": "owner-gated-page-identity-correction",
         "packsPresent": 4,
         "exactCidReturned": 0,
         "exactCidNumberOne": 0,
@@ -733,7 +719,7 @@
             "roofer sandy"
           ]
         },
-        "nextAction": "Obtain current owner-view service-area evidence for Sandy and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
+        "nextAction": "Collect the exact-CID review and owner-profile baselines, then request the pinned Millcreek page-identity correction separately; preserve the owned AIO citation and do not edit GBP from this ledger.",
         "mutationAuthorized": false
       },
       "universalDependencies": [
@@ -794,13 +780,13 @@
         "acceptanceCheck": "Current query-to-URL evidence no longer depends on the pre-redirect window; the position-4 roof-replacement foothold and all protected routes remain intact; a current receipt separately classifies Holladay for CID 5689850818145735734.",
         "scoreVector": {
           "businessValue": 10,
-          "confidence": 6,
+          "confidence": 8,
           "leadValue": 8,
           "authorityValue": 7,
           "learningValue": 6,
           "implementationCost": 3,
           "complianceRisk": 1,
-          "customerBlockerRisk": 8,
+          "customerBlockerRisk": 4,
           "maintenanceCost": 2,
           "sourceBiasRisk": 2,
           "recencyBiasRisk": 1
@@ -815,7 +801,7 @@
         }
       },
       "mapsReadiness": {
-        "lane": "service-area-proof-before-exact-cid-planning",
+        "lane": "owner-gated-page-identity-correction",
         "packsPresent": 4,
         "exactCidReturned": 0,
         "exactCidNumberOne": 0,
@@ -833,7 +819,7 @@
             "roofer holladay"
           ]
         },
-        "nextAction": "Obtain current owner-view service-area evidence for Holladay and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
+        "nextAction": "Collect the exact-CID review and owner-profile baselines, then request the pinned Millcreek page-identity correction separately; preserve the owned AIO citation and do not edit GBP from this ledger.",
         "mutationAuthorized": false
       },
       "universalDependencies": [
@@ -892,13 +878,13 @@
         "acceptanceCheck": "A refreshed diagnosis names the current GSC snapshot hash and classifies Cottonwood Heights's alternate URL evidence before any redirect, canonical, noindex, deletion, title, H1, copy, schema, or internal-link change is considered.",
         "scoreVector": {
           "businessValue": 10,
-          "confidence": 6,
+          "confidence": 8,
           "leadValue": 5,
           "authorityValue": 7,
           "learningValue": 6,
           "implementationCost": 3,
           "complianceRisk": 1,
-          "customerBlockerRisk": 8,
+          "customerBlockerRisk": 4,
           "maintenanceCost": 2,
           "sourceBiasRisk": 2,
           "recencyBiasRisk": 1
@@ -913,7 +899,7 @@
         }
       },
       "mapsReadiness": {
-        "lane": "service-area-proof-before-exact-cid-planning",
+        "lane": "owner-gated-page-identity-correction",
         "packsPresent": 4,
         "exactCidReturned": 0,
         "exactCidNumberOne": 0,
@@ -931,7 +917,7 @@
             "roofer cottonwood heights"
           ]
         },
-        "nextAction": "Obtain current owner-view service-area evidence for Cottonwood Heights and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
+        "nextAction": "Collect the exact-CID review and owner-profile baselines, then request the pinned Millcreek page-identity correction separately; preserve the owned AIO citation and do not edit GBP from this ledger.",
         "mutationAuthorized": false
       },
       "universalDependencies": [
@@ -974,27 +960,27 @@
         "alternateNormalizedUrls": [],
         "nextEvidenceAction": "Preserve the intended city hub and all related routes; use the next complete targeted GSC read before selecting an architecture or intent experiment."
       },
-      "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+      "lane": "targeted-gsc-before-single-variable-intent-test",
       "action": "Obtain current Salt Lake Valley service-area evidence and the next exact-query GSC attribution for Murray; request the bounded expansion cleanup separately, but do not change identity or commercial intent until those evidence gates pass.",
       "actionClass": "owner-or-evidence-input-needed",
       "gate": "service-area-evidence-plus-targeted-gsc-plus-explicit-cleanup-approval",
       "publicApprovalPacket": "data/authority/SLV-EXPANSION-PUBLIC-REMEDIATION-PACKET-2026-08-12.json",
       "ownerApprovalPhrase": "I explicitly approve editing and publishing the 12-page Salt Lake Valley expansion integrity cleanup defined in packet frame-utah-slv-twelve-page-expansion-public-integrity-cleanup-v1, with expansion identities, titles, H1s, canonicals, and protected related routes unchanged.",
       "intervention": {
-        "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+        "lane": "targeted-gsc-before-single-variable-intent-test",
         "decision": "Request input",
         "selectedAction": "Obtain current Salt Lake Valley service-area evidence and the next exact-query GSC attribution for Murray; request the bounded expansion cleanup separately, but do not change identity or commercial intent until those evidence gates pass.",
         "gate": "service-area-evidence-plus-targeted-gsc-plus-explicit-cleanup-approval",
         "acceptanceCheck": "A current receipt explicitly classifies Murray for CID 5689850818145735734, all four exact queries are requested without treating missing rows as zero, and any approved cleanup passes the full release gate.",
         "scoreVector": {
           "businessValue": 10,
-          "confidence": 6,
+          "confidence": 8,
           "leadValue": 8,
           "authorityValue": 5,
           "learningValue": 6,
           "implementationCost": 5,
           "complianceRisk": 8,
-          "customerBlockerRisk": 8,
+          "customerBlockerRisk": 4,
           "maintenanceCost": 2,
           "sourceBiasRisk": 2,
           "recencyBiasRisk": 1
@@ -1009,7 +995,7 @@
         }
       },
       "mapsReadiness": {
-        "lane": "service-area-proof-before-exact-cid-planning",
+        "lane": "owner-gated-page-identity-correction",
         "packsPresent": 4,
         "exactCidReturned": 0,
         "exactCidNumberOne": 0,
@@ -1027,7 +1013,7 @@
             "roofer murray"
           ]
         },
-        "nextAction": "Obtain current owner-view service-area evidence for Murray and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
+        "nextAction": "Collect the exact-CID review and owner-profile baselines, then request the pinned Millcreek page-identity correction separately; preserve the owned AIO citation and do not edit GBP from this ledger.",
         "mutationAuthorized": false
       },
       "universalDependencies": [
@@ -1070,27 +1056,27 @@
         "alternateNormalizedUrls": [],
         "nextEvidenceAction": "Preserve the intended city hub and all related routes; use the next complete targeted GSC read before selecting an architecture or intent experiment."
       },
-      "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+      "lane": "targeted-gsc-before-single-variable-intent-test",
       "action": "Obtain current Salt Lake Valley service-area evidence and the next exact-query GSC attribution for Riverton; request the bounded expansion cleanup separately, but do not change identity or commercial intent until those evidence gates pass.",
       "actionClass": "owner-or-evidence-input-needed",
       "gate": "service-area-evidence-plus-targeted-gsc-plus-explicit-cleanup-approval",
       "publicApprovalPacket": "data/authority/SLV-EXPANSION-PUBLIC-REMEDIATION-PACKET-2026-08-12.json",
       "ownerApprovalPhrase": "I explicitly approve editing and publishing the 12-page Salt Lake Valley expansion integrity cleanup defined in packet frame-utah-slv-twelve-page-expansion-public-integrity-cleanup-v1, with expansion identities, titles, H1s, canonicals, and protected related routes unchanged.",
       "intervention": {
-        "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+        "lane": "targeted-gsc-before-single-variable-intent-test",
         "decision": "Request input",
         "selectedAction": "Obtain current Salt Lake Valley service-area evidence and the next exact-query GSC attribution for Riverton; request the bounded expansion cleanup separately, but do not change identity or commercial intent until those evidence gates pass.",
         "gate": "service-area-evidence-plus-targeted-gsc-plus-explicit-cleanup-approval",
         "acceptanceCheck": "A current receipt explicitly classifies Riverton for CID 5689850818145735734, all four exact queries are requested without treating missing rows as zero, and any approved cleanup passes the full release gate.",
         "scoreVector": {
           "businessValue": 10,
-          "confidence": 6,
+          "confidence": 8,
           "leadValue": 8,
           "authorityValue": 5,
           "learningValue": 6,
           "implementationCost": 5,
           "complianceRisk": 8,
-          "customerBlockerRisk": 8,
+          "customerBlockerRisk": 4,
           "maintenanceCost": 2,
           "sourceBiasRisk": 2,
           "recencyBiasRisk": 1
@@ -1105,7 +1091,7 @@
         }
       },
       "mapsReadiness": {
-        "lane": "service-area-proof-before-exact-cid-planning",
+        "lane": "owner-gated-page-identity-correction",
         "packsPresent": 4,
         "exactCidReturned": 0,
         "exactCidNumberOne": 0,
@@ -1123,7 +1109,7 @@
             "roofer riverton"
           ]
         },
-        "nextAction": "Obtain current owner-view service-area evidence for Riverton and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
+        "nextAction": "Collect the exact-CID review and owner-profile baselines, then request the pinned Millcreek page-identity correction separately; preserve the owned AIO citation and do not edit GBP from this ledger.",
         "mutationAuthorized": false
       },
       "universalDependencies": [
@@ -1166,27 +1152,27 @@
         "alternateNormalizedUrls": [],
         "nextEvidenceAction": "Preserve the intended city hub and all related routes; use the next complete targeted GSC read before selecting an architecture or intent experiment."
       },
-      "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+      "lane": "targeted-gsc-before-single-variable-intent-test",
       "action": "Obtain current Salt Lake Valley service-area evidence and the next exact-query GSC attribution for South Jordan; request the bounded expansion cleanup separately, but do not change identity or commercial intent until those evidence gates pass.",
       "actionClass": "owner-or-evidence-input-needed",
       "gate": "service-area-evidence-plus-targeted-gsc-plus-explicit-cleanup-approval",
       "publicApprovalPacket": "data/authority/SLV-EXPANSION-PUBLIC-REMEDIATION-PACKET-2026-08-12.json",
       "ownerApprovalPhrase": "I explicitly approve editing and publishing the 12-page Salt Lake Valley expansion integrity cleanup defined in packet frame-utah-slv-twelve-page-expansion-public-integrity-cleanup-v1, with expansion identities, titles, H1s, canonicals, and protected related routes unchanged.",
       "intervention": {
-        "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+        "lane": "targeted-gsc-before-single-variable-intent-test",
         "decision": "Request input",
         "selectedAction": "Obtain current Salt Lake Valley service-area evidence and the next exact-query GSC attribution for South Jordan; request the bounded expansion cleanup separately, but do not change identity or commercial intent until those evidence gates pass.",
         "gate": "service-area-evidence-plus-targeted-gsc-plus-explicit-cleanup-approval",
         "acceptanceCheck": "A current receipt explicitly classifies South Jordan for CID 5689850818145735734, all four exact queries are requested without treating missing rows as zero, and any approved cleanup passes the full release gate.",
         "scoreVector": {
           "businessValue": 10,
-          "confidence": 6,
+          "confidence": 8,
           "leadValue": 8,
           "authorityValue": 5,
           "learningValue": 6,
           "implementationCost": 5,
           "complianceRisk": 8,
-          "customerBlockerRisk": 8,
+          "customerBlockerRisk": 4,
           "maintenanceCost": 2,
           "sourceBiasRisk": 2,
           "recencyBiasRisk": 1
@@ -1201,7 +1187,7 @@
         }
       },
       "mapsReadiness": {
-        "lane": "service-area-proof-before-exact-cid-planning",
+        "lane": "owner-gated-page-identity-correction",
         "packsPresent": 4,
         "exactCidReturned": 0,
         "exactCidNumberOne": 0,
@@ -1219,7 +1205,7 @@
             "roofer south jordan"
           ]
         },
-        "nextAction": "Obtain current owner-view service-area evidence for South Jordan and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
+        "nextAction": "Collect the exact-CID review and owner-profile baselines, then request the pinned Millcreek page-identity correction separately; preserve the owned AIO citation and do not edit GBP from this ledger.",
         "mutationAuthorized": false
       },
       "universalDependencies": [
@@ -1262,27 +1248,27 @@
         "alternateNormalizedUrls": [],
         "nextEvidenceAction": "Preserve the intended city hub and all related routes; use the next complete targeted GSC read before selecting an architecture or intent experiment."
       },
-      "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+      "lane": "targeted-gsc-before-single-variable-intent-test",
       "action": "Obtain current Salt Lake Valley service-area evidence and the next exact-query GSC attribution for Taylorsville; request the bounded expansion cleanup separately, but do not change identity or commercial intent until those evidence gates pass.",
       "actionClass": "owner-or-evidence-input-needed",
       "gate": "service-area-evidence-plus-targeted-gsc-plus-explicit-cleanup-approval",
       "publicApprovalPacket": "data/authority/SLV-EXPANSION-PUBLIC-REMEDIATION-PACKET-2026-08-12.json",
       "ownerApprovalPhrase": "I explicitly approve editing and publishing the 12-page Salt Lake Valley expansion integrity cleanup defined in packet frame-utah-slv-twelve-page-expansion-public-integrity-cleanup-v1, with expansion identities, titles, H1s, canonicals, and protected related routes unchanged.",
       "intervention": {
-        "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+        "lane": "targeted-gsc-before-single-variable-intent-test",
         "decision": "Request input",
         "selectedAction": "Obtain current Salt Lake Valley service-area evidence and the next exact-query GSC attribution for Taylorsville; request the bounded expansion cleanup separately, but do not change identity or commercial intent until those evidence gates pass.",
         "gate": "service-area-evidence-plus-targeted-gsc-plus-explicit-cleanup-approval",
         "acceptanceCheck": "A current receipt explicitly classifies Taylorsville for CID 5689850818145735734, all four exact queries are requested without treating missing rows as zero, and any approved cleanup passes the full release gate.",
         "scoreVector": {
           "businessValue": 10,
-          "confidence": 6,
+          "confidence": 8,
           "leadValue": 7,
           "authorityValue": 5,
           "learningValue": 6,
           "implementationCost": 5,
           "complianceRisk": 8,
-          "customerBlockerRisk": 8,
+          "customerBlockerRisk": 4,
           "maintenanceCost": 2,
           "sourceBiasRisk": 2,
           "recencyBiasRisk": 1
@@ -1297,7 +1283,7 @@
         }
       },
       "mapsReadiness": {
-        "lane": "service-area-proof-before-exact-cid-planning",
+        "lane": "owner-gated-page-identity-correction",
         "packsPresent": 4,
         "exactCidReturned": 0,
         "exactCidNumberOne": 0,
@@ -1314,7 +1300,7 @@
             "roof replacement taylorsville"
           ]
         },
-        "nextAction": "Obtain current owner-view service-area evidence for Taylorsville and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
+        "nextAction": "Collect the exact-CID review and owner-profile baselines, then request the pinned Millcreek page-identity correction separately; preserve the owned AIO citation and do not edit GBP from this ledger.",
         "mutationAuthorized": false
       },
       "universalDependencies": [
@@ -1357,27 +1343,27 @@
         "alternateNormalizedUrls": [],
         "nextEvidenceAction": "Preserve the intended city hub and all related routes; use the next complete targeted GSC read before selecting an architecture or intent experiment."
       },
-      "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+      "lane": "targeted-gsc-before-single-variable-intent-test",
       "action": "Obtain current Salt Lake Valley service-area evidence and the next exact-query GSC attribution for Bluffdale; request the bounded expansion cleanup separately, but do not change identity or commercial intent until those evidence gates pass.",
       "actionClass": "owner-or-evidence-input-needed",
       "gate": "service-area-evidence-plus-targeted-gsc-plus-explicit-cleanup-approval",
       "publicApprovalPacket": "data/authority/SLV-EXPANSION-PUBLIC-REMEDIATION-PACKET-2026-08-12.json",
       "ownerApprovalPhrase": "I explicitly approve editing and publishing the 12-page Salt Lake Valley expansion integrity cleanup defined in packet frame-utah-slv-twelve-page-expansion-public-integrity-cleanup-v1, with expansion identities, titles, H1s, canonicals, and protected related routes unchanged.",
       "intervention": {
-        "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+        "lane": "targeted-gsc-before-single-variable-intent-test",
         "decision": "Request input",
         "selectedAction": "Obtain current Salt Lake Valley service-area evidence and the next exact-query GSC attribution for Bluffdale; request the bounded expansion cleanup separately, but do not change identity or commercial intent until those evidence gates pass.",
         "gate": "service-area-evidence-plus-targeted-gsc-plus-explicit-cleanup-approval",
         "acceptanceCheck": "A current receipt explicitly classifies Bluffdale for CID 5689850818145735734, all four exact queries are requested without treating missing rows as zero, and any approved cleanup passes the full release gate.",
         "scoreVector": {
           "businessValue": 10,
-          "confidence": 6,
+          "confidence": 8,
           "leadValue": 7,
           "authorityValue": 5,
           "learningValue": 6,
           "implementationCost": 5,
           "complianceRisk": 8,
-          "customerBlockerRisk": 8,
+          "customerBlockerRisk": 4,
           "maintenanceCost": 2,
           "sourceBiasRisk": 2,
           "recencyBiasRisk": 1
@@ -1392,7 +1378,7 @@
         }
       },
       "mapsReadiness": {
-        "lane": "service-area-proof-before-exact-cid-planning",
+        "lane": "owner-gated-page-identity-correction",
         "packsPresent": 4,
         "exactCidReturned": 0,
         "exactCidNumberOne": 0,
@@ -1410,7 +1396,7 @@
             "roofer bluffdale"
           ]
         },
-        "nextAction": "Obtain current owner-view service-area evidence for Bluffdale and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
+        "nextAction": "Collect the exact-CID review and owner-profile baselines, then request the pinned Millcreek page-identity correction separately; preserve the owned AIO citation and do not edit GBP from this ledger.",
         "mutationAuthorized": false
       },
       "universalDependencies": [
@@ -1453,27 +1439,27 @@
         "alternateNormalizedUrls": [],
         "nextEvidenceAction": "Preserve the intended city hub and all related routes; use the next complete targeted GSC read before selecting an architecture or intent experiment."
       },
-      "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+      "lane": "targeted-gsc-before-single-variable-intent-test",
       "action": "Obtain current Salt Lake Valley service-area evidence and the next exact-query GSC attribution for Midvale; request the bounded expansion cleanup separately, but do not change identity or commercial intent until those evidence gates pass.",
       "actionClass": "owner-or-evidence-input-needed",
       "gate": "service-area-evidence-plus-targeted-gsc-plus-explicit-cleanup-approval",
       "publicApprovalPacket": "data/authority/SLV-EXPANSION-PUBLIC-REMEDIATION-PACKET-2026-08-12.json",
       "ownerApprovalPhrase": "I explicitly approve editing and publishing the 12-page Salt Lake Valley expansion integrity cleanup defined in packet frame-utah-slv-twelve-page-expansion-public-integrity-cleanup-v1, with expansion identities, titles, H1s, canonicals, and protected related routes unchanged.",
       "intervention": {
-        "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+        "lane": "targeted-gsc-before-single-variable-intent-test",
         "decision": "Request input",
         "selectedAction": "Obtain current Salt Lake Valley service-area evidence and the next exact-query GSC attribution for Midvale; request the bounded expansion cleanup separately, but do not change identity or commercial intent until those evidence gates pass.",
         "gate": "service-area-evidence-plus-targeted-gsc-plus-explicit-cleanup-approval",
         "acceptanceCheck": "A current receipt explicitly classifies Midvale for CID 5689850818145735734, all four exact queries are requested without treating missing rows as zero, and any approved cleanup passes the full release gate.",
         "scoreVector": {
           "businessValue": 10,
-          "confidence": 6,
+          "confidence": 8,
           "leadValue": 7,
           "authorityValue": 5,
           "learningValue": 6,
           "implementationCost": 5,
           "complianceRisk": 8,
-          "customerBlockerRisk": 8,
+          "customerBlockerRisk": 4,
           "maintenanceCost": 2,
           "sourceBiasRisk": 2,
           "recencyBiasRisk": 1
@@ -1488,7 +1474,7 @@
         }
       },
       "mapsReadiness": {
-        "lane": "service-area-proof-before-exact-cid-planning",
+        "lane": "owner-gated-page-identity-correction",
         "packsPresent": 4,
         "exactCidReturned": 0,
         "exactCidNumberOne": 0,
@@ -1506,7 +1492,7 @@
             "roofer midvale"
           ]
         },
-        "nextAction": "Obtain current owner-view service-area evidence for Midvale and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
+        "nextAction": "Collect the exact-CID review and owner-profile baselines, then request the pinned Millcreek page-identity correction separately; preserve the owned AIO citation and do not edit GBP from this ledger.",
         "mutationAuthorized": false
       },
       "universalDependencies": [
@@ -1563,13 +1549,13 @@
         "acceptanceCheck": "A refreshed diagnosis names the current GSC snapshot hash and classifies Herriman's alternate URL evidence before any redirect, canonical, noindex, deletion, title, H1, copy, schema, or internal-link change is considered.",
         "scoreVector": {
           "businessValue": 10,
-          "confidence": 6,
+          "confidence": 8,
           "leadValue": 5,
           "authorityValue": 5,
           "learningValue": 6,
           "implementationCost": 3,
           "complianceRisk": 1,
-          "customerBlockerRisk": 8,
+          "customerBlockerRisk": 4,
           "maintenanceCost": 2,
           "sourceBiasRisk": 2,
           "recencyBiasRisk": 1
@@ -1584,7 +1570,7 @@
         }
       },
       "mapsReadiness": {
-        "lane": "service-area-proof-before-exact-cid-planning",
+        "lane": "owner-gated-page-identity-correction",
         "packsPresent": 4,
         "exactCidReturned": 0,
         "exactCidNumberOne": 0,
@@ -1602,7 +1588,7 @@
             "roofer herriman"
           ]
         },
-        "nextAction": "Obtain current owner-view service-area evidence for Herriman and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
+        "nextAction": "Collect the exact-CID review and owner-profile baselines, then request the pinned Millcreek page-identity correction separately; preserve the owned AIO citation and do not edit GBP from this ledger.",
         "mutationAuthorized": false
       },
       "universalDependencies": [
@@ -1645,27 +1631,27 @@
         "alternateNormalizedUrls": [],
         "nextEvidenceAction": "Preserve the intended city hub and all related routes; use the next complete targeted GSC read before selecting an architecture or intent experiment."
       },
-      "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+      "lane": "targeted-gsc-before-single-variable-intent-test",
       "action": "Obtain current Salt Lake Valley service-area evidence and the next exact-query GSC attribution for West Valley City; request the bounded expansion cleanup separately, but do not change identity or commercial intent until those evidence gates pass.",
       "actionClass": "owner-or-evidence-input-needed",
       "gate": "service-area-evidence-plus-targeted-gsc-plus-explicit-cleanup-approval",
       "publicApprovalPacket": "data/authority/SLV-EXPANSION-PUBLIC-REMEDIATION-PACKET-2026-08-12.json",
       "ownerApprovalPhrase": "I explicitly approve editing and publishing the 12-page Salt Lake Valley expansion integrity cleanup defined in packet frame-utah-slv-twelve-page-expansion-public-integrity-cleanup-v1, with expansion identities, titles, H1s, canonicals, and protected related routes unchanged.",
       "intervention": {
-        "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+        "lane": "targeted-gsc-before-single-variable-intent-test",
         "decision": "Request input",
         "selectedAction": "Obtain current Salt Lake Valley service-area evidence and the next exact-query GSC attribution for West Valley City; request the bounded expansion cleanup separately, but do not change identity or commercial intent until those evidence gates pass.",
         "gate": "service-area-evidence-plus-targeted-gsc-plus-explicit-cleanup-approval",
         "acceptanceCheck": "A current receipt explicitly classifies West Valley City for CID 5689850818145735734, all four exact queries are requested without treating missing rows as zero, and any approved cleanup passes the full release gate.",
         "scoreVector": {
           "businessValue": 10,
-          "confidence": 6,
+          "confidence": 8,
           "leadValue": 5,
           "authorityValue": 5,
           "learningValue": 6,
           "implementationCost": 5,
           "complianceRisk": 8,
-          "customerBlockerRisk": 8,
+          "customerBlockerRisk": 4,
           "maintenanceCost": 2,
           "sourceBiasRisk": 2,
           "recencyBiasRisk": 1
@@ -1680,7 +1666,7 @@
         }
       },
       "mapsReadiness": {
-        "lane": "service-area-proof-before-exact-cid-planning",
+        "lane": "owner-gated-page-identity-correction",
         "packsPresent": 4,
         "exactCidReturned": 0,
         "exactCidNumberOne": 0,
@@ -1698,7 +1684,7 @@
             "roofer west valley city"
           ]
         },
-        "nextAction": "Obtain current owner-view service-area evidence for West Valley City and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
+        "nextAction": "Collect the exact-CID review and owner-profile baselines, then request the pinned Millcreek page-identity correction separately; preserve the owned AIO citation and do not edit GBP from this ledger.",
         "mutationAuthorized": false
       },
       "universalDependencies": [
@@ -1755,13 +1741,13 @@
         "acceptanceCheck": "Keep only if at least two of the four fixed commercial queries return exact organic ranks within the top 30 in each of the final two weekly panels, with no integrity regression. A current receipt separately classifies Draper for CID 5689850818145735734.",
         "scoreVector": {
           "businessValue": 10,
-          "confidence": 6,
+          "confidence": 8,
           "leadValue": 5,
           "authorityValue": 7,
           "learningValue": 6,
           "implementationCost": 5,
           "complianceRisk": 8,
-          "customerBlockerRisk": 8,
+          "customerBlockerRisk": 4,
           "maintenanceCost": 2,
           "sourceBiasRisk": 2,
           "recencyBiasRisk": 1
@@ -1776,7 +1762,7 @@
         }
       },
       "mapsReadiness": {
-        "lane": "service-area-proof-before-exact-cid-planning",
+        "lane": "owner-gated-page-identity-correction",
         "packsPresent": 4,
         "exactCidReturned": 0,
         "exactCidNumberOne": 0,
@@ -1794,7 +1780,7 @@
             "roofer draper"
           ]
         },
-        "nextAction": "Obtain current owner-view service-area evidence for Draper and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
+        "nextAction": "Collect the exact-CID review and owner-profile baselines, then request the pinned Millcreek page-identity correction separately; preserve the owned AIO citation and do not edit GBP from this ledger.",
         "mutationAuthorized": false
       },
       "universalDependencies": [
@@ -1837,27 +1823,27 @@
         "alternateNormalizedUrls": [],
         "nextEvidenceAction": "Preserve the intended city hub and all related routes; use the next complete targeted GSC read before selecting an architecture or intent experiment."
       },
-      "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+      "lane": "targeted-gsc-before-single-variable-intent-test",
       "action": "Obtain current Salt Lake Valley service-area evidence and the next exact-query GSC attribution for South Salt Lake; request the bounded expansion cleanup separately, but do not change identity or commercial intent until those evidence gates pass.",
       "actionClass": "owner-or-evidence-input-needed",
       "gate": "service-area-evidence-plus-targeted-gsc-plus-explicit-cleanup-approval",
       "publicApprovalPacket": "data/authority/SLV-EXPANSION-PUBLIC-REMEDIATION-PACKET-2026-08-12.json",
       "ownerApprovalPhrase": "I explicitly approve editing and publishing the 12-page Salt Lake Valley expansion integrity cleanup defined in packet frame-utah-slv-twelve-page-expansion-public-integrity-cleanup-v1, with expansion identities, titles, H1s, canonicals, and protected related routes unchanged.",
       "intervention": {
-        "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+        "lane": "targeted-gsc-before-single-variable-intent-test",
         "decision": "Request input",
         "selectedAction": "Obtain current Salt Lake Valley service-area evidence and the next exact-query GSC attribution for South Salt Lake; request the bounded expansion cleanup separately, but do not change identity or commercial intent until those evidence gates pass.",
         "gate": "service-area-evidence-plus-targeted-gsc-plus-explicit-cleanup-approval",
         "acceptanceCheck": "A current receipt explicitly classifies South Salt Lake for CID 5689850818145735734, all four exact queries are requested without treating missing rows as zero, and any approved cleanup passes the full release gate.",
         "scoreVector": {
           "businessValue": 10,
-          "confidence": 6,
+          "confidence": 8,
           "leadValue": 5,
           "authorityValue": 7,
           "learningValue": 6,
           "implementationCost": 5,
           "complianceRisk": 8,
-          "customerBlockerRisk": 8,
+          "customerBlockerRisk": 4,
           "maintenanceCost": 2,
           "sourceBiasRisk": 2,
           "recencyBiasRisk": 1
@@ -1872,7 +1858,7 @@
         }
       },
       "mapsReadiness": {
-        "lane": "service-area-proof-before-exact-cid-planning",
+        "lane": "owner-gated-page-identity-correction",
         "packsPresent": 3,
         "exactCidReturned": 0,
         "exactCidNumberOne": 0,
@@ -1888,7 +1874,7 @@
             "roof replacement south salt lake"
           ]
         },
-        "nextAction": "Obtain current owner-view service-area evidence for South Salt Lake and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
+        "nextAction": "Collect the exact-CID review and owner-profile baselines, then request the pinned Millcreek page-identity correction separately; preserve the owned AIO citation and do not edit GBP from this ledger.",
         "mutationAuthorized": false
       },
       "universalDependencies": [
@@ -1931,27 +1917,27 @@
         "alternateNormalizedUrls": [],
         "nextEvidenceAction": "Preserve the intended city hub and all related routes; use the next complete targeted GSC read before selecting an architecture or intent experiment."
       },
-      "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+      "lane": "targeted-gsc-before-single-variable-intent-test",
       "action": "Obtain current Salt Lake Valley service-area evidence and the next exact-query GSC attribution for West Jordan; request the bounded expansion cleanup separately, but do not change identity or commercial intent until those evidence gates pass.",
       "actionClass": "owner-or-evidence-input-needed",
       "gate": "service-area-evidence-plus-targeted-gsc-plus-explicit-cleanup-approval",
       "publicApprovalPacket": "data/authority/SLV-EXPANSION-PUBLIC-REMEDIATION-PACKET-2026-08-12.json",
       "ownerApprovalPhrase": "I explicitly approve editing and publishing the 12-page Salt Lake Valley expansion integrity cleanup defined in packet frame-utah-slv-twelve-page-expansion-public-integrity-cleanup-v1, with expansion identities, titles, H1s, canonicals, and protected related routes unchanged.",
       "intervention": {
-        "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+        "lane": "targeted-gsc-before-single-variable-intent-test",
         "decision": "Request input",
         "selectedAction": "Obtain current Salt Lake Valley service-area evidence and the next exact-query GSC attribution for West Jordan; request the bounded expansion cleanup separately, but do not change identity or commercial intent until those evidence gates pass.",
         "gate": "service-area-evidence-plus-targeted-gsc-plus-explicit-cleanup-approval",
         "acceptanceCheck": "A current receipt explicitly classifies West Jordan for CID 5689850818145735734, all four exact queries are requested without treating missing rows as zero, and any approved cleanup passes the full release gate.",
         "scoreVector": {
           "businessValue": 10,
-          "confidence": 6,
+          "confidence": 8,
           "leadValue": 5,
           "authorityValue": 5,
           "learningValue": 6,
           "implementationCost": 5,
           "complianceRisk": 8,
-          "customerBlockerRisk": 8,
+          "customerBlockerRisk": 4,
           "maintenanceCost": 2,
           "sourceBiasRisk": 2,
           "recencyBiasRisk": 1
@@ -1966,7 +1952,7 @@
         }
       },
       "mapsReadiness": {
-        "lane": "service-area-proof-before-exact-cid-planning",
+        "lane": "owner-gated-page-identity-correction",
         "packsPresent": 4,
         "exactCidReturned": 0,
         "exactCidNumberOne": 0,
@@ -1983,7 +1969,7 @@
             "roofer west jordan"
           ]
         },
-        "nextAction": "Obtain current owner-view service-area evidence for West Jordan and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
+        "nextAction": "Collect the exact-CID review and owner-profile baselines, then request the pinned Millcreek page-identity correction separately; preserve the owned AIO citation and do not edit GBP from this ledger.",
         "mutationAuthorized": false
       },
       "universalDependencies": [

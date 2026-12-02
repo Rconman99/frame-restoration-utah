@@ -2,24 +2,124 @@
   "schemaVersion": 1,
   "evidenceId": "frame-utah-slv-exact-cid-owner-view-v1",
   "market": "utah-salt-lake-valley",
-  "status": "AWAITING_CURRENT_OWNER_VIEW_EVIDENCE",
-  "observedAt": null,
-  "sanitizedAt": null,
+  "status": "MEASURED_EXACT_CID_OWNER_VIEW",
+  "observedAt": "2026-12-02T04:09:33Z",
+  "sanitizedAt": "2026-12-02T04:09:47.589Z",
   "targetProfile": {
     "business": "Frame Restoration Utah LLC",
     "cid": "5689850818145735734",
     "requiredOwnerAccount": "ryan@framerestorations.com"
   },
-  "observerAccount": null,
-  "profile": null,
-  "serviceAreas": [],
+  "observerAccount": "ryan@framerestorations.com",
+  "profile": {
+    "business": "Frame Restoration Utah LLC",
+    "cid": "5689850818145735734",
+    "exactCidVisible": true,
+    "verificationState": "verified",
+    "businessType": "service-area",
+    "addressVisibility": "hidden",
+    "primaryCategory": "Roofing contractor",
+    "secondaryCategories": [],
+    "configuredRoofingServices": [
+      "Roof inspection",
+      "Roof installation",
+      "Roof repair",
+      "Roof damage repair",
+      "Roof repair for storm & wind damage",
+      "Gutter installation",
+      "Roof replacement",
+      "Hail damage roof repair",
+      "Emergency roof tarping",
+      "Commercial roofing"
+    ],
+    "regularHoursState": "configured",
+    "specialHoursState": "needs-review",
+    "mostRecentOwnerPhotoDate": "2026-12-02",
+    "googleRating": 5,
+    "googleReviewCount": 10,
+    "reviewResponseCoverageState": "all-responded"
+  },
+  "serviceAreas": [
+    {
+      "city": "Salt Lake City",
+      "savedState": "saved"
+    },
+    {
+      "city": "Millcreek",
+      "savedState": "saved"
+    },
+    {
+      "city": "Sandy",
+      "savedState": "saved"
+    },
+    {
+      "city": "Holladay",
+      "savedState": "saved"
+    },
+    {
+      "city": "Cottonwood Heights",
+      "savedState": "saved"
+    },
+    {
+      "city": "Draper",
+      "savedState": "saved"
+    },
+    {
+      "city": "Bluffdale",
+      "savedState": "saved"
+    },
+    {
+      "city": "Herriman",
+      "savedState": "saved"
+    },
+    {
+      "city": "Kearns",
+      "savedState": "saved"
+    },
+    {
+      "city": "Magna",
+      "savedState": "saved"
+    },
+    {
+      "city": "Midvale",
+      "savedState": "saved"
+    },
+    {
+      "city": "Murray",
+      "savedState": "saved"
+    },
+    {
+      "city": "Riverton",
+      "savedState": "saved"
+    },
+    {
+      "city": "South Jordan",
+      "savedState": "saved"
+    },
+    {
+      "city": "South Salt Lake",
+      "savedState": "saved"
+    },
+    {
+      "city": "Taylorsville",
+      "savedState": "saved"
+    },
+    {
+      "city": "West Jordan",
+      "savedState": "saved"
+    },
+    {
+      "city": "West Valley City",
+      "savedState": "saved"
+    }
+  ],
   "summary": {
     "citiesExpected": 18,
-    "citiesMeasured": 0,
-    "saved": 0,
+    "citiesMeasured": 18,
+    "saved": 18,
     "notSaved": 0,
-    "unknown": 18,
-    "knownProfileFields": 0
+    "unknown": 0,
+    "knownProfileFields": 12
   },
   "safety": {
     "sourceFileStored": false,

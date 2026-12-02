@@ -80,15 +80,15 @@
   "sources": {
     "portfolio": {
       "file": "data/rank-tracker/SLV-18-CITY-GOAL-PORTFOLIO-2026-08-12.json",
-      "sha256": "f885699e3b55192aefade484d9ec974f65372133c8a11bfa17923fec7338b739"
+      "sha256": "9bf91b4a0e0c6cd65fb18499ae0dce5d6e78045db9e40c0820f924b2678ac22b"
     },
     "weeklyDecisions": {
       "file": "data/rank-tracker/SLV-WEEKLY-DECISIONS-2026-08-12.json",
-      "sha256": "04219771062011c023455e99c0ae6a81ad8245807f1fa3bbcae44c7972d77677"
+      "sha256": "8ed418e3e03325dcadd12c05a9ab87933700bf381ed6a9298f8704a6f9229a8a"
     },
     "gscAttribution": {
       "file": "data/rank-tracker/SLV-GSC-URL-ATTRIBUTION-LATEST.json",
-      "sha256": "ea0e942e5339ae5d1def4dfc4d2d2ef8d4c8825b63541650ccf32eb4ede25c59"
+      "sha256": "b54aebe5cc37f4446d3d5190b133176f91118467f1996bd22845d4f0309d4109"
     },
     "gscSplitUrlDiagnosis": {
       "file": "data/rank-tracker/SLV-GSC-SPLIT-URL-DIAGNOSIS-2026-08-12.json",
@@ -100,15 +100,15 @@
     },
     "entityHealth": {
       "file": "data/rank-tracker/SLV-ENTITY-HEALTH-2026-08-12.json",
-      "sha256": "907fad71ba8575d7e74a22daf9239f2aa2587eaf6fc1e2f7b2d082a5b15de9a0"
+      "sha256": "4a4516091c988b4be2113774f2ed942c66aebfb45a60fa23ac3a012804630209"
     },
     "mapsReadiness": {
       "file": "data/rank-tracker/SLV-MAPS-READINESS-2026-08-12.json",
-      "sha256": "571e839e0a48c3ac5fd5e7ee21f05caa09ed6fe3a5430da088521d1187e1b87d"
+      "sha256": "df739f109cafffc3ef8401f3ebd429f1a5d1a1e723262937011198bd77637f84"
     },
     "expansionArchitecture": {
       "file": "data/rank-tracker/SLV-EXPANSION-ARCHITECTURE-2026-08-12.json",
-      "sha256": "dd476598cb46747729fe979c051beab1e3ce18e6f8ce4e5e8f36e8a883eb4a85"
+      "sha256": "7ffbcef7ea3874057f7cb12b69b6058cba74e51e98408e14a762410e9cfaaaf3"
     },
     "corePriority": {
       "file": "data/rank-tracker/SLV-PRIORITY-2026-08-12.json",
@@ -167,7 +167,7 @@
     "requestInput": 14,
     "protectedOrganicNumberOneQueries": 2,
     "protectedGoogleAiOverviewCitations": 1,
-    "citiesPendingServiceAreaEvidence": 16,
+    "citiesPendingServiceAreaEvidence": 0,
     "citiesWithAllFourTargetedGscQueriesRequested": 18,
     "citiesAtSustainedGoal": 0,
     "laneCounts": {
@@ -176,7 +176,7 @@
       "owner-gated-core-integrity-then-single-variable-intent-test": 2,
       "owner-gated-verified-identity-and-integrity-cleanup": 1,
       "protect-foothold-before-cleanup-or-intent-change": 2,
-      "service-area-proof-and-targeted-gsc-before-intent-change": 9
+      "targeted-gsc-before-single-variable-intent-test": 9
     }
   },
   "systemNextActions": [
@@ -190,24 +190,7 @@
     {
       "id": "frame-utah-slv-current-service-area-evidence-v1",
       "state": "draft-only-not-sent",
-      "cities": [
-        "Sandy",
-        "Holladay",
-        "Cottonwood Heights",
-        "Draper",
-        "Bluffdale",
-        "Herriman",
-        "Kearns",
-        "Magna",
-        "Midvale",
-        "Murray",
-        "Riverton",
-        "South Jordan",
-        "South Salt Lake",
-        "Taylorsville",
-        "West Jordan",
-        "West Valley City"
-      ],
+      "cities": [],
       "file": "data/authority/SLV-SERVICE-AREA-EVIDENCE-REQUEST-2026-08-12.json"
     },
     {
@@ -252,7 +235,7 @@
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
-        "mapsReadinessLane": "exact-cid-review-and-owner-profile-audit",
+        "mapsReadinessLane": "weekly-exact-cid-displacement-measurement",
         "dominantMapsDisplacer": {
           "name": "Shingle Pro Roofing",
           "cid": "9926634112120129216",
@@ -380,7 +363,7 @@
         "gscReturnedQueries": 4,
         "gscAlternateNormalizedUrls": [],
         "gscUrlDiagnosis": null,
-        "serviceAreaStatus": "saved-service-area-observed",
+        "serviceAreaStatus": "saved-current-profile-service-area-observed",
         "identityProfile": "heber-keystone-cid",
         "citySpecificEditorialAsset": true,
         "architectureState": "not-evidenced",
@@ -461,7 +444,7 @@
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
-        "mapsReadinessLane": "service-area-proof-before-exact-cid-planning",
+        "mapsReadinessLane": "owner-gated-page-identity-correction",
         "dominantMapsDisplacer": {
           "name": "Classic Roofing and Exteriors",
           "cid": "10315170581426755444",
@@ -488,7 +471,7 @@
         "gscReturnedQueries": 0,
         "gscAlternateNormalizedUrls": [],
         "gscUrlDiagnosis": null,
-        "serviceAreaStatus": "pending-current-profile-service-area-verification",
+        "serviceAreaStatus": "saved-current-profile-service-area-observed",
         "identityProfile": "heber-keystone-cid",
         "citySpecificEditorialAsset": false,
         "architectureState": "not-evidenced-all-four-fixed-serps-select-main",
@@ -499,13 +482,13 @@
       },
       "scoreVector": {
         "businessValue": 10,
-        "confidence": 8,
+        "confidence": 10,
         "leadValue": 10,
         "authorityValue": 10,
         "learningValue": 6,
         "implementationCost": 5,
         "complianceRisk": 8,
-        "customerBlockerRisk": 8,
+        "customerBlockerRisk": 4,
         "maintenanceCost": 2,
         "sourceBiasRisk": 2,
         "recencyBiasRisk": 1
@@ -566,7 +549,7 @@
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
-        "mapsReadinessLane": "service-area-proof-before-exact-cid-planning",
+        "mapsReadinessLane": "owner-gated-page-identity-correction",
         "dominantMapsDisplacer": {
           "name": "Reliable Roofing Kearns",
           "cid": "13010928145203840528",
@@ -592,7 +575,7 @@
         "gscReturnedQueries": 0,
         "gscAlternateNormalizedUrls": [],
         "gscUrlDiagnosis": null,
-        "serviceAreaStatus": "pending-current-profile-service-area-verification",
+        "serviceAreaStatus": "saved-current-profile-service-area-observed",
         "identityProfile": "heber-keystone-cid",
         "citySpecificEditorialAsset": false,
         "architectureState": "not-evidenced-all-four-fixed-serps-select-main",
@@ -603,13 +586,13 @@
       },
       "scoreVector": {
         "businessValue": 10,
-        "confidence": 8,
+        "confidence": 10,
         "leadValue": 10,
         "authorityValue": 5,
         "learningValue": 6,
         "implementationCost": 5,
         "complianceRisk": 8,
-        "customerBlockerRisk": 8,
+        "customerBlockerRisk": 4,
         "maintenanceCost": 2,
         "sourceBiasRisk": 2,
         "recencyBiasRisk": 1
@@ -670,7 +653,7 @@
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
-        "mapsReadinessLane": "service-area-proof-before-exact-cid-planning",
+        "mapsReadinessLane": "owner-gated-page-identity-correction",
         "dominantMapsDisplacer": {
           "name": "The Roofing Center",
           "cid": "5187111774548334344",
@@ -694,7 +677,7 @@
         "gscReturnedQueries": 3,
         "gscAlternateNormalizedUrls": [],
         "gscUrlDiagnosis": null,
-        "serviceAreaStatus": "pending-current-profile-service-area-verification",
+        "serviceAreaStatus": "saved-current-profile-service-area-observed",
         "identityProfile": "heber-keystone-cid",
         "citySpecificEditorialAsset": true,
         "architectureState": "not-evidenced",
@@ -705,13 +688,13 @@
       },
       "scoreVector": {
         "businessValue": 10,
-        "confidence": 6,
+        "confidence": 8,
         "leadValue": 3,
         "authorityValue": 7,
         "learningValue": 6,
         "implementationCost": 5,
         "complianceRisk": 8,
-        "customerBlockerRisk": 8,
+        "customerBlockerRisk": 4,
         "maintenanceCost": 2,
         "sourceBiasRisk": 2,
         "recencyBiasRisk": 1
@@ -775,7 +758,7 @@
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
-        "mapsReadinessLane": "service-area-proof-before-exact-cid-planning",
+        "mapsReadinessLane": "owner-gated-page-identity-correction",
         "dominantMapsDisplacer": {
           "name": "True North Roofing",
           "cid": "5387650211366766810",
@@ -803,7 +786,7 @@
           "framerestorationutah.com/salt-lake-city"
         ],
         "gscUrlDiagnosis": null,
-        "serviceAreaStatus": "pending-current-profile-service-area-verification",
+        "serviceAreaStatus": "saved-current-profile-service-area-observed",
         "identityProfile": "heber-keystone-cid",
         "citySpecificEditorialAsset": true,
         "architectureState": "not-evidenced",
@@ -814,13 +797,13 @@
       },
       "scoreVector": {
         "businessValue": 10,
-        "confidence": 6,
+        "confidence": 8,
         "leadValue": 8,
         "authorityValue": 7,
         "learningValue": 6,
         "implementationCost": 3,
         "complianceRisk": 1,
-        "customerBlockerRisk": 8,
+        "customerBlockerRisk": 4,
         "maintenanceCost": 2,
         "sourceBiasRisk": 2,
         "recencyBiasRisk": 1
@@ -884,7 +867,7 @@
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
-        "mapsReadinessLane": "service-area-proof-before-exact-cid-planning",
+        "mapsReadinessLane": "owner-gated-page-identity-correction",
         "dominantMapsDisplacer": {
           "name": "Utah Roofing Pros",
           "cid": "4118570990011609504",
@@ -910,7 +893,7 @@
           "framerestorationutah.com/blog/cottonwood-heights/roof-replacement-cottonwood-heights-utah"
         ],
         "gscUrlDiagnosis": null,
-        "serviceAreaStatus": "pending-current-profile-service-area-verification",
+        "serviceAreaStatus": "saved-current-profile-service-area-observed",
         "identityProfile": "heber-keystone-cid",
         "citySpecificEditorialAsset": true,
         "architectureState": "not-evidenced",
@@ -921,13 +904,13 @@
       },
       "scoreVector": {
         "businessValue": 10,
-        "confidence": 6,
+        "confidence": 8,
         "leadValue": 5,
         "authorityValue": 7,
         "learningValue": 6,
         "implementationCost": 3,
         "complianceRisk": 1,
-        "customerBlockerRisk": 8,
+        "customerBlockerRisk": 4,
         "maintenanceCost": 2,
         "sourceBiasRisk": 2,
         "recencyBiasRisk": 1
@@ -976,7 +959,7 @@
       "cohort": "expansion-manual-baseline-measured",
       "page": "locations/murray.html",
       "panelId": "utah-murray-google-v1",
-      "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+      "lane": "targeted-gsc-before-single-variable-intent-test",
       "decision": "Request input",
       "evidenceFeatures": {
         "observedAt": "2026-08-12T17:40:30.501Z",
@@ -991,7 +974,7 @@
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
-        "mapsReadinessLane": "service-area-proof-before-exact-cid-planning",
+        "mapsReadinessLane": "owner-gated-page-identity-correction",
         "dominantMapsDisplacer": {
           "name": "Milne Brothers Roofing",
           "cid": "7936184157434939732",
@@ -1015,7 +998,7 @@
         "gscReturnedQueries": 3,
         "gscAlternateNormalizedUrls": [],
         "gscUrlDiagnosis": null,
-        "serviceAreaStatus": "pending-current-profile-service-area-verification",
+        "serviceAreaStatus": "saved-current-profile-service-area-observed",
         "identityProfile": "heber-keystone-cid",
         "citySpecificEditorialAsset": true,
         "architectureState": "not-evidenced-all-four-fixed-serps-select-main",
@@ -1030,13 +1013,13 @@
       },
       "scoreVector": {
         "businessValue": 10,
-        "confidence": 6,
+        "confidence": 8,
         "leadValue": 8,
         "authorityValue": 5,
         "learningValue": 6,
         "implementationCost": 5,
         "complianceRisk": 8,
-        "customerBlockerRisk": 8,
+        "customerBlockerRisk": 4,
         "maintenanceCost": 2,
         "sourceBiasRisk": 2,
         "recencyBiasRisk": 1
@@ -1082,7 +1065,7 @@
       "cohort": "expansion-manual-baseline-measured",
       "page": "locations/riverton.html",
       "panelId": "utah-riverton-google-v1",
-      "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+      "lane": "targeted-gsc-before-single-variable-intent-test",
       "decision": "Request input",
       "evidenceFeatures": {
         "observedAt": "2026-08-12T17:40:30.501Z",
@@ -1097,7 +1080,7 @@
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
-        "mapsReadinessLane": "service-area-proof-before-exact-cid-planning",
+        "mapsReadinessLane": "owner-gated-page-identity-correction",
         "dominantMapsDisplacer": {
           "name": "Mountain Valley Roofing",
           "cid": "1336901996070958999",
@@ -1121,7 +1104,7 @@
         "gscReturnedQueries": 0,
         "gscAlternateNormalizedUrls": [],
         "gscUrlDiagnosis": null,
-        "serviceAreaStatus": "pending-current-profile-service-area-verification",
+        "serviceAreaStatus": "saved-current-profile-service-area-observed",
         "identityProfile": "heber-keystone-cid",
         "citySpecificEditorialAsset": true,
         "architectureState": "not-evidenced-bounded-panel-selects-main-when-ranked-and-exact-gsc-unmeasured",
@@ -1134,13 +1117,13 @@
       },
       "scoreVector": {
         "businessValue": 10,
-        "confidence": 6,
+        "confidence": 8,
         "leadValue": 8,
         "authorityValue": 5,
         "learningValue": 6,
         "implementationCost": 5,
         "complianceRisk": 8,
-        "customerBlockerRisk": 8,
+        "customerBlockerRisk": 4,
         "maintenanceCost": 2,
         "sourceBiasRisk": 2,
         "recencyBiasRisk": 1
@@ -1186,7 +1169,7 @@
       "cohort": "expansion-manual-baseline-measured",
       "page": "locations/south-jordan.html",
       "panelId": "utah-south-jordan-google-v1",
-      "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+      "lane": "targeted-gsc-before-single-variable-intent-test",
       "decision": "Request input",
       "evidenceFeatures": {
         "observedAt": "2026-08-12T17:40:30.502Z",
@@ -1201,7 +1184,7 @@
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
-        "mapsReadinessLane": "service-area-proof-before-exact-cid-planning",
+        "mapsReadinessLane": "owner-gated-page-identity-correction",
         "dominantMapsDisplacer": {
           "name": "Top Local Roofing",
           "cid": "6716199756783041358",
@@ -1225,7 +1208,7 @@
         "gscReturnedQueries": 3,
         "gscAlternateNormalizedUrls": [],
         "gscUrlDiagnosis": null,
-        "serviceAreaStatus": "pending-current-profile-service-area-verification",
+        "serviceAreaStatus": "saved-current-profile-service-area-observed",
         "identityProfile": "heber-keystone-cid",
         "citySpecificEditorialAsset": true,
         "architectureState": "not-evidenced-all-four-fixed-serps-select-main",
@@ -1240,13 +1223,13 @@
       },
       "scoreVector": {
         "businessValue": 10,
-        "confidence": 6,
+        "confidence": 8,
         "leadValue": 8,
         "authorityValue": 5,
         "learningValue": 6,
         "implementationCost": 5,
         "complianceRisk": 8,
-        "customerBlockerRisk": 8,
+        "customerBlockerRisk": 4,
         "maintenanceCost": 2,
         "sourceBiasRisk": 2,
         "recencyBiasRisk": 1
@@ -1292,7 +1275,7 @@
       "cohort": "expansion-manual-baseline-measured",
       "page": "locations/taylorsville.html",
       "panelId": "utah-taylorsville-google-v1",
-      "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+      "lane": "targeted-gsc-before-single-variable-intent-test",
       "decision": "Request input",
       "evidenceFeatures": {
         "observedAt": "2026-08-12T17:40:30.503Z",
@@ -1307,7 +1290,7 @@
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
-        "mapsReadinessLane": "service-area-proof-before-exact-cid-planning",
+        "mapsReadinessLane": "owner-gated-page-identity-correction",
         "dominantMapsDisplacer": {
           "name": "The Roof Doctor",
           "cid": "16329927680093228178",
@@ -1330,7 +1313,7 @@
         "gscReturnedQueries": 0,
         "gscAlternateNormalizedUrls": [],
         "gscUrlDiagnosis": null,
-        "serviceAreaStatus": "pending-current-profile-service-area-verification",
+        "serviceAreaStatus": "saved-current-profile-service-area-observed",
         "identityProfile": "heber-keystone-cid",
         "citySpecificEditorialAsset": false,
         "architectureState": "not-evidenced-all-four-fixed-serps-select-main",
@@ -1341,13 +1324,13 @@
       },
       "scoreVector": {
         "businessValue": 10,
-        "confidence": 6,
+        "confidence": 8,
         "leadValue": 7,
         "authorityValue": 5,
         "learningValue": 6,
         "implementationCost": 5,
         "complianceRisk": 8,
-        "customerBlockerRisk": 8,
+        "customerBlockerRisk": 4,
         "maintenanceCost": 2,
         "sourceBiasRisk": 2,
         "recencyBiasRisk": 1
@@ -1393,7 +1376,7 @@
       "cohort": "expansion-manual-baseline-measured",
       "page": "locations/bluffdale.html",
       "panelId": "utah-bluffdale-google-v1",
-      "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+      "lane": "targeted-gsc-before-single-variable-intent-test",
       "decision": "Request input",
       "evidenceFeatures": {
         "observedAt": "2026-08-12T17:40:30.498Z",
@@ -1408,7 +1391,7 @@
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
-        "mapsReadinessLane": "service-area-proof-before-exact-cid-planning",
+        "mapsReadinessLane": "owner-gated-page-identity-correction",
         "dominantMapsDisplacer": {
           "name": "The Roofing Contractor",
           "cid": "10363506003073586853",
@@ -1432,7 +1415,7 @@
         "gscReturnedQueries": 0,
         "gscAlternateNormalizedUrls": [],
         "gscUrlDiagnosis": null,
-        "serviceAreaStatus": "pending-current-profile-service-area-verification",
+        "serviceAreaStatus": "saved-current-profile-service-area-observed",
         "identityProfile": "heber-keystone-cid",
         "citySpecificEditorialAsset": true,
         "architectureState": "not-evidenced-all-four-fixed-serps-select-main",
@@ -1445,13 +1428,13 @@
       },
       "scoreVector": {
         "businessValue": 10,
-        "confidence": 6,
+        "confidence": 8,
         "leadValue": 7,
         "authorityValue": 5,
         "learningValue": 6,
         "implementationCost": 5,
         "complianceRisk": 8,
-        "customerBlockerRisk": 8,
+        "customerBlockerRisk": 4,
         "maintenanceCost": 2,
         "sourceBiasRisk": 2,
         "recencyBiasRisk": 1
@@ -1497,7 +1480,7 @@
       "cohort": "expansion-manual-baseline-measured",
       "page": "locations/midvale.html",
       "panelId": "utah-midvale-google-v1",
-      "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+      "lane": "targeted-gsc-before-single-variable-intent-test",
       "decision": "Request input",
       "evidenceFeatures": {
         "observedAt": "2026-08-12T17:40:30.501Z",
@@ -1512,7 +1495,7 @@
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
-        "mapsReadinessLane": "service-area-proof-before-exact-cid-planning",
+        "mapsReadinessLane": "owner-gated-page-identity-correction",
         "dominantMapsDisplacer": {
           "name": "Xperience Roofing",
           "cid": "8697029845329445458",
@@ -1536,7 +1519,7 @@
         "gscReturnedQueries": 0,
         "gscAlternateNormalizedUrls": [],
         "gscUrlDiagnosis": null,
-        "serviceAreaStatus": "pending-current-profile-service-area-verification",
+        "serviceAreaStatus": "saved-current-profile-service-area-observed",
         "identityProfile": "heber-keystone-cid",
         "citySpecificEditorialAsset": false,
         "architectureState": "not-evidenced-all-four-fixed-serps-select-main",
@@ -1549,13 +1532,13 @@
       },
       "scoreVector": {
         "businessValue": 10,
-        "confidence": 6,
+        "confidence": 8,
         "leadValue": 7,
         "authorityValue": 5,
         "learningValue": 6,
         "implementationCost": 5,
         "complianceRisk": 8,
-        "customerBlockerRisk": 8,
+        "customerBlockerRisk": 4,
         "maintenanceCost": 2,
         "sourceBiasRisk": 2,
         "recencyBiasRisk": 1
@@ -1616,7 +1599,7 @@
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
-        "mapsReadinessLane": "service-area-proof-before-exact-cid-planning",
+        "mapsReadinessLane": "owner-gated-page-identity-correction",
         "dominantMapsDisplacer": {
           "name": "RoofKap",
           "cid": "12684491778996500074",
@@ -1640,7 +1623,7 @@
         "gscReturnedQueries": 3,
         "gscAlternateNormalizedUrls": [],
         "gscUrlDiagnosis": null,
-        "serviceAreaStatus": "pending-current-profile-service-area-verification",
+        "serviceAreaStatus": "saved-current-profile-service-area-observed",
         "identityProfile": "heber-keystone-cid",
         "citySpecificEditorialAsset": true,
         "architectureState": "not-evidenced-all-four-fixed-serps-select-main",
@@ -1653,13 +1636,13 @@
       },
       "scoreVector": {
         "businessValue": 10,
-        "confidence": 6,
+        "confidence": 8,
         "leadValue": 5,
         "authorityValue": 5,
         "learningValue": 6,
         "implementationCost": 3,
         "complianceRisk": 1,
-        "customerBlockerRisk": 8,
+        "customerBlockerRisk": 4,
         "maintenanceCost": 2,
         "sourceBiasRisk": 2,
         "recencyBiasRisk": 1
@@ -1705,7 +1688,7 @@
       "cohort": "expansion-manual-baseline-measured",
       "page": "locations/west-valley-city.html",
       "panelId": "utah-west-valley-city-google-v1",
-      "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+      "lane": "targeted-gsc-before-single-variable-intent-test",
       "decision": "Request input",
       "evidenceFeatures": {
         "observedAt": "2026-08-12T17:40:30.503Z",
@@ -1720,7 +1703,7 @@
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
-        "mapsReadinessLane": "service-area-proof-before-exact-cid-planning",
+        "mapsReadinessLane": "owner-gated-page-identity-correction",
         "dominantMapsDisplacer": {
           "name": "Classic Roofing and Exteriors",
           "cid": "10315170581426755444",
@@ -1744,7 +1727,7 @@
         "gscReturnedQueries": 1,
         "gscAlternateNormalizedUrls": [],
         "gscUrlDiagnosis": null,
-        "serviceAreaStatus": "pending-current-profile-service-area-verification",
+        "serviceAreaStatus": "saved-current-profile-service-area-observed",
         "identityProfile": "heber-keystone-cid",
         "citySpecificEditorialAsset": true,
         "architectureState": "not-evidenced-all-four-fixed-serps-select-main",
@@ -1757,13 +1740,13 @@
       },
       "scoreVector": {
         "businessValue": 10,
-        "confidence": 6,
+        "confidence": 8,
         "leadValue": 5,
         "authorityValue": 5,
         "learningValue": 6,
         "implementationCost": 5,
         "complianceRisk": 8,
-        "customerBlockerRisk": 8,
+        "customerBlockerRisk": 4,
         "maintenanceCost": 2,
         "sourceBiasRisk": 2,
         "recencyBiasRisk": 1
@@ -1824,7 +1807,7 @@
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
-        "mapsReadinessLane": "service-area-proof-before-exact-cid-planning",
+        "mapsReadinessLane": "owner-gated-page-identity-correction",
         "dominantMapsDisplacer": {
           "name": "Pride Roofing & Contracting, LLC",
           "cid": "15206834657984643450",
@@ -1848,7 +1831,7 @@
         "gscReturnedQueries": 3,
         "gscAlternateNormalizedUrls": [],
         "gscUrlDiagnosis": null,
-        "serviceAreaStatus": "pending-current-profile-service-area-verification",
+        "serviceAreaStatus": "saved-current-profile-service-area-observed",
         "identityProfile": "heber-keystone-cid",
         "citySpecificEditorialAsset": true,
         "architectureState": "not-evidenced",
@@ -1859,13 +1842,13 @@
       },
       "scoreVector": {
         "businessValue": 10,
-        "confidence": 6,
+        "confidence": 8,
         "leadValue": 5,
         "authorityValue": 7,
         "learningValue": 6,
         "implementationCost": 5,
         "complianceRisk": 8,
-        "customerBlockerRisk": 8,
+        "customerBlockerRisk": 4,
         "maintenanceCost": 2,
         "sourceBiasRisk": 2,
         "recencyBiasRisk": 1
@@ -1914,7 +1897,7 @@
       "cohort": "expansion-manual-baseline-measured",
       "page": "locations/south-salt-lake.html",
       "panelId": "utah-south-salt-lake-google-v1",
-      "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+      "lane": "targeted-gsc-before-single-variable-intent-test",
       "decision": "Request input",
       "evidenceFeatures": {
         "observedAt": "2026-08-12T17:40:30.502Z",
@@ -1929,7 +1912,7 @@
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 3,
-        "mapsReadinessLane": "service-area-proof-before-exact-cid-planning",
+        "mapsReadinessLane": "owner-gated-page-identity-correction",
         "dominantMapsDisplacer": {
           "name": "The Roof Doctor",
           "cid": "16329927680093228178",
@@ -1951,7 +1934,7 @@
         "gscReturnedQueries": 0,
         "gscAlternateNormalizedUrls": [],
         "gscUrlDiagnosis": null,
-        "serviceAreaStatus": "pending-current-profile-service-area-verification",
+        "serviceAreaStatus": "saved-current-profile-service-area-observed",
         "identityProfile": "heber-keystone-cid",
         "citySpecificEditorialAsset": false,
         "architectureState": "not-evidenced-bounded-panel-selects-main-when-ranked-and-exact-gsc-unmeasured",
@@ -1962,13 +1945,13 @@
       },
       "scoreVector": {
         "businessValue": 10,
-        "confidence": 6,
+        "confidence": 8,
         "leadValue": 5,
         "authorityValue": 7,
         "learningValue": 6,
         "implementationCost": 5,
         "complianceRisk": 8,
-        "customerBlockerRisk": 8,
+        "customerBlockerRisk": 4,
         "maintenanceCost": 2,
         "sourceBiasRisk": 2,
         "recencyBiasRisk": 1
@@ -2014,7 +1997,7 @@
       "cohort": "expansion-manual-baseline-measured",
       "page": "locations/west-jordan.html",
       "panelId": "utah-west-jordan-google-v1",
-      "lane": "service-area-proof-and-targeted-gsc-before-intent-change",
+      "lane": "targeted-gsc-before-single-variable-intent-test",
       "decision": "Request input",
       "evidenceFeatures": {
         "observedAt": "2026-08-12T17:40:30.503Z",
@@ -2029,7 +2012,7 @@
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
-        "mapsReadinessLane": "service-area-proof-before-exact-cid-planning",
+        "mapsReadinessLane": "owner-gated-page-identity-correction",
         "dominantMapsDisplacer": {
           "name": "West Jordan Roofing Solutions",
           "cid": "12317812539198406731",
@@ -2052,7 +2035,7 @@
         "gscReturnedQueries": 4,
         "gscAlternateNormalizedUrls": [],
         "gscUrlDiagnosis": null,
-        "serviceAreaStatus": "pending-current-profile-service-area-verification",
+        "serviceAreaStatus": "saved-current-profile-service-area-observed",
         "identityProfile": "heber-keystone-cid",
         "citySpecificEditorialAsset": true,
         "architectureState": "not-evidenced-bounded-panel-selects-main-when-ranked-and-exact-gsc-unmeasured",
@@ -2067,13 +2050,13 @@
       },
       "scoreVector": {
         "businessValue": 10,
-        "confidence": 6,
+        "confidence": 8,
         "leadValue": 5,
         "authorityValue": 5,
         "learningValue": 6,
         "implementationCost": 5,
         "complianceRisk": 8,
-        "customerBlockerRisk": 8,
+        "customerBlockerRisk": 4,
         "maintenanceCost": 2,
         "sourceBiasRisk": 2,
         "recencyBiasRisk": 1
