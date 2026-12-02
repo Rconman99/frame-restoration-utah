@@ -50,6 +50,8 @@ for (const query of displacement.queries) {
   queriesByCity.get(query.city).push(query);
 }
 
+const baselinesMeasured = entityHealth.reviews.saltLakeValley.state === "measured-exact-cid"
+  && ownerProfileCompletenessState === "measured-exact-cid-owner-view";
 const nextAction = ({ city, lane }) => {
   if (lane === "service-area-proof-before-exact-cid-planning") {
     return `Obtain current owner-view service-area evidence for ${city} and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.`;
@@ -58,7 +60,13 @@ const nextAction = ({ city, lane }) => {
     return `${city} is not in the current saved service-area receipt. Do not attach the exact CID or optimize this city for that Maps profile; any service-area change requires a separate truthful owner decision and explicit GBP mutation approval.`;
   }
   if (lane === "owner-gated-page-identity-correction") {
-    return "Collect the exact-CID review and owner-profile baselines, then request the pinned Millcreek page-identity correction separately; preserve the owned AIO citation and do not edit GBP from this ledger.";
+    // This lane held only Millcreek until a readout confirmed other cities as saved, so its text
+    // was Millcreek's. Say what is true for each city, and stop asking for baselines once both
+    // have been measured.
+    if (city === "Millcreek") {
+      return `${baselinesMeasured ? "Request" : "Collect the exact-CID review and owner-profile baselines, then request"} the pinned Millcreek page-identity correction separately; preserve the owned AIO citation and do not edit GBP from this ledger.`;
+    }
+    return `${city} is saved on the current owner-view receipt, but its page does not carry the Salt Lake Valley profile identity. ${baselinesMeasured ? "No" : "Collect the exact-CID review and owner-profile baselines first; no"} page-identity change is prepared for ${city}: it needs its own reviewed scope and explicit owner approval. Do not edit GBP from this ledger.`;
   }
   if (lane === "exact-cid-review-and-owner-profile-audit") {
     return "Keep the Salt Lake City page frozen, measure the exact-CID review baseline, collect the owner-view profile audit, and compare the next fixed weekly panel before proposing a relevance or prominence change.";
@@ -128,7 +136,13 @@ const cities = portfolio.cityGoals.map((goal) => {
     })),
     nextAction: nextAction({ city: goal.city, lane }),
     gates: {
-      ownerEvidence: lane === "service-area-proof-before-exact-cid-planning" ? serviceAreaRequest.requestId : ownerProfileAuditRequest.requestId,
+      // Name the evidence that governs the row: the open request while it is still owed, the
+      // registered receipt once the owner profile has been measured.
+      ownerEvidence: lane === "service-area-proof-before-exact-cid-planning"
+        ? serviceAreaRequest.requestId
+        : ownerProfileCompletenessState === "measured-exact-cid-owner-view"
+          ? ownerViewEvidence.evidenceId
+          : ownerProfileAuditRequest.requestId,
       exactCidReviewBaseline: entityHealth.reviews.saltLakeValley.state,
       pageOrProfileMutation: "separate-reviewed-scope-and-explicit-owner-approval-required",
     },

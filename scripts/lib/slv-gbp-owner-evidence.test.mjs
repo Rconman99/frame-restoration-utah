@@ -246,13 +246,22 @@ test("every script that reads the stored receipt goes through effectiveOwnerEvid
     "import-slv-gbp-owner-evidence.mjs",
     "validate-slv-gbp-owner-evidence.mjs",
     "test-import-slv-gbp-owner-evidence.mjs",
+    "slv-gbp-owner-evidence.test.mjs",
   ]);
-  const readers = fs.readdirSync(scriptsDir)
-    .filter((name) => name.endsWith(".mjs") && !allowed.has(name))
-    .filter((name) => /SLV-GBP-OWNER-VIEW-LATEST|ownerViewGbpEvidence|ownerViewEvidence/u.test(fs.readFileSync(path.join(scriptsDir, name), "utf8")));
+  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    if (entry.isDirectory()) return entry.name === "node_modules" ? [] : walk(path.join(dir, entry.name));
+    return entry.name.endsWith(".mjs") ? [path.join(dir, entry.name)] : [];
+  });
+  // Judge code, not prose: a comment that only names the receipt is not a reader, and a comment
+  // that mentions the function is not a call. This is a tripwire for an honest mistake, not a
+  // proof; a reader that builds the path at run time would get past it.
+  const code = (file) => fs.readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//gu, "").replace(/^\s*\/\/.*$/gmu, "");
+  const readers = walk(scriptsDir)
+    .filter((file) => !allowed.has(path.basename(file)))
+    .filter((file) => /SLV-GBP-OWNER-VIEW-LATEST|ownerViewGbpEvidence|ownerViewEvidence/u.test(code(file)));
   assert.ok(readers.length >= 7, `expected the known receipt readers, found ${readers.length}`);
-  for (const name of readers) {
-    assert.match(fs.readFileSync(path.join(scriptsDir, name), "utf8"), /effectiveOwnerEvidence\(/u, `${name} reads the owner-view receipt without effectiveOwnerEvidence`);
+  for (const file of readers) {
+    assert.match(code(file), /effectiveOwnerEvidence\(/u, `${path.relative(scriptsDir, file)} reads the owner-view receipt without effectiveOwnerEvidence`);
   }
 });
 

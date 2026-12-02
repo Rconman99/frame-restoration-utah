@@ -89,7 +89,10 @@ for (const track of next.cityTracks) {
 assert.equal(registryByPanel.size, next.cityTracks.length);
 next.authoritativeSources.googlePanelObservedAt = latestGoogleObservedAt;
 next.authoritativeSources.consumerAiLedger = consumerAiPath;
-next.asOf = Date.parse(next.asOf) >= Date.parse(latestGoogleObservedAt) ? next.asOf : latestGoogleObservedAt;
+// Keep a later carried-forward asOf only when it is explicit UTC; a value without a zone marker
+// would be read in the machine's own time zone and could win or lose depending on where this runs.
+const carriedAsOfIsUtc = typeof next.asOf === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/u.test(next.asOf);
+next.asOf = carriedAsOfIsUtc && Date.parse(next.asOf) >= Date.parse(latestGoogleObservedAt) ? next.asOf : latestGoogleObservedAt;
 next.currentScore = {
   organicNumberOneQueries,
   organicQueriesMeasured,
