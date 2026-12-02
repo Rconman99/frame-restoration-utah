@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { isFrameWorkspaceIdentity } from "./lib/frame-workspace-identity.mjs";
+import { effectiveOwnerEvidence, latestCoreGooglePanelObservedAt } from "./lib/slv-gbp-owner-evidence.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const write = process.argv.includes("--write");
@@ -54,7 +55,11 @@ const consumerAi = read(sourceFiles.consumerAi);
 const interventions = read(sourceFiles.interventions);
 const mapsReadiness = read(sourceFiles.mapsReadiness);
 const ownerProfileAuditRequest = read(sourceFiles.ownerProfileAuditRequest);
-const ownerViewGbpEvidence = read(sourceFiles.ownerViewGbpEvidence);
+// Same reading of the receipt as every other SLV ledger: aged-out evidence counts as awaiting.
+const ownerViewGbpEvidence = effectiveOwnerEvidence(read(sourceFiles.ownerViewGbpEvidence), {
+  expectedCities: portfolio.cityGoals.map((goal) => goal.city),
+  asOf: latestCoreGooglePanelObservedAt(root),
+});
 const diagnosisBundleRelease = read(sourceFiles.diagnosisBundleRelease);
 assert.equal(diagnosisBundleRelease.status, "LANDED_MAIN_CI_AND_PRODUCTION_DEPLOYMENTS_VERIFIED");
 assert.equal(diagnosisBundleRelease.pullRequest.number, 247);
