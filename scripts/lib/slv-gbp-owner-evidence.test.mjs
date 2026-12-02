@@ -255,7 +255,8 @@ test("every script that reads the stored receipt goes through effectiveOwnerEvid
   // Judge code, not prose: a comment that only names the receipt is not a reader, and a comment
   // that mentions the function is not a call. This is a tripwire for an honest mistake, not a
   // proof; a reader that builds the path at run time would get past it.
-  const code = (file) => fs.readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//gu, "").replace(/^\s*\/\/.*$/gmu, "");
+  // Line comments are dropped wherever they start, except after a colon so a URL in a string survives.
+  const code = (file) => fs.readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//gu, "").replace(/(^|[^:])\/\/.*$/gmu, "$1");
   const readers = walk(scriptsDir)
     .filter((file) => !allowed.has(path.basename(file)))
     .filter((file) => /SLV-GBP-OWNER-VIEW-LATEST|ownerViewGbpEvidence|ownerViewEvidence/u.test(code(file)));

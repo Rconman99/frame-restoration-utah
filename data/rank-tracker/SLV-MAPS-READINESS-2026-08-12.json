@@ -52,7 +52,7 @@
   "sources": {
     "portfolio": {
       "file": "data/rank-tracker/SLV-18-CITY-GOAL-PORTFOLIO-2026-08-12.json",
-      "sha256": "9bf91b4a0e0c6cd65fb18499ae0dce5d6e78045db9e40c0820f924b2678ac22b"
+      "sha256": "f885699e3b55192aefade484d9ec974f65372133c8a11bfa17923fec7338b739"
     },
     "displacement": {
       "file": "data/rank-tracker/SLV-COMPETITOR-DISPLACEMENT-2026-08-12.json",
@@ -60,7 +60,7 @@
     },
     "entityHealth": {
       "file": "data/rank-tracker/SLV-ENTITY-HEALTH-2026-08-12.json",
-      "sha256": "4a4516091c988b4be2113774f2ed942c66aebfb45a60fa23ac3a012804630209"
+      "sha256": "907fad71ba8575d7e74a22daf9239f2aa2587eaf6fc1e2f7b2d082a5b15de9a0"
     },
     "serviceAreaRequest": {
       "file": "data/authority/SLV-SERVICE-AREA-EVIDENCE-REQUEST-2026-08-12.json",
@@ -72,7 +72,7 @@
     },
     "ownerViewEvidence": {
       "file": "data/rank-tracker/evidence/SLV-GBP-OWNER-VIEW-LATEST.json",
-      "sha256": "264eedbed6376a1e7ad0b8f158713b18de981d97bce31363bcbd396887e2eebf"
+      "sha256": "2053be6282edf2bfa5820dbd1d2718c291b23e623fcbf520e32ceed27dd879b5"
     }
   },
   "summary": {
@@ -82,20 +82,23 @@
     "mapsPacksAbsent": 1,
     "exactCidReturned": 0,
     "exactCidNumberOne": 0,
-    "profileVerifiedCities": 18,
-    "citiesPendingServiceAreaEvidence": 0,
+    "profileVerifiedCities": 2,
+    "citiesPendingServiceAreaEvidence": 16,
     "citiesNotSavedOnCurrentServiceAreaReceipt": 0,
     "pagesUsingExactCidIdentity": 1,
     "exactCidReviewState": "measured-exact-cid",
-    "ownerProfileCompletenessState": "measured-exact-cid-owner-view",
-    "citiesReadyForMapsIntervention": 1,
+    "ownerProfileCompletenessState": "unmeasured-owner-view-audit-required",
+    "citiesReadyForMapsIntervention": 0,
     "laneCounts": {
-      "owner-gated-page-identity-correction": 17,
-      "weekly-exact-cid-displacement-measurement": 1
+      "exact-cid-review-and-owner-profile-audit": 1,
+      "owner-gated-page-identity-correction": 1,
+      "service-area-proof-before-exact-cid-planning": 16
     }
   },
   "systemNextActions": [
     "Land the exact-CID review measurement workflow, then measure the Salt Lake Valley review baseline without storing reviewer identity or review text.",
+    "Collect the read-only exact-CID owner profile audit under ryan@framerestorations.com; no profile edit is authorized.",
+    "Collect current service-area evidence for the 16 pending cities before exact-CID page identity planning.",
     "Keep fixed city/device panels and compare exact competing CIDs weekly; never interpret distance as permission for a fake location or duplicate profile."
   ],
   "prohibited": [
@@ -111,13 +114,13 @@
       "slug": "salt-lake-city",
       "page": "locations/salt-lake-city.html",
       "panelId": "utah-salt-lake-city-google-v1",
-      "lane": "weekly-exact-cid-displacement-measurement",
+      "lane": "exact-cid-review-and-owner-profile-audit",
       "publicMutationAuthorized": false,
       "googleRankingAxes": {
         "relevance": {
           "serviceAreaEvidence": "verified-profile-identity-city",
           "pageIdentity": "salt-lake-valley-exact-cid",
-          "exactCidOwnerProfileFields": "measured-exact-cid-owner-view",
+          "exactCidOwnerProfileFields": "unmeasured-owner-view-audit-required",
           "rule": "Use accurate, complete, real-world business information; a city keyword or website route is not profile evidence."
         },
         "distance": {
@@ -228,9 +231,9 @@
           }
         }
       ],
-      "nextAction": "Continue the fixed weekly exact-CID panel and isolate only one separately approved relevance or prominence intervention after owner evidence is complete.",
+      "nextAction": "Keep the Salt Lake City page frozen, measure the exact-CID review baseline, collect the owner-view profile audit, and compare the next fixed weekly panel before proposing a relevance or prominence change.",
       "gates": {
-        "ownerEvidence": "frame-utah-slv-exact-cid-owner-view-v1",
+        "ownerEvidence": "frame-utah-slv-exact-cid-owner-profile-audit-v1",
         "exactCidReviewBaseline": "measured-exact-cid",
         "pageOrProfileMutation": "separate-reviewed-scope-and-explicit-owner-approval-required"
       }
@@ -244,9 +247,9 @@
       "publicMutationAuthorized": false,
       "googleRankingAxes": {
         "relevance": {
-          "serviceAreaEvidence": "saved-current-profile-service-area-observed",
+          "serviceAreaEvidence": "saved-service-area-observed",
           "pageIdentity": "heber-keystone-cid",
-          "exactCidOwnerProfileFields": "measured-exact-cid-owner-view",
+          "exactCidOwnerProfileFields": "unmeasured-owner-view-audit-required",
           "rule": "Use accurate, complete, real-world business information; a city keyword or website route is not profile evidence."
         },
         "distance": {
@@ -359,9 +362,9 @@
           }
         }
       ],
-      "nextAction": "Request the pinned Millcreek page-identity correction separately; preserve the owned AIO citation and do not edit GBP from this ledger.",
+      "nextAction": "Collect the exact-CID review and owner-profile baselines, then request the pinned Millcreek page-identity correction separately; preserve the owned AIO citation and do not edit GBP from this ledger.",
       "gates": {
-        "ownerEvidence": "frame-utah-slv-exact-cid-owner-view-v1",
+        "ownerEvidence": "frame-utah-slv-exact-cid-owner-profile-audit-v1",
         "exactCidReviewBaseline": "measured-exact-cid",
         "pageOrProfileMutation": "separate-reviewed-scope-and-explicit-owner-approval-required"
       }
@@ -371,13 +374,13 @@
       "slug": "sandy",
       "page": "locations/sandy.html",
       "panelId": "utah-sandy-google-v1",
-      "lane": "owner-gated-page-identity-correction",
+      "lane": "service-area-proof-before-exact-cid-planning",
       "publicMutationAuthorized": false,
       "googleRankingAxes": {
         "relevance": {
-          "serviceAreaEvidence": "saved-current-profile-service-area-observed",
+          "serviceAreaEvidence": "pending-current-profile-service-area-verification",
           "pageIdentity": "heber-keystone-cid",
-          "exactCidOwnerProfileFields": "measured-exact-cid-owner-view",
+          "exactCidOwnerProfileFields": "unmeasured-owner-view-audit-required",
           "rule": "Use accurate, complete, real-world business information; a city keyword or website route is not profile evidence."
         },
         "distance": {
@@ -489,9 +492,9 @@
           }
         }
       ],
-      "nextAction": "Sandy is saved on the current owner-view receipt, but its page does not carry the Salt Lake Valley profile identity. No page-identity change is prepared for Sandy: it needs its own reviewed scope and explicit owner approval. Do not edit GBP from this ledger.",
+      "nextAction": "Obtain current owner-view service-area evidence for Sandy and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
       "gates": {
-        "ownerEvidence": "frame-utah-slv-exact-cid-owner-view-v1",
+        "ownerEvidence": "frame-utah-slv-current-service-area-evidence-v1",
         "exactCidReviewBaseline": "measured-exact-cid",
         "pageOrProfileMutation": "separate-reviewed-scope-and-explicit-owner-approval-required"
       }
@@ -501,13 +504,13 @@
       "slug": "holladay",
       "page": "locations/holladay.html",
       "panelId": "utah-holladay-google-v1",
-      "lane": "owner-gated-page-identity-correction",
+      "lane": "service-area-proof-before-exact-cid-planning",
       "publicMutationAuthorized": false,
       "googleRankingAxes": {
         "relevance": {
-          "serviceAreaEvidence": "saved-current-profile-service-area-observed",
+          "serviceAreaEvidence": "pending-current-profile-service-area-verification",
           "pageIdentity": "heber-keystone-cid",
-          "exactCidOwnerProfileFields": "measured-exact-cid-owner-view",
+          "exactCidOwnerProfileFields": "unmeasured-owner-view-audit-required",
           "rule": "Use accurate, complete, real-world business information; a city keyword or website route is not profile evidence."
         },
         "distance": {
@@ -620,9 +623,9 @@
           }
         }
       ],
-      "nextAction": "Holladay is saved on the current owner-view receipt, but its page does not carry the Salt Lake Valley profile identity. No page-identity change is prepared for Holladay: it needs its own reviewed scope and explicit owner approval. Do not edit GBP from this ledger.",
+      "nextAction": "Obtain current owner-view service-area evidence for Holladay and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
       "gates": {
-        "ownerEvidence": "frame-utah-slv-exact-cid-owner-view-v1",
+        "ownerEvidence": "frame-utah-slv-current-service-area-evidence-v1",
         "exactCidReviewBaseline": "measured-exact-cid",
         "pageOrProfileMutation": "separate-reviewed-scope-and-explicit-owner-approval-required"
       }
@@ -632,13 +635,13 @@
       "slug": "cottonwood-heights",
       "page": "locations/cottonwood-heights.html",
       "panelId": "utah-cottonwood-heights-google-v1",
-      "lane": "owner-gated-page-identity-correction",
+      "lane": "service-area-proof-before-exact-cid-planning",
       "publicMutationAuthorized": false,
       "googleRankingAxes": {
         "relevance": {
-          "serviceAreaEvidence": "saved-current-profile-service-area-observed",
+          "serviceAreaEvidence": "pending-current-profile-service-area-verification",
           "pageIdentity": "heber-keystone-cid",
-          "exactCidOwnerProfileFields": "measured-exact-cid-owner-view",
+          "exactCidOwnerProfileFields": "unmeasured-owner-view-audit-required",
           "rule": "Use accurate, complete, real-world business information; a city keyword or website route is not profile evidence."
         },
         "distance": {
@@ -751,9 +754,9 @@
           }
         }
       ],
-      "nextAction": "Cottonwood Heights is saved on the current owner-view receipt, but its page does not carry the Salt Lake Valley profile identity. No page-identity change is prepared for Cottonwood Heights: it needs its own reviewed scope and explicit owner approval. Do not edit GBP from this ledger.",
+      "nextAction": "Obtain current owner-view service-area evidence for Cottonwood Heights and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
       "gates": {
-        "ownerEvidence": "frame-utah-slv-exact-cid-owner-view-v1",
+        "ownerEvidence": "frame-utah-slv-current-service-area-evidence-v1",
         "exactCidReviewBaseline": "measured-exact-cid",
         "pageOrProfileMutation": "separate-reviewed-scope-and-explicit-owner-approval-required"
       }
@@ -763,13 +766,13 @@
       "slug": "draper",
       "page": "locations/draper.html",
       "panelId": "utah-draper-google-v1",
-      "lane": "owner-gated-page-identity-correction",
+      "lane": "service-area-proof-before-exact-cid-planning",
       "publicMutationAuthorized": false,
       "googleRankingAxes": {
         "relevance": {
-          "serviceAreaEvidence": "saved-current-profile-service-area-observed",
+          "serviceAreaEvidence": "pending-current-profile-service-area-verification",
           "pageIdentity": "heber-keystone-cid",
-          "exactCidOwnerProfileFields": "measured-exact-cid-owner-view",
+          "exactCidOwnerProfileFields": "unmeasured-owner-view-audit-required",
           "rule": "Use accurate, complete, real-world business information; a city keyword or website route is not profile evidence."
         },
         "distance": {
@@ -881,9 +884,9 @@
           }
         }
       ],
-      "nextAction": "Draper is saved on the current owner-view receipt, but its page does not carry the Salt Lake Valley profile identity. No page-identity change is prepared for Draper: it needs its own reviewed scope and explicit owner approval. Do not edit GBP from this ledger.",
+      "nextAction": "Obtain current owner-view service-area evidence for Draper and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
       "gates": {
-        "ownerEvidence": "frame-utah-slv-exact-cid-owner-view-v1",
+        "ownerEvidence": "frame-utah-slv-current-service-area-evidence-v1",
         "exactCidReviewBaseline": "measured-exact-cid",
         "pageOrProfileMutation": "separate-reviewed-scope-and-explicit-owner-approval-required"
       }
@@ -893,13 +896,13 @@
       "slug": "bluffdale",
       "page": "locations/bluffdale.html",
       "panelId": "utah-bluffdale-google-v1",
-      "lane": "owner-gated-page-identity-correction",
+      "lane": "service-area-proof-before-exact-cid-planning",
       "publicMutationAuthorized": false,
       "googleRankingAxes": {
         "relevance": {
-          "serviceAreaEvidence": "saved-current-profile-service-area-observed",
+          "serviceAreaEvidence": "pending-current-profile-service-area-verification",
           "pageIdentity": "heber-keystone-cid",
-          "exactCidOwnerProfileFields": "measured-exact-cid-owner-view",
+          "exactCidOwnerProfileFields": "unmeasured-owner-view-audit-required",
           "rule": "Use accurate, complete, real-world business information; a city keyword or website route is not profile evidence."
         },
         "distance": {
@@ -1010,9 +1013,9 @@
           }
         }
       ],
-      "nextAction": "Bluffdale is saved on the current owner-view receipt, but its page does not carry the Salt Lake Valley profile identity. No page-identity change is prepared for Bluffdale: it needs its own reviewed scope and explicit owner approval. Do not edit GBP from this ledger.",
+      "nextAction": "Obtain current owner-view service-area evidence for Bluffdale and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
       "gates": {
-        "ownerEvidence": "frame-utah-slv-exact-cid-owner-view-v1",
+        "ownerEvidence": "frame-utah-slv-current-service-area-evidence-v1",
         "exactCidReviewBaseline": "measured-exact-cid",
         "pageOrProfileMutation": "separate-reviewed-scope-and-explicit-owner-approval-required"
       }
@@ -1022,13 +1025,13 @@
       "slug": "herriman",
       "page": "locations/herriman.html",
       "panelId": "utah-herriman-google-v1",
-      "lane": "owner-gated-page-identity-correction",
+      "lane": "service-area-proof-before-exact-cid-planning",
       "publicMutationAuthorized": false,
       "googleRankingAxes": {
         "relevance": {
-          "serviceAreaEvidence": "saved-current-profile-service-area-observed",
+          "serviceAreaEvidence": "pending-current-profile-service-area-verification",
           "pageIdentity": "heber-keystone-cid",
-          "exactCidOwnerProfileFields": "measured-exact-cid-owner-view",
+          "exactCidOwnerProfileFields": "unmeasured-owner-view-audit-required",
           "rule": "Use accurate, complete, real-world business information; a city keyword or website route is not profile evidence."
         },
         "distance": {
@@ -1140,9 +1143,9 @@
           }
         }
       ],
-      "nextAction": "Herriman is saved on the current owner-view receipt, but its page does not carry the Salt Lake Valley profile identity. No page-identity change is prepared for Herriman: it needs its own reviewed scope and explicit owner approval. Do not edit GBP from this ledger.",
+      "nextAction": "Obtain current owner-view service-area evidence for Herriman and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
       "gates": {
-        "ownerEvidence": "frame-utah-slv-exact-cid-owner-view-v1",
+        "ownerEvidence": "frame-utah-slv-current-service-area-evidence-v1",
         "exactCidReviewBaseline": "measured-exact-cid",
         "pageOrProfileMutation": "separate-reviewed-scope-and-explicit-owner-approval-required"
       }
@@ -1152,13 +1155,13 @@
       "slug": "kearns",
       "page": "locations/kearns.html",
       "panelId": "utah-kearns-google-v1",
-      "lane": "owner-gated-page-identity-correction",
+      "lane": "service-area-proof-before-exact-cid-planning",
       "publicMutationAuthorized": false,
       "googleRankingAxes": {
         "relevance": {
-          "serviceAreaEvidence": "saved-current-profile-service-area-observed",
+          "serviceAreaEvidence": "pending-current-profile-service-area-verification",
           "pageIdentity": "heber-keystone-cid",
-          "exactCidOwnerProfileFields": "measured-exact-cid-owner-view",
+          "exactCidOwnerProfileFields": "unmeasured-owner-view-audit-required",
           "rule": "Use accurate, complete, real-world business information; a city keyword or website route is not profile evidence."
         },
         "distance": {
@@ -1271,9 +1274,9 @@
           }
         }
       ],
-      "nextAction": "Kearns is saved on the current owner-view receipt, but its page does not carry the Salt Lake Valley profile identity. No page-identity change is prepared for Kearns: it needs its own reviewed scope and explicit owner approval. Do not edit GBP from this ledger.",
+      "nextAction": "Obtain current owner-view service-area evidence for Kearns and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
       "gates": {
-        "ownerEvidence": "frame-utah-slv-exact-cid-owner-view-v1",
+        "ownerEvidence": "frame-utah-slv-current-service-area-evidence-v1",
         "exactCidReviewBaseline": "measured-exact-cid",
         "pageOrProfileMutation": "separate-reviewed-scope-and-explicit-owner-approval-required"
       }
@@ -1283,13 +1286,13 @@
       "slug": "magna",
       "page": "locations/magna.html",
       "panelId": "utah-magna-google-v1",
-      "lane": "owner-gated-page-identity-correction",
+      "lane": "service-area-proof-before-exact-cid-planning",
       "publicMutationAuthorized": false,
       "googleRankingAxes": {
         "relevance": {
-          "serviceAreaEvidence": "saved-current-profile-service-area-observed",
+          "serviceAreaEvidence": "pending-current-profile-service-area-verification",
           "pageIdentity": "heber-keystone-cid",
-          "exactCidOwnerProfileFields": "measured-exact-cid-owner-view",
+          "exactCidOwnerProfileFields": "unmeasured-owner-view-audit-required",
           "rule": "Use accurate, complete, real-world business information; a city keyword or website route is not profile evidence."
         },
         "distance": {
@@ -1400,9 +1403,9 @@
           }
         }
       ],
-      "nextAction": "Magna is saved on the current owner-view receipt, but its page does not carry the Salt Lake Valley profile identity. No page-identity change is prepared for Magna: it needs its own reviewed scope and explicit owner approval. Do not edit GBP from this ledger.",
+      "nextAction": "Obtain current owner-view service-area evidence for Magna and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
       "gates": {
-        "ownerEvidence": "frame-utah-slv-exact-cid-owner-view-v1",
+        "ownerEvidence": "frame-utah-slv-current-service-area-evidence-v1",
         "exactCidReviewBaseline": "measured-exact-cid",
         "pageOrProfileMutation": "separate-reviewed-scope-and-explicit-owner-approval-required"
       }
@@ -1412,13 +1415,13 @@
       "slug": "midvale",
       "page": "locations/midvale.html",
       "panelId": "utah-midvale-google-v1",
-      "lane": "owner-gated-page-identity-correction",
+      "lane": "service-area-proof-before-exact-cid-planning",
       "publicMutationAuthorized": false,
       "googleRankingAxes": {
         "relevance": {
-          "serviceAreaEvidence": "saved-current-profile-service-area-observed",
+          "serviceAreaEvidence": "pending-current-profile-service-area-verification",
           "pageIdentity": "heber-keystone-cid",
-          "exactCidOwnerProfileFields": "measured-exact-cid-owner-view",
+          "exactCidOwnerProfileFields": "unmeasured-owner-view-audit-required",
           "rule": "Use accurate, complete, real-world business information; a city keyword or website route is not profile evidence."
         },
         "distance": {
@@ -1530,9 +1533,9 @@
           }
         }
       ],
-      "nextAction": "Midvale is saved on the current owner-view receipt, but its page does not carry the Salt Lake Valley profile identity. No page-identity change is prepared for Midvale: it needs its own reviewed scope and explicit owner approval. Do not edit GBP from this ledger.",
+      "nextAction": "Obtain current owner-view service-area evidence for Midvale and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
       "gates": {
-        "ownerEvidence": "frame-utah-slv-exact-cid-owner-view-v1",
+        "ownerEvidence": "frame-utah-slv-current-service-area-evidence-v1",
         "exactCidReviewBaseline": "measured-exact-cid",
         "pageOrProfileMutation": "separate-reviewed-scope-and-explicit-owner-approval-required"
       }
@@ -1542,13 +1545,13 @@
       "slug": "murray",
       "page": "locations/murray.html",
       "panelId": "utah-murray-google-v1",
-      "lane": "owner-gated-page-identity-correction",
+      "lane": "service-area-proof-before-exact-cid-planning",
       "publicMutationAuthorized": false,
       "googleRankingAxes": {
         "relevance": {
-          "serviceAreaEvidence": "saved-current-profile-service-area-observed",
+          "serviceAreaEvidence": "pending-current-profile-service-area-verification",
           "pageIdentity": "heber-keystone-cid",
-          "exactCidOwnerProfileFields": "measured-exact-cid-owner-view",
+          "exactCidOwnerProfileFields": "unmeasured-owner-view-audit-required",
           "rule": "Use accurate, complete, real-world business information; a city keyword or website route is not profile evidence."
         },
         "distance": {
@@ -1658,9 +1661,9 @@
           }
         }
       ],
-      "nextAction": "Murray is saved on the current owner-view receipt, but its page does not carry the Salt Lake Valley profile identity. No page-identity change is prepared for Murray: it needs its own reviewed scope and explicit owner approval. Do not edit GBP from this ledger.",
+      "nextAction": "Obtain current owner-view service-area evidence for Murray and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
       "gates": {
-        "ownerEvidence": "frame-utah-slv-exact-cid-owner-view-v1",
+        "ownerEvidence": "frame-utah-slv-current-service-area-evidence-v1",
         "exactCidReviewBaseline": "measured-exact-cid",
         "pageOrProfileMutation": "separate-reviewed-scope-and-explicit-owner-approval-required"
       }
@@ -1670,13 +1673,13 @@
       "slug": "riverton",
       "page": "locations/riverton.html",
       "panelId": "utah-riverton-google-v1",
-      "lane": "owner-gated-page-identity-correction",
+      "lane": "service-area-proof-before-exact-cid-planning",
       "publicMutationAuthorized": false,
       "googleRankingAxes": {
         "relevance": {
-          "serviceAreaEvidence": "saved-current-profile-service-area-observed",
+          "serviceAreaEvidence": "pending-current-profile-service-area-verification",
           "pageIdentity": "heber-keystone-cid",
-          "exactCidOwnerProfileFields": "measured-exact-cid-owner-view",
+          "exactCidOwnerProfileFields": "unmeasured-owner-view-audit-required",
           "rule": "Use accurate, complete, real-world business information; a city keyword or website route is not profile evidence."
         },
         "distance": {
@@ -1788,9 +1791,9 @@
           }
         }
       ],
-      "nextAction": "Riverton is saved on the current owner-view receipt, but its page does not carry the Salt Lake Valley profile identity. No page-identity change is prepared for Riverton: it needs its own reviewed scope and explicit owner approval. Do not edit GBP from this ledger.",
+      "nextAction": "Obtain current owner-view service-area evidence for Riverton and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
       "gates": {
-        "ownerEvidence": "frame-utah-slv-exact-cid-owner-view-v1",
+        "ownerEvidence": "frame-utah-slv-current-service-area-evidence-v1",
         "exactCidReviewBaseline": "measured-exact-cid",
         "pageOrProfileMutation": "separate-reviewed-scope-and-explicit-owner-approval-required"
       }
@@ -1800,13 +1803,13 @@
       "slug": "south-jordan",
       "page": "locations/south-jordan.html",
       "panelId": "utah-south-jordan-google-v1",
-      "lane": "owner-gated-page-identity-correction",
+      "lane": "service-area-proof-before-exact-cid-planning",
       "publicMutationAuthorized": false,
       "googleRankingAxes": {
         "relevance": {
-          "serviceAreaEvidence": "saved-current-profile-service-area-observed",
+          "serviceAreaEvidence": "pending-current-profile-service-area-verification",
           "pageIdentity": "heber-keystone-cid",
-          "exactCidOwnerProfileFields": "measured-exact-cid-owner-view",
+          "exactCidOwnerProfileFields": "unmeasured-owner-view-audit-required",
           "rule": "Use accurate, complete, real-world business information; a city keyword or website route is not profile evidence."
         },
         "distance": {
@@ -1915,9 +1918,9 @@
           }
         }
       ],
-      "nextAction": "South Jordan is saved on the current owner-view receipt, but its page does not carry the Salt Lake Valley profile identity. No page-identity change is prepared for South Jordan: it needs its own reviewed scope and explicit owner approval. Do not edit GBP from this ledger.",
+      "nextAction": "Obtain current owner-view service-area evidence for South Jordan and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
       "gates": {
-        "ownerEvidence": "frame-utah-slv-exact-cid-owner-view-v1",
+        "ownerEvidence": "frame-utah-slv-current-service-area-evidence-v1",
         "exactCidReviewBaseline": "measured-exact-cid",
         "pageOrProfileMutation": "separate-reviewed-scope-and-explicit-owner-approval-required"
       }
@@ -1927,13 +1930,13 @@
       "slug": "south-salt-lake",
       "page": "locations/south-salt-lake.html",
       "panelId": "utah-south-salt-lake-google-v1",
-      "lane": "owner-gated-page-identity-correction",
+      "lane": "service-area-proof-before-exact-cid-planning",
       "publicMutationAuthorized": false,
       "googleRankingAxes": {
         "relevance": {
-          "serviceAreaEvidence": "saved-current-profile-service-area-observed",
+          "serviceAreaEvidence": "pending-current-profile-service-area-verification",
           "pageIdentity": "heber-keystone-cid",
-          "exactCidOwnerProfileFields": "measured-exact-cid-owner-view",
+          "exactCidOwnerProfileFields": "unmeasured-owner-view-audit-required",
           "rule": "Use accurate, complete, real-world business information; a city keyword or website route is not profile evidence."
         },
         "distance": {
@@ -2039,9 +2042,9 @@
           }
         }
       ],
-      "nextAction": "South Salt Lake is saved on the current owner-view receipt, but its page does not carry the Salt Lake Valley profile identity. No page-identity change is prepared for South Salt Lake: it needs its own reviewed scope and explicit owner approval. Do not edit GBP from this ledger.",
+      "nextAction": "Obtain current owner-view service-area evidence for South Salt Lake and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
       "gates": {
-        "ownerEvidence": "frame-utah-slv-exact-cid-owner-view-v1",
+        "ownerEvidence": "frame-utah-slv-current-service-area-evidence-v1",
         "exactCidReviewBaseline": "measured-exact-cid",
         "pageOrProfileMutation": "separate-reviewed-scope-and-explicit-owner-approval-required"
       }
@@ -2051,13 +2054,13 @@
       "slug": "taylorsville",
       "page": "locations/taylorsville.html",
       "panelId": "utah-taylorsville-google-v1",
-      "lane": "owner-gated-page-identity-correction",
+      "lane": "service-area-proof-before-exact-cid-planning",
       "publicMutationAuthorized": false,
       "googleRankingAxes": {
         "relevance": {
-          "serviceAreaEvidence": "saved-current-profile-service-area-observed",
+          "serviceAreaEvidence": "pending-current-profile-service-area-verification",
           "pageIdentity": "heber-keystone-cid",
-          "exactCidOwnerProfileFields": "measured-exact-cid-owner-view",
+          "exactCidOwnerProfileFields": "unmeasured-owner-view-audit-required",
           "rule": "Use accurate, complete, real-world business information; a city keyword or website route is not profile evidence."
         },
         "distance": {
@@ -2168,9 +2171,9 @@
           }
         }
       ],
-      "nextAction": "Taylorsville is saved on the current owner-view receipt, but its page does not carry the Salt Lake Valley profile identity. No page-identity change is prepared for Taylorsville: it needs its own reviewed scope and explicit owner approval. Do not edit GBP from this ledger.",
+      "nextAction": "Obtain current owner-view service-area evidence for Taylorsville and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
       "gates": {
-        "ownerEvidence": "frame-utah-slv-exact-cid-owner-view-v1",
+        "ownerEvidence": "frame-utah-slv-current-service-area-evidence-v1",
         "exactCidReviewBaseline": "measured-exact-cid",
         "pageOrProfileMutation": "separate-reviewed-scope-and-explicit-owner-approval-required"
       }
@@ -2180,13 +2183,13 @@
       "slug": "west-jordan",
       "page": "locations/west-jordan.html",
       "panelId": "utah-west-jordan-google-v1",
-      "lane": "owner-gated-page-identity-correction",
+      "lane": "service-area-proof-before-exact-cid-planning",
       "publicMutationAuthorized": false,
       "googleRankingAxes": {
         "relevance": {
-          "serviceAreaEvidence": "saved-current-profile-service-area-observed",
+          "serviceAreaEvidence": "pending-current-profile-service-area-verification",
           "pageIdentity": "heber-keystone-cid",
-          "exactCidOwnerProfileFields": "measured-exact-cid-owner-view",
+          "exactCidOwnerProfileFields": "unmeasured-owner-view-audit-required",
           "rule": "Use accurate, complete, real-world business information; a city keyword or website route is not profile evidence."
         },
         "distance": {
@@ -2296,9 +2299,9 @@
           }
         }
       ],
-      "nextAction": "West Jordan is saved on the current owner-view receipt, but its page does not carry the Salt Lake Valley profile identity. No page-identity change is prepared for West Jordan: it needs its own reviewed scope and explicit owner approval. Do not edit GBP from this ledger.",
+      "nextAction": "Obtain current owner-view service-area evidence for West Jordan and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
       "gates": {
-        "ownerEvidence": "frame-utah-slv-exact-cid-owner-view-v1",
+        "ownerEvidence": "frame-utah-slv-current-service-area-evidence-v1",
         "exactCidReviewBaseline": "measured-exact-cid",
         "pageOrProfileMutation": "separate-reviewed-scope-and-explicit-owner-approval-required"
       }
@@ -2308,13 +2311,13 @@
       "slug": "west-valley-city",
       "page": "locations/west-valley-city.html",
       "panelId": "utah-west-valley-city-google-v1",
-      "lane": "owner-gated-page-identity-correction",
+      "lane": "service-area-proof-before-exact-cid-planning",
       "publicMutationAuthorized": false,
       "googleRankingAxes": {
         "relevance": {
-          "serviceAreaEvidence": "saved-current-profile-service-area-observed",
+          "serviceAreaEvidence": "pending-current-profile-service-area-verification",
           "pageIdentity": "heber-keystone-cid",
-          "exactCidOwnerProfileFields": "measured-exact-cid-owner-view",
+          "exactCidOwnerProfileFields": "unmeasured-owner-view-audit-required",
           "rule": "Use accurate, complete, real-world business information; a city keyword or website route is not profile evidence."
         },
         "distance": {
@@ -2426,9 +2429,9 @@
           }
         }
       ],
-      "nextAction": "West Valley City is saved on the current owner-view receipt, but its page does not carry the Salt Lake Valley profile identity. No page-identity change is prepared for West Valley City: it needs its own reviewed scope and explicit owner approval. Do not edit GBP from this ledger.",
+      "nextAction": "Obtain current owner-view service-area evidence for West Valley City and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.",
       "gates": {
-        "ownerEvidence": "frame-utah-slv-exact-cid-owner-view-v1",
+        "ownerEvidence": "frame-utah-slv-current-service-area-evidence-v1",
         "exactCidReviewBaseline": "measured-exact-cid",
         "pageOrProfileMutation": "separate-reviewed-scope-and-explicit-owner-approval-required"
       }
