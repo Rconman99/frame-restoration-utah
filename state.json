@@ -1,119 +1,106 @@
 {
   "last_run": {
-    "timestamp": "2026-09-05T14:40:00Z",
-    "date": "2026-09-05",
+    "timestamp": "2026-12-05T00:00:00Z",
+    "date": "2026-12-05",
     "routine": "aeo-citation-monitor",
-    "outcome": "success_with_errors",
-    "summary": "AEO citation monitor: 2/5 — FLAT vs 2026-08-05 on the same 5-query WebSearch panel, with both cited positions improving by one (Park City 3→2, insurance 4→3). Same two queries cited, same three flat-failing. Both citations are extractive: Google's answer text reproduces Frame's copy nearly verbatim, and both cited URLs are blog posts, not service or location pages. Two instrumentation defects surfaced: the stored task prompt still matches the retired frameroofingutah.com host (both of today's citations would score as misses under a literal reading), and the Perplexity check is egress-blocked in the remote environment and returned no data — logged as unmeasured, not as not-cited.",
-    "report_path": "data/aeo-citations/2026-09-05.md",
-    "commit": "f6bf616",
-    "pushed": true,
-    "instrument": "WebSearch proxy, 5-query core panel, US-general, no geolocation, no local-pack channel",
-    "environment": "remote cloud container (Claude Code on the web); perplexity.ai blocked by network egress proxy",
-    "note": "This 2/5 is NOT comparable to the 5/12 recorded 2026-09-01 by the 12-query geolocated SerpAPI cloud workflow. Different panel, tool, geography and depth. _trend.json tracks that series; this state.json tracks the 5-query panel."
+    "outcome": "skipped_superseded",
+    "summary": "No measurement taken. The run was declined on purpose: this 5-query WebSearch task is superseded by the cloud workflow .github/workflows/aeo-citation-monitor.yml, which covers the same 5 queries plus 7 city spokes, weekly, via geolocated SerpAPI with local-pack and AI-Overview channels, and is fail-closed. That workflow is green on its last 6 scheduled runs and its 2026-12-01 report scored 10/12 — the best in its 12-run history. Running this task would have added a weaker, non-comparable reading four days after the strongest result on record, using a prompt whose two known instrumentation defects (retired target domain, egress-blocked Perplexity channel) were logged high-priority on 2026-09-05 and remain unfixed three months later.",
+    "report_path": null,
+    "commit": null,
+    "pushed": false,
+    "instrument": "none — no WebSearch or Perplexity queries issued this cycle",
+    "environment": "remote cloud container (Claude Code on the web)",
+    "note": "This task has not produced a reading since 2026-09-05. The authoritative series for Frame's AEO citation trend is data/aeo-citations/_trend.json, written by the SerpAPI cloud workflow. This state.json tracks only the 5-query WebSearch panel, which is NOT comparable to it (different panel, tool, geography and depth) — a caveat first recorded here on 2026-09-05 and re-confirmed this cycle."
   },
   "score": {
-    "current": 2,
+    "current": null,
     "max": 5,
     "prior": 2,
-    "prior_date": "2026-08-05",
-    "delta": 0,
-    "trend": "flat_score_improving_positions",
+    "prior_date": "2026-09-05",
+    "delta": null,
+    "trend": "not_measured_this_cycle",
     "history": [
       { "date": "2026-05-06", "score": 1 },
       { "date": "2026-07-05", "score": 0 },
       { "date": "2026-08-05", "score": 2 },
-      { "date": "2026-09-05", "score": 2 }
-    ]
+      { "date": "2026-09-05", "score": 2 },
+      { "date": "2026-12-05", "score": null, "note": "run declined as superseded; no measurement — do not interpret as 0" }
+    ],
+    "note": "No history score was invented for 2026-12-05. A null here means unmeasured, never not-cited. For the live trend on this date see _trend.json (10/12 on 2026-12-01)."
   },
-  "cited_this_cycle": [
+  "cited_this_cycle": [],
+  "still_failing": [
+    "Not re-measured this cycle. The 2026-09-05 readings (Heber City not scoreable on this instrument, cost query lost to calculators/aggregators, Wasatch Front 0-for-every-run since 2026-05-06) are the last data this panel produced and are now three months stale."
+  ],
+  "last_error": null,
+  "standing_conditions": [
     {
-      "query": "storm damage roofing Park City",
-      "url": "https://www.framerestorationutah.com/blog/park-city/storm-damage-roof-repair-park-city",
-      "position": 2,
-      "prior_position": 3,
-      "delta": 1,
-      "extractive": true,
-      "quoted_in_answer": "Park City sits at 7,000 feet ... lake-effect snow loads (typically 80 to 100 pounds per square foot), wind gusts through the I-80 corridor, and freeze-thaw cycles that can swing 40 degrees in a single April day.",
-      "provenance": "auto-published 2026-06-10 via blog-autopost.yml cron (commit 356a716)"
-    },
-    {
-      "query": "Utah roof insurance claim help",
-      "url": "https://www.framerestorationutah.com/blog/utah/utah-roof-insurance-claims-guide",
-      "position": 3,
-      "prior_position": 4,
-      "delta": 1,
-      "extractive": true,
-      "quoted_in_answer": "In Utah, insurers must acknowledge your claim within 15 days and begin investigation within 30 days. If they miss these timelines, the Utah Insurance Department can intervene on your behalf.",
-      "provenance": "existing statewide insurance guide"
+      "type": "EGRESS_BLOCKED",
+      "target": "https://www.perplexity.ai/search",
+      "first_seen": "2026-09-05",
+      "verified_this_cycle": false,
+      "detail": "Perplexity direct-fetch verification is blocked by the remote container's network egress proxy; the page is also JS-rendered and returns no source list to a fetcher. Not retested this cycle because no queries were issued. The cloud workflow reaches the same signal through Perplexity Sonar via OpenRouter, which is the working path.",
+      "blocking": false
     }
   ],
-  "still_failing": [
-    "best roofer Heber City Utah — NOT scoreable on this instrument (held Local Pack #1 on the 09-01 SerpAPI run; this panel has no local-pack channel and returns ~7 links). Logged as instrument gap, not regression.",
-    "roof replacement cost Utah 2026 — not found; SERP now 5-of-9 calculators/aggregators, so the slot is increasingly not allocated to contractor pages at all (was organic #5 on the 09-01 SerpAPI run)",
-    "licensed roofer Wasatch Front — 0-for-every-run since 2026-05-06; roofingscout.com aggregator ranks four competitors by name, Frame absent"
-  ],
-  "last_error": {
-    "type": "EGRESS_BLOCKED",
-    "target": "https://www.perplexity.ai/search",
-    "detail": "All Perplexity citation checks blocked by the remote environment's network egress proxy. Zero queries measured on that channel. Recorded as unmeasured rather than not-cited, to avoid repeating the 2026-08-05 incident where 12 swallowed SerpAPI 429s were published as a false 0/12 and overwrote a real 2/5 report.",
-    "blocking": false,
-    "impact": "Perplexity channel produced no data this cycle. Google-proxy channel unaffected."
-  },
   "pending_actions": [
     {
       "priority": "high",
-      "action": "Fix the stored scheduled-task prompt's domain match. It still instructs a check for frameroofingutah.com, which has 301'd to www.framerestorationutah.com since the 2026-06-17 canonical migration (0ef10e6). BOTH of today's citations landed on the canonical host and would score as misses under a literal reading. Same defect class as the stale TARGET_DOMAIN that produced a false 0/5 before 331dc22 fixed it in the scripts — fixed in code, still live in this prompt.",
+      "action": "Retire or rewrite this scheduled task. It duplicates .github/workflows/aeo-citation-monitor.yml on a weaker instrument, and its only possible effect on the repo is to degrade it: scripts/aeo-citation-monitor.py:315 picks its competitor baseline as the newest data/aeo-citations/*.md with stem < today, so a WebSearch-derived report dropped into that directory becomes the baseline the next SerpAPI run diffs against, manufacturing false 'NEW competitor' threat flags. This is not hypothetical — 2026-09-05.md already sits between the SerpAPI runs of 09-01 and 09-08 and served as that baseline. If a Claude-side check is still wanted, invert it: watch whether the workflow has gone red or stale and notify only then, writing no report.",
       "owner": "Ryan"
     },
     {
       "priority": "high",
-      "action": "Restore or retire the Perplexity channel in this task. perplexity.ai is egress-blocked from the remote cloud container, so the check has produced no data. Either route it through the SerpAPI/OpenRouter path the cloud monitor already uses, or drop it from the prompt so no future run is tempted to log a zero.",
+      "action": "CARRIED 3 MONTHS (opened 2026-09-05, still unfixed). Fix the stored scheduled-task prompt's domain match. It still instructs a check for frameroofingutah.com, which has 301'd to www.framerestorationutah.com since the 2026-06-17 canonical migration (0ef10e6). The scripts were fixed by 331dc22 (TARGET_DOMAIN = framerestorationutah.com, monitor script line 80); the stored prompt was not. Both citations found on 2026-09-05 landed on the canonical host and would score as misses under a literal reading. Moot if the task is retired per the item above.",
+      "owner": "Ryan"
+    },
+    {
+      "priority": "high",
+      "action": "CARRIED 3 MONTHS (opened 2026-09-05, still unfixed). Restore or retire the Perplexity channel in this task. perplexity.ai is egress-blocked from the remote container and the search URL is JS-rendered, so the check has never produced data. Either route it through the OpenRouter/Sonar path the cloud workflow already uses, or drop it from the prompt so no future run is tempted to log a zero. Moot if the task is retired.",
       "owner": "Ryan"
     },
     {
       "priority": "medium",
-      "action": "The 09-01 open action on 'storm damage roofing Park City' has met its outcome condition — the query is now cited. Note precisely: the win is the blog spoke (/blog/park-city/storm-damage-roof-repair-park-city), NOT the hub pages/storm-damage.html the internal-link action targeted. If the goal was hub visibility the work is still open; if it was the query, close by outcome.",
+      "action": "The 09-01 open action on 'storm damage roofing Park City' has met its outcome condition — the query is now cited. Note precisely: the win is the blog spoke (/blog/park-city/storm-damage-roof-repair-park-city), NOT the hub pages/storm-damage.html the internal-link action targeted. If the goal was hub visibility the work is still open; if it was the query, close by outcome. NOTE: the 2026-12-01 SerpAPI run scores this query as NOT cited on Google (Perplexity Sonar does cite it), so re-read before closing.",
       "owner": "Ryan"
     },
     {
       "priority": "medium",
-      "action": "Decide whether blog/utah/roof-replacement-cost-utah-2026.html keeps chasing the cost SERP. Five of nine slots are now calculators/aggregators (thisoldhouse, instantroofer, homeyou + two new tools), which reframes why the 2026-05-20 rewrite (cdee7de) never earned its citation — it competed for a slot increasingly not allocated to contractors.",
+      "action": "Decide whether blog/utah/roof-replacement-cost-utah-2026.html keeps chasing the cost SERP. Five of nine slots were calculators/aggregators as of 09-05, which reframes why the 2026-05-20 rewrite (cdee7de) never earned its citation — it competed for a slot increasingly not allocated to contractors. NOTE: the 2026-12-01 SerpAPI run now scores this query as CITED at organic #5, which weakens the abandon case; re-read before deciding.",
       "owner": "Ryan"
     },
     {
       "priority": "medium",
-      "action": "crownroofingparkcity.com has outranked Frame at #1 on the Park City query on every run since 07-05. Exact-match domain. Frame now sits #2 behind it.",
+      "action": "crownroofingparkcity.com had outranked Frame at #1 on the Park City query on every run since 07-05. Exact-match domain. Not re-verified since 2026-09-05.",
       "owner": "Ryan"
     },
     {
       "priority": "low",
-      "action": "licensed roofer Wasatch Front has returned zero citations on every run since 2026-05-06 — four months. roofingscout.com (aggregator) ranks Legacy / Shingle Pro / A1 / Vertex by name. Either accept it as an aggregator-owned SERP or target the aggregator listing itself. pages/licensed-roofer-wasatch-front.html (#276, shipped 09-04) is the live test; the 09-09 AIO sweep is the read.",
+      "action": "licensed roofer Wasatch Front returned zero citations on every run of this panel from 2026-05-06 to 2026-09-05. roofingscout.com (aggregator) ranks Legacy / Shingle Pro / A1 / Vertex by name. NOTE: the 2026-12-01 SerpAPI run scores this query CITED at organic #6 with Perplexity Sonar citing it too — pages/licensed-roofer-wasatch-front.html (#276, shipped 09-04) appears to have worked. Likely closeable.",
       "owner": "Ryan"
     },
     {
       "priority": "standing",
-      "action": "Every AI citation Frame earns comes from the blog. Both cited URLs this cycle are blog posts. The 60 location pages and 15 service pages remain absent from AI answers on every instrument — corroborating the 09-02 sweep finding (13 of 13 AIO citations informational, zero local_commercial) and the 09-04 finding that Frame wins AI surfaces where the blog corpus is strong.",
+      "action": "As of 2026-09-05 every AI citation Frame earned came from the blog, with the 60 location pages and 15 service pages absent on every instrument. The 2026-12-01 SerpAPI run complicates this: 7 of its 10 citations are city/location queries (Bluffdale, Holladay, Lehi, American Fork, Pleasant Grove, Highland, South Jordan). Re-test the claim against that run before carrying it forward as truth.",
       "owner": "Ryan"
     }
   ],
-  "threats_new_this_cycle": [
-    "Lloyd's Quality Roofing (lloydsqualityroofing.com — 'Roof Replacement Cost in Utah (2026 Guide)', same title pattern as Homer's cited page and Frame's own rewritten post)",
-    "Vanderflip Home (vanderfliphome.com — calculator tool, not a contractor)",
-    "smartroofingcalculator.com (calculator tool, not a contractor)"
-  ],
+  "threats_new_this_cycle": [],
   "threats_persistent": [
-    "Crown Roofing Park City (crownroofingparkcity.com — exact-match domain, ranks #1 ABOVE Frame on the Park City query, every run since 07-05)",
-    "Homer Roofing (still owns cost + insurance queries, two URLs on insurance)",
-    "M.W. Roofing (still exact-match 'Wasatch Front #1' anchor, two URLs)",
-    "roofingutah.com (cited on Park City + insurance + Wasatch Front)",
-    "utahroofing.com / Utah Roofing Experts (distinct business from roofingutah.com; on Heber + Park City this cycle)",
-    "BigHorn Roofing (gobighorn.com — still on Heber City)",
+    "Carried forward unverified from 2026-09-05 — no competitor diff was run this cycle. For a current read see data/aeo-citations/2026-12-01.md, where roofingutah.com is the only tracked competitor still appearing (3 of 12 queries, down from 4 of 5).",
+    "Crown Roofing Park City (crownroofingparkcity.com — exact-match domain)",
+    "Homer Roofing (cost + insurance queries)",
+    "M.W. Roofing (exact-match 'Wasatch Front #1' anchor)",
+    "roofingutah.com",
+    "utahroofing.com / Utah Roofing Experts (distinct business from roofingutah.com)",
+    "BigHorn Roofing (gobighorn.com)",
     "Sky Ridge, Claim Warriors, Utah Roof Replacement (insurance query)",
-    "roofingscout.com aggregator (ranks four competitors by name on Wasatch Front; Frame absent — citation-surface acquisition target)"
+    "roofingscout.com aggregator (citation-surface acquisition target)",
+    "Lloyd's Quality Roofing, Vanderflip Home, smartroofingcalculator.com (new on 2026-09-05, not re-verified)"
   ],
   "threats_no_longer_visible": [],
   "corrections_this_cycle": [
-    "An earlier draft of the 2026-09-05 report claimed 9 new competitors. That count came from a domain-string diff against prior reports, but prior reports frequently name competitors in prose without the domain, producing 6 false positives. Re-run by company name, the true count is 3. Report corrected before final push. Standing lesson: diff competitors by NAME as well as domain."
+    "Corrected a claim made in this session's own owner notification. It presented the retired-domain defect and the dead Perplexity channel as new findings. They are not: both were found, logged and escalated to high priority on 2026-09-05, and state.json line 13 already carried the SerpAPI-vs-WebSearch non-comparability caveat. The real finding is weaker in novelty and stronger in signal — three high-priority instrumentation actions have sat unresolved for three months while the task kept being scheduled.",
+    "Also corrected: the notification implied this run would be the first to pollute the SerpAPI baseline. 2026-09-05.md already did so, sitting between the 09-01 and 09-08 SerpAPI runs. The mechanism is real; being first is not the claim to make."
   ]
 }

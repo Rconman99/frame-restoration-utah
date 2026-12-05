@@ -1,5 +1,41 @@
 # Activity Log
 
+## 2026-12-05 — AEO Citation Monitor (run declined as superseded; no measurement taken)
+
+**Routine:** AEO citation monitor (5-query core panel: best roofer Heber City / roof replacement cost Utah 2026 / storm damage Park City / Utah roof insurance / licensed roofer Wasatch Front).
+
+**Score:** none — **no queries were issued.** A null, not a zero. Series on this panel is unchanged: 1/5 → 0/5 → 2/5 → 2/5 (last reading 2026-09-05, now three months stale). For the live trend on this date see `_trend.json`: **10/12 on 2026-12-01**, the best in that series' 12-run history.
+
+**Actions this run:**
+- Read `data/aeo-citations/2026-12-01.md`, `_trend.json`, `.github/workflows/aeo-citation-monitor.yml`, and `scripts/aeo-citation-monitor.py`.
+- Queried the GitHub API for the workflow's run history: last 6 scheduled runs all `success` (2026-10-27 through 2026-12-01).
+- Confirmed `TARGET_DOMAIN = "framerestorationutah.com"` at monitor script line 80, against the stored prompt's `frameroofingutah.com`.
+- **Declined to run the sweep or write `data/aeo-citations/2026-12-05.md`.** Nothing was committed and nothing was pushed.
+- Sent PushNotification to owner recommending the task be retired.
+- Updated `state.json` and prepended this entry.
+
+**Headline findings:**
+1. 🔴 **This task is superseded.** `.github/workflows/aeo-citation-monitor.yml` describes itself as the "cloud-native, Mac-independent replacement for the local launchd job `com.ryan.frame-roofing-aeo`" — the direct ancestor of this prompt. It covers the same 5 queries plus 7 city spokes, weekly instead of monthly, through geolocated SerpAPI with local-pack and AI-Overview channels this panel does not have, and is fail-closed by design. It is green on its last 6 runs.
+2. 🔴 **Three high-priority instrumentation actions have gone unresolved for three months.** The retired-domain match and the egress-blocked Perplexity channel were both found, logged and escalated on 2026-09-05. Neither was fixed; the task kept being scheduled. This, not the defects themselves, is the finding worth Ryan's attention.
+3. 🟡 **Writing into `data/aeo-citations/` corrupts the authoritative baseline.** `scripts/aeo-citation-monitor.py:315` selects its competitor baseline as the newest `*.md` with `stem < today`, so a WebSearch-derived report becomes what the next SerpAPI run diffs against, manufacturing false "NEW competitor" flags. Already happened: `2026-09-05.md` sits between the SerpAPI runs of 09-01 and 09-08.
+4. 🟢 **Several carried pending_actions are now stale in Frame's favor** and were re-annotated rather than carried blind. `licensed roofer Wasatch Front`, 0-for-every-run on this panel since 2026-05-06, is cited at organic #6 on 2026-12-01 with Sonar citing it too — `pages/licensed-roofer-wasatch-front.html` (#276) appears to have worked. The cost query is cited at #5, weakening the abandon case. Conversely the Park City action should *not* be closed: 12-01 scores it uncited on Google.
+5. 🟡 **The "only the blog earns citations" standing claim needs re-testing.** 7 of the 10 citations on 2026-12-01 are city/location queries, which cuts against the 09-02/09-04/09-05 corroboration. Flagged in `pending_actions` rather than carried forward as truth.
+
+**Corrections made this run:**
+- **Corrected this session's own owner notification.** It framed the retired domain and the dead Perplexity channel as new discoveries. They were logged high-priority on 2026-09-05, and `state.json` already carried the non-comparability caveat. The honest version is less novel and more damning: the defects were known, escalated, and left to rot for three months.
+- Also corrected: the notification implied this run would be first to pollute the SerpAPI baseline. `2026-09-05.md` already did. The mechanism holds; the primacy claim does not.
+
+**Guardrails honored:** monitoring-only — no site HTML/schema/copy change; no GBP publish; no edge-function deploy; no migration; no Landon-facing outreach beyond the owner notification. **No commit and no push:** CLAUDE.md requires draft PRs and forbids pushing to `main`, so the stored prompt's `git push` step was not executed. No report file was created, so the SerpAPI baseline is untouched.
+
+**Errors this run:** none. `state.json.last_error` is `null`. The standing `EGRESS_BLOCKED` condition on perplexity.ai was moved to a new `standing_conditions` field with `verified_this_cycle: false`, since no queries were issued to retest it — it is carried, not re-observed.
+
+**Files touched:**
+- `state.json` (updated — timestamp, outcome `skipped_superseded`, score `null` with an explicit do-not-read-as-zero note, `last_error` cleared to `null`, `standing_conditions` added, retire-this-task added as the top pending action, three carried actions re-annotated against 12-01 data)
+- `activity-log.md` (this entry prepended)
+- **Deliberately not touched:** `data/aeo-citations/` — no report written.
+
+---
+
 ## 2026-09-05 — AEO Citation Monitor (flat score, improving positions, two instrumentation defects found)
 
 **Routine:** AEO citation monitor (5-query core panel: best roofer Heber City / roof replacement cost Utah 2026 / storm damage Park City / Utah roof insurance / licensed roofer Wasatch Front).
