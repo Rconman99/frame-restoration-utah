@@ -90,7 +90,7 @@ async function sendReviewEmail(to: string, name: string, reviewUrl: string = REV
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
         email: to,
-        _replyto: "landon@framerestorations.com",
+        _replyto: "landon@framerestoration.com",
         _subject: "How did we do? — Frame Restoration Utah",
         name: "Frame Restoration Utah",
         message: `Hi ${firstName},\n\nThank you for choosing Frame Restoration Utah! We hope you're happy with the work.\n\nWould you mind taking 30 seconds to leave us a quick review? It really helps other homeowners find us.\n\n${reviewUrl}\n\nThank you!\nLandon Yokers\nFrame Restoration Utah LLC\n(435) 292-8802`,
