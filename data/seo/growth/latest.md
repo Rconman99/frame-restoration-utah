@@ -1,6 +1,6 @@
 # Utah operational growth readout
 
-State: measurement_operational_outcomes_incomplete. Snapshot: 2026-12-07.
+State: measurement_operational_outcomes_incomplete. Snapshot: 2026-12-08.
 
 Qualified leads, inspections, sold jobs and collected revenue: **not measured** by this search report.
 
@@ -13,19 +13,21 @@ Qualified leads, inspections, sold jobs and collected revenue: **not measured** 
 
 ## Query discovery — exact query/page diagnosis required
 
-- slc: in salt lake city, ut, who replaces roofs after storm damage? — 52 impressions, 0 clicks, position 4.9; exact_query_page_diagnosis_ready.
-- slc: salt lake city water damage — 48 impressions, 0 clicks, position 13.4; exact_query_page_diagnosis_ready.
-- heber: roof repair heber city ut — 2785 impressions, 0 clicks, position 10.7; exact_query_page_diagnosis_ready.
-- heber: roofing heber city ut — 2351 impressions, 0 clicks, position 8.8; exact_query_page_diagnosis_ready.
-- hail-service-area: roof repair midway ut — 2108 impressions, 0 clicks, position 6.2; exact_query_page_diagnosis_ready.
-- hail-service-area: roofing midway ut — 1681 impressions, 0 clicks, position 7.3; exact_query_page_diagnosis_ready.
-- hail-service-area: which roofing companies in midway ut provide roof repair and replacement? — 923 impressions, 0 clicks, position 4.5; exact_query_page_diagnosis_ready.
-- davis-hail: which roofing companies in farmington ut handle roof repairs and replacements? — 442 impressions, 0 clicks, position 10.2; exact_query_page_diagnosis_ready.
+- slc: in salt lake city, ut, who replaces roofs after storm damage? — 55 impressions, 0 clicks, position 5.1; exact_query_page_diagnosis_ready.
+- slc: salt lake city water damage — 53 impressions, 0 clicks, position 12.9; exact_query_page_diagnosis_ready.
+- slc: water damage repair salt lake city — 47 impressions, 0 clicks, position 14.9; exact_query_page_diagnosis_ready.
+- heber: roof repair heber city ut — 2842 impressions, 0 clicks, position 10.7; exact_query_page_diagnosis_ready.
+- heber: roofing heber city ut — 2409 impressions, 0 clicks, position 8.9; exact_query_page_diagnosis_ready.
+- heber: which roofing companies in heber city ut provide roof repair and replacement services? — 1034 impressions, 0 clicks, position 4; exact_query_page_diagnosis_ready.
+- hail-service-area: roof repair midway ut — 2132 impressions, 0 clicks, position 6.3; exact_query_page_diagnosis_ready.
+- hail-service-area: roofing midway ut — 1746 impressions, 0 clicks, position 7.5; exact_query_page_diagnosis_ready.
+- hail-service-area: which roofing companies in midway ut provide roof repair and replacement? — 919 impressions, 0 clicks, position 4.6; exact_query_page_diagnosis_ready.
+- davis-hail: which roofing companies in farmington ut handle roof repairs and replacements? — 448 impressions, 0 clicks, position 10.3; exact_query_page_diagnosis_ready.
 
 ## Priority pages — rolling search window
 
-- slc: 1 clicks / 4914 impressions / position 20.8.
-- heber: 0 clicks / 2536 impressions / position 9.1.
+- slc: 1 clicks / 5057 impressions / position 20.9.
+- heber: 0 clicks / 2620 impressions / position 9.2.
 - midway: 0 clicks / 1 impressions / position 73.
 - hideout: 0 clicks / 2 impressions / position 5.5.
 - charleston: not measured or not returned.
