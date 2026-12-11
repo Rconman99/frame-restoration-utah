@@ -1,8 +1,8 @@
 {
   "artifact": "frame-utah-growth-operations",
   "version": 1,
-  "generatedAt": "2026-11-26T12:42:27.889Z",
-  "snapshotDate": "2026-11-26",
+  "generatedAt": "2026-12-10T12:49:39.141Z",
+  "snapshotDate": "2026-12-10",
   "sourceAgeHours": 0,
   "state": "measurement_operational_outcomes_incomplete",
   "northStar": "qualified_organic_leads",
@@ -16,8 +16,8 @@
     "nextAction": "Reconcile existing lead source/city/page attribution with owner-confirmed CRM outcomes through the approved read-only lane; do not infer jobs from clicks or change CRM truth."
   },
   "searchWindow": {
-    "startDate": "2026-10-27",
-    "endDate": "2026-11-23"
+    "startDate": "2026-11-10",
+    "endDate": "2026-12-07"
   },
   "blockers": [],
   "crawlErrors": [],
@@ -28,9 +28,9 @@
       "page": "https://www.framerestorationutah.com/locations/salt-lake-city",
       "state": "observed_rolling_window",
       "metrics": {
-        "clicks": 1,
-        "impressions": 3545,
-        "averagePosition": 19.4
+        "clicks": 3,
+        "impressions": 5260,
+        "averagePosition": 21.2
       }
     },
     {
@@ -38,9 +38,9 @@
       "page": "https://www.framerestorationutah.com/locations/heber-city",
       "state": "observed_rolling_window",
       "metrics": {
-        "clicks": 1,
-        "impressions": 1801,
-        "averagePosition": 9
+        "clicks": 0,
+        "impressions": 2680,
+        "averagePosition": 9.4
       }
     },
     {
@@ -49,8 +49,8 @@
       "state": "observed_rolling_window",
       "metrics": {
         "clicks": 0,
-        "impressions": 2,
-        "averagePosition": 41.5
+        "impressions": 1,
+        "averagePosition": 73
       }
     },
     {
@@ -59,8 +59,8 @@
       "state": "observed_rolling_window",
       "metrics": {
         "clicks": 0,
-        "impressions": 5,
-        "averagePosition": 5.6
+        "impressions": 2,
+        "averagePosition": 5.5
       }
     },
     {
@@ -84,11 +84,41 @@
   ],
   "opportunities": [
     {
+      "region": "slc",
+      "query": "salt lake city water damage",
+      "clicks": 0,
+      "impressions": 69,
+      "averagePosition": 11.8,
+      "state": "exact_query_page_diagnosis_ready",
+      "nextAction": "Obtain an exact query + intended-page baseline; check current URL selection and running experiments before drafting one isolated change.",
+      "limitation": "Query-level discovery only: these metrics are not a page baseline, lead count or revenue estimate."
+    },
+    {
+      "region": "slc",
+      "query": "in salt lake city, ut, who replaces roofs after storm damage?",
+      "clicks": 0,
+      "impressions": 64,
+      "averagePosition": 5.4,
+      "state": "exact_query_page_diagnosis_ready",
+      "nextAction": "Obtain an exact query + intended-page baseline; check current URL selection and running experiments before drafting one isolated change.",
+      "limitation": "Query-level discovery only: these metrics are not a page baseline, lead count or revenue estimate."
+    },
+    {
+      "region": "slc",
+      "query": "water damage repair salt lake city",
+      "clicks": 0,
+      "impressions": 61,
+      "averagePosition": 13.5,
+      "state": "exact_query_page_diagnosis_ready",
+      "nextAction": "Obtain an exact query + intended-page baseline; check current URL selection and running experiments before drafting one isolated change.",
+      "limitation": "Query-level discovery only: these metrics are not a page baseline, lead count or revenue estimate."
+    },
+    {
       "region": "heber",
       "query": "roof repair heber city ut",
       "clicks": 0,
-      "impressions": 2642,
-      "averagePosition": 9.8,
+      "impressions": 2873,
+      "averagePosition": 10.8,
       "state": "exact_query_page_diagnosis_ready",
       "nextAction": "Obtain an exact query + intended-page baseline; check current URL selection and running experiments before drafting one isolated change.",
       "limitation": "Query-level discovery only: these metrics are not a page baseline, lead count or revenue estimate."
@@ -97,18 +127,18 @@
       "region": "heber",
       "query": "roofing heber city ut",
       "clicks": 0,
-      "impressions": 2249,
-      "averagePosition": 7.1,
+      "impressions": 2422,
+      "averagePosition": 9,
       "state": "exact_query_page_diagnosis_ready",
       "nextAction": "Obtain an exact query + intended-page baseline; check current URL selection and running experiments before drafting one isolated change.",
       "limitation": "Query-level discovery only: these metrics are not a page baseline, lead count or revenue estimate."
     },
     {
       "region": "heber",
-      "query": "heber roofers",
+      "query": "which roofing companies in heber city ut provide roof repair and replacement services?",
       "clicks": 0,
-      "impressions": 56,
-      "averagePosition": 6.4,
+      "impressions": 1049,
+      "averagePosition": 4.1,
       "state": "exact_query_page_diagnosis_ready",
       "nextAction": "Obtain an exact query + intended-page baseline; check current URL selection and running experiments before drafting one isolated change.",
       "limitation": "Query-level discovery only: these metrics are not a page baseline, lead count or revenue estimate."
@@ -117,7 +147,7 @@
       "region": "hail-service-area",
       "query": "roof repair midway ut",
       "clicks": 0,
-      "impressions": 2059,
+      "impressions": 2115,
       "averagePosition": 6.4,
       "state": "exact_query_page_diagnosis_ready",
       "nextAction": "Obtain an exact query + intended-page baseline; check current URL selection and running experiments before drafting one isolated change.",
@@ -127,28 +157,18 @@
       "region": "hail-service-area",
       "query": "roofing midway ut",
       "clicks": 0,
-      "impressions": 1722,
-      "averagePosition": 5.5,
+      "impressions": 1757,
+      "averagePosition": 7.9,
       "state": "exact_query_page_diagnosis_ready",
       "nextAction": "Obtain an exact query + intended-page baseline; check current URL selection and running experiments before drafting one isolated change.",
       "limitation": "Query-level discovery only: these metrics are not a page baseline, lead count or revenue estimate."
     },
     {
       "region": "hail-service-area",
-      "query": "roof replacement midway utah",
+      "query": "which roofing companies in midway ut provide roof repair and replacement?",
       "clicks": 0,
-      "impressions": 32,
-      "averagePosition": 8.5,
-      "state": "exact_query_page_diagnosis_ready",
-      "nextAction": "Obtain an exact query + intended-page baseline; check current URL selection and running experiments before drafting one isolated change.",
-      "limitation": "Query-level discovery only: these metrics are not a page baseline, lead count or revenue estimate."
-    },
-    {
-      "region": "davis-hail",
-      "query": "roof repair farmington ut",
-      "clicks": 0,
-      "impressions": 810,
-      "averagePosition": 14.5,
+      "impressions": 889,
+      "averagePosition": 4.9,
       "state": "exact_query_page_diagnosis_ready",
       "nextAction": "Obtain an exact query + intended-page baseline; check current URL selection and running experiments before drafting one isolated change.",
       "limitation": "Query-level discovery only: these metrics are not a page baseline, lead count or revenue estimate."
@@ -157,8 +177,8 @@
       "region": "davis-hail",
       "query": "which roofing companies in farmington ut handle roof repairs and replacements?",
       "clicks": 0,
-      "impressions": 304,
-      "averagePosition": 9,
+      "impressions": 422,
+      "averagePosition": 10.6,
       "state": "exact_query_page_diagnosis_ready",
       "nextAction": "Obtain an exact query + intended-page baseline; check current URL selection and running experiments before drafting one isolated change.",
       "limitation": "Query-level discovery only: these metrics are not a page baseline, lead count or revenue estimate."
@@ -228,8 +248,8 @@
   },
   "sources": [
     {
-      "file": "data/seo/snapshots/2026-11-26.json",
-      "sha256": "36df527be78a77377e1483059276f92bb2218f775b9af48fe250113d53c4a0a3"
+      "file": "data/seo/snapshots/2026-12-10.json",
+      "sha256": "1b81b6bc68cdd7b9e873570290fc44f7952171107a3f5a9f35a2fe903e007308"
     },
     {
       "file": "data/seo-experiments/utah-homepage-commercial-title-2026-08-09.json",
@@ -245,7 +265,7 @@
     },
     {
       "file": "data/rank-tracker/SLV-WEEKLY-DECISIONS-2026-08-12.json",
-      "sha256": "80735d183fe8256405d7e43e477d3b9dbf6dde549f1146b5af8ad698678e098f"
+      "sha256": "d02d80aa71fa70f1ef429323db0ee886cad65b946a64299c0f51949c3dfcb3c4"
     },
     {
       "file": "data/seo/experiment-readouts/utah-homepage-commercial-title-2026-08-09.json",

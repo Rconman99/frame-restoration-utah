@@ -52,15 +52,15 @@
   "sources": {
     "portfolio": {
       "file": "data/rank-tracker/SLV-18-CITY-GOAL-PORTFOLIO-2026-08-12.json",
-      "sha256": "c40ebd76b56d64e42daa9f9d36503aa3c4d923c2b42192ef961ba8e7582855e5"
+      "sha256": "e091cb1b4b7fafa7308b6774cf265ba8e7ff021fff13f6216111cd6d8a01a20b"
     },
     "displacement": {
       "file": "data/rank-tracker/SLV-COMPETITOR-DISPLACEMENT-2026-08-12.json",
-      "sha256": "561fce36ca6f41402b6c43ebd0bf327334f7f5e2357952174dbf0a6356513ccd"
+      "sha256": "b06b90a8fe04d0e4ac222cec06a8f330af5f2bc22a930dd4bfee07b1b7758452"
     },
     "entityHealth": {
       "file": "data/rank-tracker/SLV-ENTITY-HEALTH-2026-08-12.json",
-      "sha256": "dc42e3b2c80319f5171cdfb2cfe95de5eaffdba60f8636ce4e0fd0034fd50ba4"
+      "sha256": "b9d7153eebe09f68072d2dd568aa4501fdc2c4af5d4ec145b0127c230264e12f"
     },
     "serviceAreaRequest": {
       "file": "data/authority/SLV-SERVICE-AREA-EVIDENCE-REQUEST-2026-08-12.json",
@@ -78,8 +78,8 @@
   "summary": {
     "cities": 18,
     "queries": 72,
-    "mapsPacksPresent": 70,
-    "mapsPacksAbsent": 2,
+    "mapsPacksPresent": 71,
+    "mapsPacksAbsent": 1,
     "exactCidReturned": 0,
     "exactCidNumberOne": 0,
     "profileVerifiedCities": 2,
@@ -136,8 +136,8 @@
         }
       },
       "maps": {
-        "packsPresent": 3,
-        "packsAbsent": 1,
+        "packsPresent": 4,
+        "packsAbsent": 0,
         "exactCidReturned": 0,
         "exactCidNumberOne": 0,
         "exactCidRanks": [
@@ -152,10 +152,10 @@
             "cid": "9926634112120129216",
             "domain": "shingleproroofing.com",
             "appearances": 3,
-            "numberOneQueries": 1,
+            "numberOneQueries": 2,
             "bestRank": 1,
             "keywords": [
-              "roof repair salt lake city",
+              "roofing contractor salt lake city",
               "roof replacement salt lake city",
               "roofer salt lake city"
             ]
@@ -164,10 +164,11 @@
             "name": "Whitaker Roofing Services",
             "cid": "11316815627233980109",
             "domain": "whitakerroofing.com",
-            "appearances": 3,
+            "appearances": 4,
             "numberOneQueries": 1,
             "bestRank": 1,
             "keywords": [
+              "roofing contractor salt lake city",
               "roof repair salt lake city",
               "roof replacement salt lake city",
               "roofer salt lake city"
@@ -176,13 +177,14 @@
           {
             "name": "The Roof Doctor",
             "cid": "16329927680093228178",
-            "domain": null,
-            "appearances": 2,
+            "domain": "roofdoctorutah.com",
+            "appearances": 3,
             "numberOneQueries": 1,
             "bestRank": 1,
             "keywords": [
               "roof repair salt lake city",
-              "roof replacement salt lake city"
+              "roof replacement salt lake city",
+              "roofer salt lake city"
             ]
           }
         ]
@@ -191,9 +193,12 @@
         {
           "queryId": "slc-roofing-contractor",
           "keyword": "roofing contractor salt lake city",
-          "packState": "local-pack-not-present",
+          "packState": "exact-cid-not-returned-in-pack",
           "exactCidRank": null,
-          "numberOneEntity": null
+          "numberOneEntity": {
+            "name": "Shingle Pro Roofing",
+            "cid": "9926634112120129216"
+          }
         },
         {
           "queryId": "slc-roof-repair",
@@ -434,13 +439,12 @@
             "name": "Red Star Roofing",
             "cid": "16317468138973610641",
             "domain": "redstar-roofing.com",
-            "appearances": 4,
+            "appearances": 3,
             "numberOneQueries": 0,
             "bestRank": 3,
             "keywords": [
               "roofing contractor sandy",
               "roof repair sandy",
-              "roof replacement sandy",
               "roofer sandy"
             ]
           }
@@ -534,11 +538,11 @@
         ],
         "dominantDisplacers": [
           {
-            "name": "Utah Roofing Pros",
-            "cid": "4118570990011609504",
-            "domain": "utahroofingpros.com",
+            "name": "True North Roofing",
+            "cid": "5387650211366766810",
+            "domain": "truenorthroof.com",
             "appearances": 4,
-            "numberOneQueries": 3,
+            "numberOneQueries": 2,
             "bestRank": 1,
             "keywords": [
               "roofing contractor holladay",
@@ -548,11 +552,11 @@
             ]
           },
           {
-            "name": "True North Roofing",
-            "cid": "5387650211366766810",
-            "domain": "truenorthroof.com",
+            "name": "Utah Roofing Pros",
+            "cid": "4118570990011609504",
+            "domain": "utahroofingpros.com",
             "appearances": 4,
-            "numberOneQueries": 1,
+            "numberOneQueries": 2,
             "bestRank": 1,
             "keywords": [
               "roofing contractor holladay",
@@ -614,8 +618,8 @@
           "packState": "exact-cid-not-returned-in-pack",
           "exactCidRank": null,
           "numberOneEntity": {
-            "name": "Utah Roofing Pros",
-            "cid": "4118570990011609504"
+            "name": "True North Roofing",
+            "cid": "5387650211366766810"
           }
         }
       ],
@@ -824,13 +828,14 @@
             ]
           },
           {
-            "name": "Legacy Roofing",
-            "cid": "2263621246550931916",
-            "domain": "legacyroofingutah.com",
-            "appearances": 3,
+            "name": "Patriot Roofing & Construction",
+            "cid": "103033090419837437",
+            "domain": "prcroofingpro.com",
+            "appearances": 4,
             "numberOneQueries": 0,
             "bestRank": 3,
             "keywords": [
+              "roofing contractor draper",
               "roof repair draper",
               "roof replacement draper",
               "roofer draper"

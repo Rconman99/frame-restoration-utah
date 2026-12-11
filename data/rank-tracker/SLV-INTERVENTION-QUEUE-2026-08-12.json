@@ -13,7 +13,7 @@
         "Holladay",
         "Herriman"
       ],
-      "activeSnapshotSha256": "36df527be78a77377e1483059276f92bb2218f775b9af48fe250113d53c4a0a3",
+      "activeSnapshotSha256": "1b81b6bc68cdd7b9e873570290fc44f7952171107a3f5a9f35a2fe903e007308",
       "diagnosisSnapshotSha256": "a1b7d5aa2acc3a5b663da345ba6eb7242e411661807ae1296f50854702b1a7eb",
       "behavior": "Ignore the stale split-URL disposition and keep affected URL-competition cities in the diagnosis lane; do not suppress, redirect, canonicalize, noindex, delete, or rewrite a route from stale evidence.",
       "requiredAction": "Refresh the bounded Holladay/Herriman split-URL diagnosis against the current GSC attribution snapshot."
@@ -80,15 +80,15 @@
   "sources": {
     "portfolio": {
       "file": "data/rank-tracker/SLV-18-CITY-GOAL-PORTFOLIO-2026-08-12.json",
-      "sha256": "c40ebd76b56d64e42daa9f9d36503aa3c4d923c2b42192ef961ba8e7582855e5"
+      "sha256": "e091cb1b4b7fafa7308b6774cf265ba8e7ff021fff13f6216111cd6d8a01a20b"
     },
     "weeklyDecisions": {
       "file": "data/rank-tracker/SLV-WEEKLY-DECISIONS-2026-08-12.json",
-      "sha256": "80735d183fe8256405d7e43e477d3b9dbf6dde549f1146b5af8ad698678e098f"
+      "sha256": "d02d80aa71fa70f1ef429323db0ee886cad65b946a64299c0f51949c3dfcb3c4"
     },
     "gscAttribution": {
       "file": "data/rank-tracker/SLV-GSC-URL-ATTRIBUTION-LATEST.json",
-      "sha256": "3f2724e4236b7107cd3b8848cdef03f4ffbb6494bdc7301d63c2ec31c3d1555f"
+      "sha256": "14bff08cd95ab461f365cd0e0ee81f54e2994dbecd8a691ab567ad45ce287881"
     },
     "gscSplitUrlDiagnosis": {
       "file": "data/rank-tracker/SLV-GSC-SPLIT-URL-DIAGNOSIS-2026-08-12.json",
@@ -96,19 +96,19 @@
     },
     "displacement": {
       "file": "data/rank-tracker/SLV-COMPETITOR-DISPLACEMENT-2026-08-12.json",
-      "sha256": "561fce36ca6f41402b6c43ebd0bf327334f7f5e2357952174dbf0a6356513ccd"
+      "sha256": "b06b90a8fe04d0e4ac222cec06a8f330af5f2bc22a930dd4bfee07b1b7758452"
     },
     "entityHealth": {
       "file": "data/rank-tracker/SLV-ENTITY-HEALTH-2026-08-12.json",
-      "sha256": "dc42e3b2c80319f5171cdfb2cfe95de5eaffdba60f8636ce4e0fd0034fd50ba4"
+      "sha256": "b9d7153eebe09f68072d2dd568aa4501fdc2c4af5d4ec145b0127c230264e12f"
     },
     "mapsReadiness": {
       "file": "data/rank-tracker/SLV-MAPS-READINESS-2026-08-12.json",
-      "sha256": "53a75d29819d7d50c8d4f0018d86adb7c99bc8b2cc78a212b3d8c6d3c2ea9f50"
+      "sha256": "d36a809071cf4961d3812fc28e8e28575f3fb996bf4fbf5558b3e379b55b502d"
     },
     "expansionArchitecture": {
       "file": "data/rank-tracker/SLV-EXPANSION-ARCHITECTURE-2026-08-12.json",
-      "sha256": "0f93addafa91579c6fd645491ca7d992f1651f7657190f7f1a5bc5df090e2c6a"
+      "sha256": "0dd62b348215baf003de84afd35750a043eee91de8ace0600922d99fb3ca5853"
     },
     "corePriority": {
       "file": "data/rank-tracker/SLV-PRIORITY-2026-08-12.json",
@@ -116,15 +116,15 @@
     },
     "coreCleanup": {
       "file": "data/authority/SLV-CITY-PUBLIC-REMEDIATION-PACKET-2026-08-12.json",
-      "sha256": "ccd2f8270b4d975243181bd10148ef901e01cf403a2c2e377eca865c83586c18"
+      "sha256": "1f31f58ae4727ba29115aac4cb16c82b5adbaac6e44962589a6c22d02e6f92d9"
     },
     "millcreekAmendment": {
       "file": "data/authority/MILLCREEK-PUBLIC-IDENTITY-SCOPE-AMENDMENT-2026-08-12.json",
-      "sha256": "fb7c6c0cdec32748ed6c905f7a188b8b0702a579a464753606fc004e46ca2296"
+      "sha256": "5e26895130a4d522298309ded6e3ded28520ccb17d7ec0e94f4b9a922891996c"
     },
     "expansionCleanup": {
       "file": "data/authority/SLV-EXPANSION-PUBLIC-REMEDIATION-PACKET-2026-08-12.json",
-      "sha256": "dd5b4a3e1427d5939b2c49b6fcb2f08e160248453a099649a948afe3397ff978"
+      "sha256": "e6bcc4008af822d25cd1ca854d547a332346e8ca260cc1f2b90c956bd1715e86"
     },
     "serviceAreaRequest": {
       "file": "data/authority/SLV-SERVICE-AREA-EVIDENCE-REQUEST-2026-08-12.json",
@@ -141,23 +141,23 @@
     "diagnoses": {
       "Millcreek": {
         "file": "data/rank-tracker/MILLCREEK-IDENTITY-ARCHITECTURE-DIAGNOSIS-2026-08-12.json",
-        "sha256": "b4547021d019c98ef25470ecea443dbc916c4b2bd6f02efdc51ceb4f35c79008"
+        "sha256": "914d36d87ef525bc536fa882426c2a1ea19210f813142c0ac6782acf7e3ecffb"
       },
       "Sandy": {
         "file": "data/rank-tracker/SANDY-ARCHITECTURE-DIAGNOSIS-2026-08-12.json",
-        "sha256": "8a9bdeeb496140c1c429524e47b62a8daabca4a0ee456cb1a6bf1198929ea888"
+        "sha256": "8e544137edd180821767a62a34b919f0959fd213ac0c9ef9de5372a30528d408"
       },
       "Holladay": {
         "file": "data/rank-tracker/HOLLADAY-ARCHITECTURE-DIAGNOSIS-2026-08-12.json",
-        "sha256": "239457f484f380e89304818927fb900b62cdd3c68e27244dca242e174bc4f027"
+        "sha256": "63695434ad448bb49a6484535ab7a936207a3d71b7988b269752d4f6d0e4bf4d"
       },
       "Cottonwood Heights": {
         "file": "data/rank-tracker/COTTONWOOD-HEIGHTS-ARCHITECTURE-DIAGNOSIS-2026-08-12.json",
-        "sha256": "21c30a2defe6594e24fa915ba3756989c197d9211ac4ac4e4272406ecf08d68e"
+        "sha256": "61ace102400ab5a940d403930ece06eed94c50706b1f1d2422e22a2b95a1816b"
       },
       "Draper": {
         "file": "data/rank-tracker/DRAPER-ARCHITECTURE-DIAGNOSIS-2026-08-12.json",
-        "sha256": "f083109b4fb72297b21af7d5a4fc9e10f52170dd18ef07d90a50df19e56c4f91"
+        "sha256": "d4474c7246ada2fb2059b6e2ecfe67c66d6b6bb7650b946a587047dd005189be"
       }
     }
   },
@@ -240,7 +240,7 @@
       "lane": "observe-time-gated-slc-experiment",
       "decision": "Monitor",
       "evidenceFeatures": {
-        "observedAt": "2026-11-23T09:15:54.833Z",
+        "observedAt": "2026-12-07T09:15:10.358Z",
         "organicRanks": [
           null,
           null,
@@ -251,22 +251,22 @@
         "measuredMeanOrganicRank": null,
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
-        "mapsPacksPresent": 3,
+        "mapsPacksPresent": 4,
         "mapsReadinessLane": "exact-cid-review-and-owner-profile-audit",
         "dominantMapsDisplacer": {
           "name": "Shingle Pro Roofing",
           "cid": "9926634112120129216",
           "domain": "shingleproroofing.com",
           "appearances": 3,
-          "numberOneQueries": 1,
+          "numberOneQueries": 2,
           "bestRank": 1,
           "keywords": [
-            "roof repair salt lake city",
+            "roofing contractor salt lake city",
             "roof replacement salt lake city",
             "roofer salt lake city"
           ]
         },
-        "googleAiOverviewsPresent": 4,
+        "googleAiOverviewsPresent": 1,
         "googleAiOverviewOwnedQueries": [],
         "protectedOrganicNumberOneQueries": [],
         "intendedPageSelectedForEveryMeasuredRank": true,
@@ -284,7 +284,7 @@
         "architectureState": "not-separately-diagnosed",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-scheduled-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 16,
+        "comparableWeeklyGooglePanels": 18,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
@@ -344,7 +344,7 @@
       "lane": "owner-gated-verified-identity-and-integrity-cleanup",
       "decision": "Request input",
       "evidenceFeatures": {
-        "observedAt": "2026-11-23T09:15:54.833Z",
+        "observedAt": "2026-12-07T09:15:10.358Z",
         "organicRanks": [
           null,
           null,
@@ -371,13 +371,13 @@
             "roofer millcreek"
           ]
         },
-        "googleAiOverviewsPresent": 2,
+        "googleAiOverviewsPresent": 3,
         "googleAiOverviewOwnedQueries": [],
         "protectedOrganicNumberOneQueries": [],
         "intendedPageSelectedForEveryMeasuredRank": true,
-        "gscState": "intended-url-only-for-all-returned-rows",
+        "gscState": "complete-request-with-unreturned-rows",
         "gscRequestedQueries": 4,
-        "gscReturnedQueries": 4,
+        "gscReturnedQueries": 2,
         "gscAlternateNormalizedUrls": [],
         "gscUrlDiagnosis": null,
         "serviceAreaStatus": "saved-service-area-observed",
@@ -386,7 +386,7 @@
         "architectureState": "not-evidenced",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-scheduled-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 16,
+        "comparableWeeklyGooglePanels": 18,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
@@ -417,7 +417,7 @@
       "sources": {
         "diagnosis": {
           "file": "data/rank-tracker/MILLCREEK-IDENTITY-ARCHITECTURE-DIAGNOSIS-2026-08-12.json",
-          "sha256": "b4547021d019c98ef25470ecea443dbc916c4b2bd6f02efdc51ceb4f35c79008"
+          "sha256": "914d36d87ef525bc536fa882426c2a1ea19210f813142c0ac6782acf7e3ecffb"
         },
         "panelEvidence": [
           {
@@ -658,7 +658,7 @@
       "lane": "owner-gated-core-integrity-then-single-variable-intent-test",
       "decision": "Request input",
       "evidenceFeatures": {
-        "observedAt": "2026-11-23T09:15:54.833Z",
+        "observedAt": "2026-12-07T09:15:10.358Z",
         "organicRanks": [
           null,
           null,
@@ -685,7 +685,7 @@
             "roofer sandy"
           ]
         },
-        "googleAiOverviewsPresent": 4,
+        "googleAiOverviewsPresent": 2,
         "googleAiOverviewOwnedQueries": [],
         "protectedOrganicNumberOneQueries": [],
         "intendedPageSelectedForEveryMeasuredRank": true,
@@ -700,7 +700,7 @@
         "architectureState": "not-evidenced",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 16,
+        "comparableWeeklyGooglePanels": 18,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
@@ -731,7 +731,7 @@
       "sources": {
         "diagnosis": {
           "file": "data/rank-tracker/SANDY-ARCHITECTURE-DIAGNOSIS-2026-08-12.json",
-          "sha256": "8a9bdeeb496140c1c429524e47b62a8daabca4a0ee456cb1a6bf1198929ea888"
+          "sha256": "8e544137edd180821767a62a34b919f0959fd213ac0c9ef9de5372a30528d408"
         },
         "panelEvidence": [
           {
@@ -763,25 +763,25 @@
       "lane": "diagnose-url-consolidation-before-intent-change",
       "decision": "Monitor",
       "evidenceFeatures": {
-        "observedAt": "2026-11-23T09:15:54.833Z",
+        "observedAt": "2026-12-07T09:15:10.358Z",
         "organicRanks": [
+          6,
           null,
           null,
-          null,
-          null
+          11
         ],
-        "bestMeasuredOrganicRank": null,
-        "measuredMeanOrganicRank": null,
+        "bestMeasuredOrganicRank": 6,
+        "measuredMeanOrganicRank": 8.5,
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
         "mapsReadinessLane": "service-area-proof-before-exact-cid-planning",
         "dominantMapsDisplacer": {
-          "name": "Utah Roofing Pros",
-          "cid": "4118570990011609504",
-          "domain": "utahroofingpros.com",
+          "name": "True North Roofing",
+          "cid": "5387650211366766810",
+          "domain": "truenorthroof.com",
           "appearances": 4,
-          "numberOneQueries": 3,
+          "numberOneQueries": 2,
           "bestRank": 1,
           "keywords": [
             "roofing contractor holladay",
@@ -790,16 +790,16 @@
             "roofer holladay"
           ]
         },
-        "googleAiOverviewsPresent": 1,
+        "googleAiOverviewsPresent": 2,
         "googleAiOverviewOwnedQueries": [],
         "protectedOrganicNumberOneQueries": [],
-        "intendedPageSelectedForEveryMeasuredRank": true,
+        "intendedPageSelectedForEveryMeasuredRank": false,
         "gscState": "url-competition-requires-diagnosis",
         "gscRequestedQueries": 4,
         "gscReturnedQueries": 4,
         "gscAlternateNormalizedUrls": [
           "framerestorationutah.com/blog/holladay/roof-replacement-holladay-utah",
-          "framerestorationutah.com/pages/residential-roofing",
+          "framerestorationutah.com/locations/vineyard",
           "framerestorationutah.com/salt-lake-city"
         ],
         "gscUrlDiagnosis": null,
@@ -809,13 +809,13 @@
         "architectureState": "not-evidenced",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 16,
+        "comparableWeeklyGooglePanels": 18,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
         "businessValue": 10,
         "confidence": 6,
-        "leadValue": 2,
+        "leadValue": 7,
         "authorityValue": 7,
         "learningValue": 6,
         "implementationCost": 3,
@@ -825,10 +825,10 @@
         "sourceBiasRisk": 2,
         "recencyBiasRisk": 1
       },
-      "selectedAction": "Complete a full post-August-10 GSC consolidation window while preserving the city hub, redirected legacy route, homepage, and editorial guide; obtain current Salt Lake Valley service-area evidence for the separate Maps lane, request the core cleanup separately, and do not activate the drafted title test until its prerequisites pass.",
-      "gate": "complete-post-redirect-gsc-window-plus-service-area-evidence-plus-owner-gated-cleanup",
+      "selectedAction": "Diagnose unexpected organic URL selection against the dated fixed panel and exact-query GSC rows before any intent or architecture change. Preserve all existing experiment, foothold, identity, and owner gates. Previously gated action: Complete a full post-August-10 GSC consolidation window while preserving the city hub, redirected legacy route, homepage, and editorial guide; obtain current Salt Lake Valley service-area evidence for the separate Maps lane, request the core cleanup separately, and do not activate the drafted title test until its prerequisites pass.",
+      "gate": "Unexpected organic URL selection requires read-only diagnosis; no public mutation. Existing gate: complete-post-redirect-gsc-window-plus-service-area-evidence-plus-owner-gated-cleanup",
       "ownerApprovalPhrase": "I explicitly approve editing and publishing the five-page integrity cleanup defined in PR #242 and the Millcreek storm-child identity correction defined in the pinned Millcreek scope amendment.",
-      "acceptanceCheck": "Current query-to-URL evidence no longer depends on the pre-redirect window; the position-4 roof-replacement foothold and all protected routes remain intact; a current receipt separately classifies Holladay for CID 5689850818145735734.",
+      "acceptanceCheck": "Reconcile every unexpected selected URL with fresh evidence; do not automatically redirect, delete, canonicalize, or rewrite a page. Existing acceptance: Current query-to-URL evidence no longer depends on the pre-redirect window; the position-4 roof-replacement foothold and all protected routes remain intact; a current receipt separately classifies Holladay for CID 5689850818145735734.",
       "feedback": {
         "cadence": "weekly",
         "requiredComparablePanels": 4,
@@ -840,7 +840,7 @@
       "sources": {
         "diagnosis": {
           "file": "data/rank-tracker/HOLLADAY-ARCHITECTURE-DIAGNOSIS-2026-08-12.json",
-          "sha256": "239457f484f380e89304818927fb900b62cdd3c68e27244dca242e174bc4f027"
+          "sha256": "63695434ad448bb49a6484535ab7a936207a3d71b7988b269752d4f6d0e4bf4d"
         },
         "panelEvidence": [
           {
@@ -872,15 +872,15 @@
       "lane": "diagnose-url-consolidation-before-intent-change",
       "decision": "Monitor",
       "evidenceFeatures": {
-        "observedAt": "2026-11-23T09:15:54.833Z",
+        "observedAt": "2026-12-07T09:15:10.358Z",
         "organicRanks": [
-          null,
-          null,
-          null,
-          null
+          14,
+          25,
+          30,
+          14
         ],
-        "bestMeasuredOrganicRank": null,
-        "measuredMeanOrganicRank": null,
+        "bestMeasuredOrganicRank": 14,
+        "measuredMeanOrganicRank": 20.75,
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
@@ -902,10 +902,10 @@
         "googleAiOverviewsPresent": 1,
         "googleAiOverviewOwnedQueries": [],
         "protectedOrganicNumberOneQueries": [],
-        "intendedPageSelectedForEveryMeasuredRank": true,
+        "intendedPageSelectedForEveryMeasuredRank": false,
         "gscState": "url-competition-requires-diagnosis",
         "gscRequestedQueries": 4,
-        "gscReturnedQueries": 4,
+        "gscReturnedQueries": 3,
         "gscAlternateNormalizedUrls": [
           "framerestorationutah.com/blog/cottonwood-heights/roof-replacement-cottonwood-heights-utah"
         ],
@@ -916,13 +916,13 @@
         "architectureState": "not-evidenced",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 16,
+        "comparableWeeklyGooglePanels": 18,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
         "businessValue": 10,
         "confidence": 6,
-        "leadValue": 2,
+        "leadValue": 5,
         "authorityValue": 7,
         "learningValue": 6,
         "implementationCost": 3,
@@ -932,10 +932,10 @@
         "sourceBiasRisk": 2,
         "recencyBiasRisk": 1
       },
-      "selectedAction": "Keep Cottonwood Heights's intended page, redirects, canonicals, related routes, and visible intent unchanged while the named stale-slv-gsc-split-url-diagnosis warning is open; refresh the bounded split-URL diagnosis against the current GSC attribution snapshot before suppressing or opening a URL intervention.",
-      "gate": "current-split-url-diagnosis-required",
+      "selectedAction": "Diagnose unexpected organic URL selection against the dated fixed panel and exact-query GSC rows before any intent or architecture change. Preserve all existing experiment, foothold, identity, and owner gates. Previously gated action: Keep Cottonwood Heights's intended page, redirects, canonicals, related routes, and visible intent unchanged while the named stale-slv-gsc-split-url-diagnosis warning is open; refresh the bounded split-URL diagnosis against the current GSC attribution snapshot before suppressing or opening a URL intervention.",
+      "gate": "Unexpected organic URL selection requires read-only diagnosis; no public mutation. Existing gate: current-split-url-diagnosis-required",
       "ownerApprovalPhrase": null,
-      "acceptanceCheck": "A refreshed diagnosis names the current GSC snapshot hash and classifies Cottonwood Heights's alternate URL evidence before any redirect, canonical, noindex, deletion, title, H1, copy, schema, or internal-link change is considered.",
+      "acceptanceCheck": "Reconcile every unexpected selected URL with fresh evidence; do not automatically redirect, delete, canonicalize, or rewrite a page. Existing acceptance: A refreshed diagnosis names the current GSC snapshot hash and classifies Cottonwood Heights's alternate URL evidence before any redirect, canonical, noindex, deletion, title, H1, copy, schema, or internal-link change is considered.",
       "feedback": {
         "cadence": "weekly",
         "requiredComparablePanels": 4,
@@ -947,7 +947,7 @@
       "sources": {
         "diagnosis": {
           "file": "data/rank-tracker/COTTONWOOD-HEIGHTS-ARCHITECTURE-DIAGNOSIS-2026-08-12.json",
-          "sha256": "21c30a2defe6594e24fa915ba3756989c197d9211ac4ac4e4272406ecf08d68e"
+          "sha256": "61ace102400ab5a940d403930ece06eed94c50706b1f1d2422e22a2b95a1816b"
         },
         "panelEvidence": [
           {
@@ -1812,15 +1812,15 @@
       "lane": "owner-gated-core-integrity-then-single-variable-intent-test",
       "decision": "Request input",
       "evidenceFeatures": {
-        "observedAt": "2026-11-23T09:15:54.833Z",
+        "observedAt": "2026-12-07T09:15:10.358Z",
         "organicRanks": [
           null,
-          null,
+          12,
           null,
           null
         ],
-        "bestMeasuredOrganicRank": null,
-        "measuredMeanOrganicRank": null,
+        "bestMeasuredOrganicRank": 12,
+        "measuredMeanOrganicRank": 12,
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
@@ -1839,7 +1839,7 @@
             "roofer draper"
           ]
         },
-        "googleAiOverviewsPresent": 3,
+        "googleAiOverviewsPresent": 1,
         "googleAiOverviewOwnedQueries": [],
         "protectedOrganicNumberOneQueries": [],
         "intendedPageSelectedForEveryMeasuredRank": true,
@@ -1854,13 +1854,13 @@
         "architectureState": "not-evidenced",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 16,
+        "comparableWeeklyGooglePanels": 18,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
         "businessValue": 10,
         "confidence": 6,
-        "leadValue": 2,
+        "leadValue": 5,
         "authorityValue": 7,
         "learningValue": 6,
         "implementationCost": 5,
@@ -1885,7 +1885,7 @@
       "sources": {
         "diagnosis": {
           "file": "data/rank-tracker/DRAPER-ARCHITECTURE-DIAGNOSIS-2026-08-12.json",
-          "sha256": "f083109b4fb72297b21af7d5a4fc9e10f52170dd18ef07d90a50df19e56c4f91"
+          "sha256": "d4474c7246ada2fb2059b6e2ecfe67c66d6b6bb7650b946a587047dd005189be"
         },
         "panelEvidence": [
           {

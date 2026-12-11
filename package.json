@@ -16,9 +16,16 @@
     "audit:claims": "node scripts/audit-claim-registry.mjs",
     "audit:aeo-baseline": "node scripts/validate-aeo-topic-portfolio.mjs",
     "audit:park-city-entity": "node scripts/validate-park-city-entity-uplift.mjs",
-    "audit:public-seo": "node scripts/audit-claim-registry.mjs && node scripts/audit-public-seo-surface.mjs && npm run audit:static-assets && npm run audit:csp && node scripts/validate-payson-storm-guide.mjs && node scripts/validate-draper-storm-guide.mjs && node scripts/validate-park-city-entity-uplift.mjs && node scripts/validate-posthog-loader.mjs && node scripts/validate-midway-hail-guide.mjs && node scripts/validate-valley-hail-guides.mjs && node scripts/validate-hail-campaign.mjs && node scripts/validate-davis-hail-guides.mjs && npm run audit:mobile-ui",
+    "audit:public-seo": "node scripts/audit-claim-registry.mjs && node scripts/audit-public-seo-surface.mjs && npm run audit:static-assets && npm run audit:csp && node scripts/validate-payson-storm-guide.mjs && node scripts/validate-draper-storm-guide.mjs && node scripts/validate-park-city-entity-uplift.mjs && node scripts/validate-posthog-loader.mjs && node scripts/validate-midway-hail-guide.mjs && node scripts/validate-valley-hail-guides.mjs && node scripts/validate-hail-campaign.mjs && node scripts/validate-davis-hail-guides.mjs && npm run audit:sitemap-images && npm run audit:mobile-ui",
     "audit:csp": "node scripts/audit-csp-contract.mjs",
     "audit:static-assets": "node scripts/audit-static-assets.mjs",
+    "audit:sitemap-images": "node scripts/sync-sitemap-images.mjs --check",
+    "audit:sitemap-images:strict": "node scripts/sync-sitemap-images.mjs --check --strict",
+    "sync:sitemap-images": "node scripts/sync-sitemap-images.mjs --write",
+    "test:sitemap-images": "node --test scripts/lib/sitemap-images.test.mjs",
+    "audit:image-location": "node scripts/audit-image-location-metadata.mjs",
+    "test:image-location": "node --test scripts/image-location-metadata.test.mjs",
+    "strip:image-location": "node scripts/strip-image-location-metadata.mjs",
     "audit:faq-parity": "node scripts/repair-faq-visibility.mjs --check",
     "audit:repository-security": "node scripts/audit-repository-security.mjs",
     "audit:dashboard-security": "node scripts/audit-repository-security.mjs && node scripts/audit-dashboard-security.mjs",
@@ -40,6 +47,8 @@
     "audit:millcreek-identity-architecture": "node scripts/validate-millcreek-identity-architecture-diagnosis.mjs",
     "audit:slv-city-architecture": "npm run audit:draper-architecture && npm run audit:holladay-architecture && npm run audit:sandy-architecture && npm run audit:cottonwood-heights-architecture && npm run audit:millcreek-identity-architecture",
     "audit:slv-expansion-panels": "node scripts/validate-slv-expansion-panels.mjs && node scripts/dataforseo-rank-tracker.mjs --registry data/rank-tracker/expansion-panels.json --dry-run",
+    "test:slv-map-grid": "node scripts/test-dataforseo-map-grid-tracker.mjs",
+    "audit:slv-map-grid": "npm run test:slv-map-grid && node scripts/dataforseo-map-grid-tracker.mjs --dry-run",
     "audit:slv-18-city-goals": "node scripts/sync-slv-18-city-goal-portfolio.mjs --check && node scripts/validate-slv-18-city-goal-portfolio.mjs",
     "sync:slv-18-city-goals": "node scripts/sync-slv-18-city-goal-portfolio.mjs --write",
     "audit:slv-expansion-integrity": "node scripts/audit-slv-expansion-integrity.mjs --check",
@@ -86,7 +95,9 @@
     "test:hooks": "node --test scripts/test/hooks.test.mjs",
     "test:roof-calculator": "node --test scripts/roof-cost-calculator.test.mjs",
     "test:no-prices-blog": "node --test scripts/no-published-prices-blog.test.mjs",
-    "test:no-published-prices": "node --test scripts/no-published-prices.test.mjs"
+    "test:no-published-prices": "node --test scripts/no-published-prices.test.mjs",
+    "test:lead-migration-runner": "node --test scripts/run-lead-migrations.test.mjs",
+    "test:overlap-check": "node --test .github/scripts/overlap-check.test.mjs"
   },
   "dependencies": {
     "playwright": "^1.59.1"

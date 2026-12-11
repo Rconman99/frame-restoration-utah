@@ -123,6 +123,26 @@ test("pending service-area evidence blocks expansion intent changes even with an
   }), "service-area-proof-and-targeted-gsc-before-intent-change");
 });
 
+test("measured not-saved evidence outranks a city-specific lane", () => {
+  assert.equal(interventionLane({
+    city: "Millcreek",
+    cohort: "core-activated-weekly",
+    serviceAreaStatus: "not-saved-current-profile-service-area",
+  }), "not-saved-service-area-no-exact-cid-planning");
+  assert.equal(interventionLane({
+    city: "Millcreek",
+    cohort: "core-activated-weekly",
+    serviceAreaStatus: "saved-current-profile-service-area-observed",
+  }), "owner-gated-verified-identity-and-integrity-cleanup");
+  // A foothold city that the profile does not save is excluded as well.
+  assert.equal(interventionLane({
+    city: "Magna",
+    organicNumberOne: ["roof replacement magna"],
+    cohort: "expansion-manual-baseline-measured",
+    serviceAreaStatus: "not-saved-current-profile-service-area",
+  }), "not-saved-service-area-no-exact-cid-planning");
+});
+
 test("a measured not-saved city cannot enter the exact-CID optimization lane", () => {
   assert.equal(interventionLane({
     city: "Midvale",

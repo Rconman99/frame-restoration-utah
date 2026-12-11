@@ -64,7 +64,7 @@
     "exactCidMapsTargetsMeasured": 72,
     "exactCidMapsNumberOne": 0,
     "googleAiOverviewCitations": 1,
-    "googleAiOverviewsPresent": 17,
+    "googleAiOverviewsPresent": 12,
     "consumerAiCompleteCityPanels": 0,
     "citiesAtSustainedGoal": 0
   },
@@ -129,130 +129,7 @@
       "identityEvidence": "verified-profile-identity-city",
       "serviceAreaStatus": "verified-profile-identity-city",
       "current": {
-        "observedAt": "2026-11-23T09:15:54.833Z",
-        "organicRanks": [
-          null,
-          null,
-          null,
-          null
-        ],
-        "selectedOrganicUrls": [
-          null,
-          null,
-          null,
-          null
-        ],
-        "exactCidMapsRanks": [
-          null,
-          null,
-          null,
-          null
-        ],
-        "googleAiOverview": {
-          "present": 4,
-          "ownedCitations": 0
-        },
-        "consumerAi": "configured-scheduled-unmeasured-invalid-provider-credential"
-      },
-      "phase": "observe-existing-experiment",
-      "nextPermittedAction": "Run the fixed weekly Google panel and, after credential replacement, the fixed consumer-AI panel; do not change the page before 2026-09-09T04:40:58Z.",
-      "rankSource": "data/rank-tracker/latest.json"
-    },
-    {
-      "priority": 1,
-      "goalId": "slv-millcreek-number-one-v1",
-      "city": "Millcreek",
-      "slug": "millcreek",
-      "page": "locations/millcreek.html",
-      "panelId": "utah-millcreek-google-v1",
-      "cohort": "core-measured",
-      "measurementStatus": "measured",
-      "identityEvidence": "verified-profile-saved-service-area",
-      "serviceAreaStatus": "saved-service-area-observed",
-      "current": {
-        "observedAt": "2026-11-23T09:15:54.833Z",
-        "organicRanks": [
-          null,
-          null,
-          null,
-          null
-        ],
-        "selectedOrganicUrls": [
-          null,
-          null,
-          null,
-          null
-        ],
-        "exactCidMapsRanks": [
-          null,
-          null,
-          null,
-          null
-        ],
-        "googleAiOverview": {
-          "present": 2,
-          "ownedCitations": 0
-        },
-        "consumerAi": "configured-scheduled-unmeasured-invalid-provider-credential"
-      },
-      "phase": "first-after-public-integrity-cleanup",
-      "nextPermittedAction": "Preserve the first AIO foothold, replace the consumer-AI key, and prepare the claim/identity cleanup; publish only after explicit approval and the full release gate.",
-      "rankSource": "data/rank-tracker/panels/millcreek/latest.json"
-    },
-    {
-      "priority": 2,
-      "goalId": "slv-sandy-number-one-v1",
-      "city": "Sandy",
-      "slug": "sandy",
-      "page": "locations/sandy.html",
-      "panelId": "utah-sandy-google-v1",
-      "cohort": "core-measured",
-      "measurementStatus": "measured",
-      "identityEvidence": "documented-slv-target-measurement-only",
-      "serviceAreaStatus": "pending-current-profile-service-area-verification",
-      "current": {
-        "observedAt": "2026-11-23T09:15:54.833Z",
-        "organicRanks": [
-          null,
-          null,
-          null,
-          null
-        ],
-        "selectedOrganicUrls": [
-          null,
-          null,
-          null,
-          null
-        ],
-        "exactCidMapsRanks": [
-          null,
-          null,
-          null,
-          null
-        ],
-        "googleAiOverview": {
-          "present": 4,
-          "ownedCitations": 0
-        },
-        "consumerAi": "configured-manual-unmeasured-invalid-provider-credential"
-      },
-      "phase": "integrity-and-service-area-evidence",
-      "nextPermittedAction": "Measure weekly and prepare evidence-safe claim replacements; do not assert a city GBP or publish without explicit approval.",
-      "rankSource": "data/rank-tracker/panels/sandy/latest.json"
-    },
-    {
-      "priority": 3,
-      "goalId": "slv-holladay-number-one-v1",
-      "city": "Holladay",
-      "slug": "holladay",
-      "page": "locations/holladay.html",
-      "panelId": "utah-holladay-google-v1",
-      "cohort": "core-measured",
-      "measurementStatus": "measured",
-      "identityEvidence": "documented-slv-target-measurement-only",
-      "serviceAreaStatus": "pending-current-profile-service-area-verification",
-      "current": {
-        "observedAt": "2026-11-23T09:15:54.833Z",
+        "observedAt": "2026-12-07T09:15:10.358Z",
         "organicRanks": [
           null,
           null,
@@ -275,6 +152,129 @@
           "present": 1,
           "ownedCitations": 0
         },
+        "consumerAi": "configured-scheduled-unmeasured-invalid-provider-credential"
+      },
+      "phase": "observe-existing-experiment",
+      "nextPermittedAction": "Run the fixed weekly Google panel and, after credential replacement, the fixed consumer-AI panel; do not change the page before 2026-09-09T04:40:58Z.",
+      "rankSource": "data/rank-tracker/latest.json"
+    },
+    {
+      "priority": 1,
+      "goalId": "slv-millcreek-number-one-v1",
+      "city": "Millcreek",
+      "slug": "millcreek",
+      "page": "locations/millcreek.html",
+      "panelId": "utah-millcreek-google-v1",
+      "cohort": "core-measured",
+      "measurementStatus": "measured",
+      "identityEvidence": "verified-profile-saved-service-area",
+      "serviceAreaStatus": "saved-service-area-observed",
+      "current": {
+        "observedAt": "2026-12-07T09:15:10.358Z",
+        "organicRanks": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "selectedOrganicUrls": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "exactCidMapsRanks": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "googleAiOverview": {
+          "present": 3,
+          "ownedCitations": 0
+        },
+        "consumerAi": "configured-scheduled-unmeasured-invalid-provider-credential"
+      },
+      "phase": "first-after-public-integrity-cleanup",
+      "nextPermittedAction": "Preserve the first AIO foothold, replace the consumer-AI key, and prepare the claim/identity cleanup; publish only after explicit approval and the full release gate.",
+      "rankSource": "data/rank-tracker/panels/millcreek/latest.json"
+    },
+    {
+      "priority": 2,
+      "goalId": "slv-sandy-number-one-v1",
+      "city": "Sandy",
+      "slug": "sandy",
+      "page": "locations/sandy.html",
+      "panelId": "utah-sandy-google-v1",
+      "cohort": "core-measured",
+      "measurementStatus": "measured",
+      "identityEvidence": "documented-slv-target-measurement-only",
+      "serviceAreaStatus": "pending-current-profile-service-area-verification",
+      "current": {
+        "observedAt": "2026-12-07T09:15:10.358Z",
+        "organicRanks": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "selectedOrganicUrls": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "exactCidMapsRanks": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "googleAiOverview": {
+          "present": 2,
+          "ownedCitations": 0
+        },
+        "consumerAi": "configured-manual-unmeasured-invalid-provider-credential"
+      },
+      "phase": "integrity-and-service-area-evidence",
+      "nextPermittedAction": "Measure weekly and prepare evidence-safe claim replacements; do not assert a city GBP or publish without explicit approval.",
+      "rankSource": "data/rank-tracker/panels/sandy/latest.json"
+    },
+    {
+      "priority": 3,
+      "goalId": "slv-holladay-number-one-v1",
+      "city": "Holladay",
+      "slug": "holladay",
+      "page": "locations/holladay.html",
+      "panelId": "utah-holladay-google-v1",
+      "cohort": "core-measured",
+      "measurementStatus": "measured",
+      "identityEvidence": "documented-slv-target-measurement-only",
+      "serviceAreaStatus": "pending-current-profile-service-area-verification",
+      "current": {
+        "observedAt": "2026-12-07T09:15:10.358Z",
+        "organicRanks": [
+          6,
+          null,
+          null,
+          11
+        ],
+        "selectedOrganicUrls": [
+          "https://www.framerestorationutah.com/blog/holladay/roof-replacement-holladay-utah",
+          null,
+          null,
+          "https://www.framerestorationutah.com/blog/holladay/roof-replacement-holladay-utah"
+        ],
+        "exactCidMapsRanks": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "googleAiOverview": {
+          "present": 2,
+          "ownedCitations": 0
+        },
         "consumerAi": "configured-manual-unmeasured-invalid-provider-credential"
       },
       "phase": "integrity-and-service-area-evidence",
@@ -293,18 +293,18 @@
       "identityEvidence": "documented-slv-target-measurement-only",
       "serviceAreaStatus": "pending-current-profile-service-area-verification",
       "current": {
-        "observedAt": "2026-11-23T09:15:54.833Z",
+        "observedAt": "2026-12-07T09:15:10.358Z",
         "organicRanks": [
-          null,
-          null,
-          null,
-          null
+          14,
+          25,
+          30,
+          14
         ],
         "selectedOrganicUrls": [
-          null,
-          null,
-          null,
-          null
+          "https://www.framerestorationutah.com/blog/cottonwood-heights/roof-replacement-cottonwood-heights-utah",
+          "https://www.framerestorationutah.com/blog/cottonwood-heights/roof-replacement-cottonwood-heights-utah",
+          "https://www.framerestorationutah.com/blog/cottonwood-heights/roof-replacement-cottonwood-heights-utah",
+          "https://www.framerestorationutah.com/locations/cottonwood-heights"
         ],
         "exactCidMapsRanks": [
           null,
@@ -334,16 +334,16 @@
       "identityEvidence": "documented-slv-target-measurement-only",
       "serviceAreaStatus": "pending-current-profile-service-area-verification",
       "current": {
-        "observedAt": "2026-11-23T09:15:54.833Z",
+        "observedAt": "2026-12-07T09:15:10.358Z",
         "organicRanks": [
           null,
-          null,
+          12,
           null,
           null
         ],
         "selectedOrganicUrls": [
           null,
-          null,
+          "https://www.framerestorationutah.com/locations/draper",
           null,
           null
         ],
@@ -354,7 +354,7 @@
           null
         ],
         "googleAiOverview": {
-          "present": 3,
+          "present": 1,
           "ownedCitations": 0
         },
         "consumerAi": "configured-manual-unmeasured-invalid-provider-credential"

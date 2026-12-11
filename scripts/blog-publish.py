@@ -332,6 +332,32 @@ def insert_sitemap_url(url: str) -> bool:
     return True
 
 
+def refresh_sitemap_images() -> str:
+    """Re-derive the Google image entries for the sitemap we just edited.
+
+    A published post carries a hero photo, and the new <url> block above has no
+    <image:image> for it. The audit that notices (npm run audit:sitemap-images,
+    inside audit:public-seo) only warns, precisely so a publish PR opened by
+    app/github-actions — which the compliance gate never runs on — cannot redden
+    main after it merges. Keeping the entries complete here is the other half of
+    that: the publish that creates the gap also closes it.
+
+    Node already has to be present for the check-published-sitemap step below,
+    but this must never be the reason a post fails to publish: if node is
+    missing or the sync errors, log it and move on with a sitemap that is valid
+    and merely incomplete.
+    """
+    try:
+        result = run(["node", str(ROOT / "scripts" / "sync-sitemap-images.mjs"), "--write"])
+    except OSError as exc:  # node not installed on this runner
+        return f"SKIPPED (node unavailable: {exc})"
+    if result.returncode == 0:
+        lines = (result.stdout or "").strip().splitlines()
+        return lines[0] if lines else "refreshed"
+    detail = (result.stderr or result.stdout or "unknown error").strip()
+    return f"SKIPPED ({detail[:200]})"
+
+
 def build_index_card(manifest: dict, post_path: str, image: str) -> str:
     """Card markup copied from the existing blog/index.html .blog-card pattern."""
     city_slug = manifest.get("city_slug", "utah")
@@ -648,6 +674,7 @@ def main() -> None:
         fail_closed(state, manifest_path, manifest, f"integration failed: {exc}", args.push, args.push_ref)
     log(f"✓ Sitemap: {'inserted' if sitemap_added else 'already present (skipped)'}")
     log(f"✓ Blog index card: {'inserted' if card_added else 'already present (skipped)'}")
+    log(f"✓ Sitemap image entries: {refresh_sitemap_images()}")
     sitemap_check = run([
         "node", str(ROOT / "scripts" / "check-published-sitemap.mjs"),
         "--url", post_url,

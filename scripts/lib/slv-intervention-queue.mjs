@@ -93,8 +93,10 @@ export function measuredMeanRank(ranks = []) {
 
 export function interventionLane({ city, organicNumberOne = [], aioOwned = [], gscState, gscUrlDisposition = null, cohort, serviceAreaStatus }) {
   if (city === "Salt Lake City") return "observe-time-gated-slc-experiment";
-  if (city === "Millcreek") return "owner-gated-verified-identity-and-integrity-cleanup";
+  // Measured "not saved" evidence outranks every city-specific lane, Millcreek's included: a city
+  // the profile does not save cannot be planned against that profile.
   if (serviceAreaStatus?.startsWith("not-saved-")) return "not-saved-service-area-no-exact-cid-planning";
+  if (city === "Millcreek") return "owner-gated-verified-identity-and-integrity-cleanup";
   if (organicNumberOne.length || aioOwned.length) return "protect-foothold-before-cleanup-or-intent-change";
   if (gscState === "url-competition-requires-diagnosis" && gscUrlDisposition !== "monitor-negligible-historical-trace") {
     return "diagnose-url-consolidation-before-intent-change";
