@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "kind": "frame-slv-city-google-rank-baseline",
   "panelId": "utah-holladay-google-v1",
-  "observedAt": "2026-11-30T09:16:00.514Z",
-  "date": "2026-11-30",
+  "observedAt": "2026-12-07T09:15:10.358Z",
+  "date": "2026-12-07",
   "city": "Holladay",
   "market": "utah",
   "service": "roofing-contractor-holladay",
@@ -24,42 +24,48 @@
   },
   "summary": {
     "queries": 4,
-    "organicRanked": 0,
+    "organicRanked": 2,
+    "organicUnmeasured": 0,
     "mapPackMatched": 0,
-    "aiOverviewsPresent": 1,
-    "aiOverviewCitations": 0
+    "aiOverviewsPresent": 2,
+    "aiOverviewCitations": 0,
+    "aiOverviewCitationsUnmeasured": 0
   },
   "results": [
     {
       "id": "holladay-roofing-contractor",
       "keyword": "roofing contractor holladay",
-      "organicRank": null,
-      "rankingUrl": null,
+      "organicRank": 6,
+      "rankingUrl": "https://www.framerestorationutah.com/blog/holladay/roof-replacement-holladay-utah",
+      "organicStatus": "measured",
+      "unresolvedOrganicItems": 0,
       "mapPackPresent": true,
       "mapPackRank": null,
       "paidMapPackPresent": false,
-      "aiOverviewPresent": false,
+      "aiOverviewPresent": true,
       "aiOverviewCited": false,
+      "aiOverviewCitationStatus": "measured",
+      "unresolvedAiOverviewSources": 0,
       "organicLeaders": [
         {
           "rank": 1,
-          "domain": "google.com",
-          "url": "https://google.com/goto?url=CAESdgHEIkXX8kOQ8swz68JdxZ8nYmi3KESuN65shxNbKFIneQTQChq9bSEWUdB5Iah07eecSvYjDI0dBjoTyEA3KFRlDLY2DnuVGG6HfpVM18LmWZQOHeR72Lr5_wmJVOFFoZ7kxxTpthxTWJ95Tskv_bUe-eZXVnI&gsessionid=it89XuiJEAdlvqOZTk0I-PnVNrm0aoNu31DA2TQGc_Jgsx7AqpUg1w",
-          "title": "Do you need Roofing service, text me!👍 - Miscellaneous - Holladay, Utah",
+          "domain": "homeadvisor.com",
+          "url": "https://www.homeadvisor.com/rated.DoneRightExteriors.150481954.html",
+          "title": "Done Right Exteriors Reviews - Holladay, UT",
           "isTarget": false
         },
         {
           "rank": 2,
-          "domain": "google.com",
-          "url": "https://google.com/goto?url=CAESawHEIkXXdHXwky9VwiXNBJ30e9ID5VjYAWaTDbCqgupUog9_s13QvI5RP5EAonzx_OMHpnKt-sYUSWuydEazdmX-nqL37mJzzWPvaUUhH-wRYzsxSNHoGwQR7NgldbLpGhB1GMtS5DOmDvbA&gsessionid=it89XuiJEAdlvqOZTk0I-PnVNrm0aoNu31DA2TQGc_Jgsx7AqpUg1w",
-          "title": "Emergency Roof Repair in Holladay, UT",
+          "domain": "nextlevelroofingllc.org",
+          "url": "https://nextlevelroofingllc.org/locations/holladay",
+          "title": "Roofing in Holladay, UT",
           "isTarget": false
         },
         {
           "rank": 3,
-          "domain": "google.com",
-          "url": "https://google.com/goto?url=CAEShQEBxCJF1xtDLPa3QAxuiqu8aqbzXC78Qc6c2B0aKsRUPalQTrkePlq0t0C9yEhCuiPgspeDnwZQp5uxH1ZKJ07jA7P-rcsZDYX2pQeL_3Lku1ix6qlyV2YGI4IwNEGvN1d1JTXb6k60bPhA3rWmjP1eb5ACrc-2JnOCTZ2JqI7L5Fqw1Trk&gsessionid=it89XuiJEAdlvqOZTk0I-PnVNrm0aoNu31DA2TQGc_Jgsx7AqpUg1w",
-          "title": "Reliable Roofing Services in Holladay, Utah",
+          "domain": "utahroofing.com",
+          "url": "https://utahroofing.com/locations/holladay/",
+          "title": "Roofing Holladay, UT",
           "isTarget": false
         }
       ],
@@ -90,11 +96,37 @@
         }
       ],
       "paidMapPackLeaders": [],
-      "aiOverviewSources": [],
+      "aiOverviewSources": [
+        {
+          "domain": "homeadvisor.com",
+          "url": "https://www.homeadvisor.com/rated.DoneRightExteriors.150481954.html",
+          "title": "Done Right Exteriors Reviews - Holladay, UT | HomeAdvisor",
+          "isTarget": false
+        },
+        {
+          "domain": "google.com",
+          "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXd4cHpfM3kxGAo",
+          "title": "Holladay Roofing",
+          "isTarget": false
+        },
+        {
+          "domain": "google.com",
+          "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWs5dDhkcGpjGAo",
+          "title": "True North Roofing",
+          "isTarget": false
+        },
+        {
+          "domain": "google.com",
+          "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWZuaDZzbnlnGAo",
+          "title": "Utah Roofing Pros",
+          "isTarget": false
+        }
+      ],
       "serpFeatures": [
+        "ai_overview",
         "images",
         "local_pack",
-        "people_also_search"
+        "people_also_ask"
       ]
     },
     {
@@ -102,31 +134,35 @@
       "keyword": "roof repair holladay",
       "organicRank": null,
       "rankingUrl": null,
+      "organicStatus": "measured",
+      "unresolvedOrganicItems": 0,
       "mapPackPresent": true,
       "mapPackRank": null,
-      "paidMapPackPresent": false,
+      "paidMapPackPresent": true,
       "aiOverviewPresent": false,
       "aiOverviewCited": false,
+      "aiOverviewCitationStatus": "measured",
+      "unresolvedAiOverviewSources": 0,
       "organicLeaders": [
         {
           "rank": 1,
-          "domain": "google.com",
-          "url": "https://google.com/goto?url=CAESZgHEIkXX1i__47j-XRQDKfNZcRVvAL1H3v2Umv7i4QgL1i78EFMfShuhgshJarvhwrxg954PwHfMGJQNQw_YkyDiYfYEJn3pgr8THNaQrYtwH9gWLEjI4KnewNvJ_zd2mSXhKlAd_g&gsessionid=VWO9UMxklAAwlPdHRWfn4bNWOGC67qPQ-jd76uHCgNLxN7Tg9pd5gg",
-          "title": "Roofing Holladay, UT",
+          "domain": "mapquest.com",
+          "url": "https://www.mapquest.com/us/utah/true-north-roofing-458949994",
+          "title": "True North Roofing - Holladay, UT, 84117",
           "isTarget": false
         },
         {
           "rank": 2,
-          "domain": "google.com",
-          "url": "https://google.com/goto?url=CAESXAHEIkXX1T9NzJ8JcT_dO2m5DYkKl21p4r8_4b9Q7dbV0ZN_1iVZSsHRg553FOLpCNzP4xy2IJgK-3E3w4f-dDziCSZtTnHxS9iO569tqqalh1z6aziIhC9kXOlV&gsessionid=VWO9UMxklAAwlPdHRWfn4bNWOGC67qPQ-jd76uHCgNLxN7Tg9pd5gg",
-          "title": "Blog | Holladay Roofing",
+          "domain": "local.yahoo.com",
+          "url": "https://local.yahoo.com/info-237963972-the-roof-builders-holladay/",
+          "title": "The Roof Builders in Holladay, UT – Reviews, Hours, and Contact Details",
           "isTarget": false
         },
         {
           "rank": 3,
-          "domain": "google.com",
-          "url": "https://google.com/goto?url=CAESgwEBxCJF1-7LkEOdR94eeBKpgIcg3-iJ9TNK4YQMqQXl0oZpai2U806gAy_zytr2X6Ade0DQ7_Zo9HRhTjUnjz5Kqx3DyYozOnG_mW7ab9eisRkMzIUmaDVQ9UvprEC9D6G3oS_IGTjUT1optXHO30FLJ8Ukm0tZfk_LmzOVxeaArL7xNQ&gsessionid=VWO9UMxklAAwlPdHRWfn4bNWOGC67qPQ-jd76uHCgNLxN7Tg9pd5gg",
-          "title": "Holladay Roofing Contractor Reviews - Salt Lake Valley Favorites",
+          "domain": "utahroofing.com",
+          "url": "https://utahroofing.com/locations/holladay/",
+          "title": "Roofing Holladay, UT",
           "isTarget": false
         }
       ],
@@ -156,10 +192,21 @@
           "isTarget": false
         }
       ],
-      "paidMapPackLeaders": [],
+      "paidMapPackLeaders": [
+        {
+          "rank": 1,
+          "name": "Aesthetic Roofing",
+          "cid": null,
+          "domain": "google.com",
+          "url": "https://www.google.com/localservices/profile?hl=en-US&gl=us&ssta=1&src=1&gsas=1&spp=EmQKEgiu15SMHxD9y62MKRj_x6-gJRIneGNhdDpzZXJ2aWNlX2FyZWFfYnVzaW5lc3Nfcm9vZmVyOmVuLVVTQhMImfK50_rAmAMV5UgPAh1kVhVeSBBQAYIBC3Jvb2ZfcmVwYWly&scp=Cid4Y2F0OnNlcnZpY2VfYXJlYV9idXNpbmVzc19yb29mZXI6ZW4tVVMSIxoSCWURrZ0nYlKHESiGq-ykeDNVIghIb2xsYWRheTjuv6gEKgdSb29maW5nShUKEwiZ8rnT-sCYAxXlSA8CHWRWFV5aC3Jvb2ZfcmVwYWly",
+          "isTarget": false
+        }
+      ],
       "aiOverviewSources": [],
       "serpFeatures": [
+        "images",
         "local_pack",
+        "local_services",
         "people_also_ask"
       ]
     },
@@ -168,31 +215,35 @@
       "keyword": "roof replacement holladay",
       "organicRank": null,
       "rankingUrl": null,
+      "organicStatus": "measured",
+      "unresolvedOrganicItems": 0,
       "mapPackPresent": true,
       "mapPackRank": null,
       "paidMapPackPresent": false,
       "aiOverviewPresent": false,
       "aiOverviewCited": false,
+      "aiOverviewCitationStatus": "measured",
+      "unresolvedAiOverviewSources": 0,
       "organicLeaders": [
         {
           "rank": 1,
-          "domain": "google.com",
-          "url": "https://google.com/goto?url=CAESeAHEIkXXnvqc0YsCvKt8QUQt3ljc3M92Wi3G-lmFVeve1R9CR4oyeIsfQ2mfWa_dfViXzK5NPROJanmvsTQxbBiagwPRNC09iuGBZN_OZVLBb7TSqYf2YZg7aJTFls4HM9CFbaEpJkBmjUZSTXSfsb-czhLD_0QBUQ&gsessionid=RtCHe-QZ07U2oDFrQy_yfSWRPfhWCyBPLb1o-Ha8LOmTXvQ1EMgyhA",
-          "title": "True North Roofing - Holladay, UT, 84117",
+          "domain": "bbb.org",
+          "url": "https://www.bbb.org/us/ut/holladay/category/roofing-contractors",
+          "title": "Roofing Contractors near Holladay, UT",
           "isTarget": false
         },
         {
           "rank": 2,
-          "domain": "google.com",
-          "url": "https://google.com/goto?url=CAESZgHEIkXXL8ze2X1aoFHCIs8oP8l-7VGMfjM8tqVKY67yzdgLA1H9H4NVOLrzmGn1WWFqgfinB5m_-FQ3_1lFlNCW5wf_Koq26p57nQX2BgyFUVT0dwqULzSlg0zDsbJ14p5gG6DFdA&gsessionid=RtCHe-QZ07U2oDFrQy_yfSWRPfhWCyBPLb1o-Ha8LOmTXvQ1EMgyhA",
-          "title": "Roofing Holladay, UT",
+          "domain": "roofrepairholladay.net.mc",
+          "url": "https://roofrepairholladay.net.mc/",
+          "title": "roof repair Holladay - Roof leak repair",
           "isTarget": false
         },
         {
           "rank": 3,
-          "domain": "google.com",
-          "url": "https://google.com/goto?url=CAESXQHEIkXXj4fx-x6kg4QtVKLan6jvUui9wV-nnTuaKgL_gg0M2lBEQeGxSKMll4KV1P_0WujcOM2tIzUKGyvLIuPARjSBa4mYXxPq6fnRAG_WoGQKLhIpOYd6zbVpMQ&gsessionid=RtCHe-QZ07U2oDFrQy_yfSWRPfhWCyBPLb1o-Ha8LOmTXvQ1EMgyhA",
-          "title": "roof repair Holladay - Roof leak repair",
+          "domain": "facebook.com",
+          "url": "https://www.facebook.com/fb-answers/holladay-roofing-contractor-reviews/",
+          "title": "Holladay Roofing Contractor Reviews - Salt Lake Valley Favorites",
           "isTarget": false
         }
       ],
@@ -234,33 +285,37 @@
     {
       "id": "holladay-roofer",
       "keyword": "roofer holladay",
-      "organicRank": null,
-      "rankingUrl": null,
+      "organicRank": 11,
+      "rankingUrl": "https://www.framerestorationutah.com/blog/holladay/roof-replacement-holladay-utah",
+      "organicStatus": "measured",
+      "unresolvedOrganicItems": 0,
       "mapPackPresent": true,
       "mapPackRank": null,
-      "paidMapPackPresent": false,
+      "paidMapPackPresent": true,
       "aiOverviewPresent": true,
       "aiOverviewCited": false,
+      "aiOverviewCitationStatus": "measured",
+      "unresolvedAiOverviewSources": 0,
       "organicLeaders": [
         {
           "rank": 1,
-          "domain": "google.com",
-          "url": "https://google.com/goto?url=CAESZgHEIkXXPfuxC3_ZCUIpPLcAb-0J1YKGPsE9kwQJJSfzDReoQutAtRYrV-KEHEjBuawEHddZRXLGBfXnolvLeE9rM2CB8ZyQ9gMbc5o3UATA_qTZn-UAk0tksPMQFuoxIrVXR-CbGw&gsessionid=c3Kk_qYxeQ_Oa-TudhLd4mA0pXh30Xkj4purSo1tYVLGrdzupaRQlg",
+          "domain": "utahroofing.com",
+          "url": "https://utahroofing.com/locations/holladay/",
           "title": "Roofing Holladay, UT",
           "isTarget": false
         },
         {
           "rank": 2,
-          "domain": "google.com",
-          "url": "https://google.com/goto?url=CAESkAEBxCJF15gwU3J9ZT-1umyV0yFcI8zPRqKjqwM9Q6NXGbnbMqTMYm8mnVuf5g9CcnLCmyoIUZ71gA_RbvbujURxczYJXWeX7KOGXPetjZ8IpxJno5nlyrFi6p9_96A2zmJ9RX2D76yVn5rLZjA2xk8q18XYyQ4meLNx8WCZRZCxRKjlkIPpJI-adGkg6BONwAk&gsessionid=c3Kk_qYxeQ_Oa-TudhLd4mA0pXh30Xkj4purSo1tYVLGrdzupaRQlg",
-          "title": "Metal Roof · Holladay, UT - LynkServ",
+          "domain": "local.yahoo.com",
+          "url": "https://local.yahoo.com/info-237963972-the-roof-builders-holladay/",
+          "title": "The Roof Builders in Holladay, UT – Reviews, Hours, and Contact Details",
           "isTarget": false
         },
         {
           "rank": 3,
-          "domain": "google.com",
-          "url": "https://google.com/goto?url=CAESewHEIkXXwaamON7m7FzmaSSrHEYVXI_CAbBtxIrpx5BbAmy_3zanJ3dyWt51c0TGMgYttV2Rw5Pc-Dg8WrCNH2AdslvmkMsQ4ak15hACUTfa4Fqi8YJ3fGDM9LE2kQ0cH2cpzSNrjsGvzKJuAy4m-UjKzqlMZPkf76flZg&gsessionid=c3Kk_qYxeQ_Oa-TudhLd4mA0pXh30Xkj4purSo1tYVLGrdzupaRQlg",
-          "title": "INTEGRATION ROOFING SPECIALISTS",
+          "domain": "m.yelp.com",
+          "url": "https://m.yelp.com/search?find_desc=Contractors&find_loc=Holladay%2C+UT",
+          "title": "Top 10 Best Contractors Near Holladay, Utah (Updated 2026)",
           "isTarget": false
         }
       ],
@@ -290,12 +345,22 @@
           "isTarget": false
         }
       ],
-      "paidMapPackLeaders": [],
+      "paidMapPackLeaders": [
+        {
+          "rank": 1,
+          "name": "Aesthetic Roofing",
+          "cid": null,
+          "domain": "google.com",
+          "url": "https://www.google.com/localservices/profile?hl=en-US&gl=us&ssta=1&src=1&gsas=1&spp=ElYKEgiu15SMHxD9y62MKRj_x6-gJRIneGNhdDpzZXJ2aWNlX2FyZWFfYnVzaW5lc3Nfcm9vZmVyOmVuLVVTQhMI7IXUg_vAmAMVE4vCCB2gHCGQSBBQAQ%3D%3D&scp=Cid4Y2F0OnNlcnZpY2VfYXJlYV9idXNpbmVzc19yb29mZXI6ZW4tVVMSIxoSCWURrZ0nYlKHESiGq-ykeDNVIghIb2xsYWRheTjuv6gEKgdSb29maW5nShUKEwjshdSD-8CYAxUTi8IIHaAcIZA%3D",
+          "isTarget": false
+        }
+      ],
       "aiOverviewSources": [],
       "serpFeatures": [
         "ai_overview",
         "images",
         "local_pack",
+        "local_services",
         "people_also_ask"
       ]
     }

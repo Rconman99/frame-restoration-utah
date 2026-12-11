@@ -6,7 +6,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { aggregateMapsLeaders, assertMapsReadinessCity, mapsReadinessLane } from "./lib/slv-maps-readiness.mjs";
-import { MEASURED_STATUS, validateOwnerEvidenceReceipt } from "./lib/slv-gbp-owner-evidence.mjs";
+import {
+  MEASURED_STATUS,
+  effectiveOwnerEvidence,
+  latestCoreGooglePanelObservedAt,
+} from "./lib/slv-gbp-owner-evidence.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const write = process.argv.includes("--write");
@@ -29,8 +33,11 @@ const displacement = read(sourceFiles.displacement);
 const entityHealth = read(sourceFiles.entityHealth);
 const serviceAreaRequest = read(sourceFiles.serviceAreaRequest);
 const ownerProfileAuditRequest = read(sourceFiles.ownerProfileAuditRequest);
-const ownerViewEvidence = read(sourceFiles.ownerViewEvidence);
-validateOwnerEvidenceReceipt(ownerViewEvidence, { expectedCities: portfolio.cityGoals.map((goal) => goal.city) });
+// Runs inside the paid weekly tracker: an aged-out receipt reads as awaiting and never throws.
+const ownerViewEvidence = effectiveOwnerEvidence(read(sourceFiles.ownerViewEvidence), {
+  expectedCities: portfolio.cityGoals.map((goal) => goal.city),
+  asOf: latestCoreGooglePanelObservedAt(root),
+});
 const ownerProfileCompletenessState = ownerViewEvidence.status === MEASURED_STATUS
   ? ownerViewEvidence.summary.knownProfileFields === 12
     ? "measured-exact-cid-owner-view"
@@ -43,6 +50,8 @@ for (const query of displacement.queries) {
   queriesByCity.get(query.city).push(query);
 }
 
+const baselinesMeasured = entityHealth.reviews.saltLakeValley.state === "measured-exact-cid"
+  && ownerProfileCompletenessState === "measured-exact-cid-owner-view";
 const nextAction = ({ city, lane }) => {
   if (lane === "service-area-proof-before-exact-cid-planning") {
     return `Obtain current owner-view service-area evidence for ${city} and the read-only exact-CID profile audit; do not attach the Salt Lake CID to the city page or edit GBP unless a later reviewed scope is explicitly approved.`;
@@ -51,7 +60,13 @@ const nextAction = ({ city, lane }) => {
     return `${city} is not in the current saved service-area receipt. Do not attach the exact CID or optimize this city for that Maps profile; any service-area change requires a separate truthful owner decision and explicit GBP mutation approval.`;
   }
   if (lane === "owner-gated-page-identity-correction") {
-    return "Collect the exact-CID review and owner-profile baselines, then request the pinned Millcreek page-identity correction separately; preserve the owned AIO citation and do not edit GBP from this ledger.";
+    // This lane held only Millcreek until a readout confirmed other cities as saved, so its text
+    // was Millcreek's. Say what is true for each city, and stop asking for baselines once both
+    // have been measured.
+    if (city === "Millcreek") {
+      return `${baselinesMeasured ? "Request" : "Collect the exact-CID review and owner-profile baselines, then request"} the pinned Millcreek page-identity correction separately; preserve the owned AIO citation and do not edit GBP from this ledger.`;
+    }
+    return `${city} is saved on the current owner-view receipt, but its page does not carry the Salt Lake Valley profile identity. ${baselinesMeasured ? "No" : "Collect the exact-CID review and owner-profile baselines first; no"} page-identity change is prepared for ${city}: it needs its own reviewed scope and explicit owner approval. Do not edit GBP from this ledger.`;
   }
   if (lane === "exact-cid-review-and-owner-profile-audit") {
     return "Keep the Salt Lake City page frozen, measure the exact-CID review baseline, collect the owner-view profile audit, and compare the next fixed weekly panel before proposing a relevance or prominence change.";
@@ -121,7 +136,13 @@ const cities = portfolio.cityGoals.map((goal) => {
     })),
     nextAction: nextAction({ city: goal.city, lane }),
     gates: {
-      ownerEvidence: lane === "service-area-proof-before-exact-cid-planning" ? serviceAreaRequest.requestId : ownerProfileAuditRequest.requestId,
+      // Name the evidence that governs the row: the open request while it is still owed, the
+      // registered receipt once the owner profile has been measured.
+      ownerEvidence: lane === "service-area-proof-before-exact-cid-planning"
+        ? serviceAreaRequest.requestId
+        : ownerProfileCompletenessState === "measured-exact-cid-owner-view"
+          ? ownerViewEvidence.evidenceId
+          : ownerProfileAuditRequest.requestId,
       exactCidReviewBaseline: entityHealth.reviews.saltLakeValley.state,
       pageOrProfileMutation: "separate-reviewed-scope-and-explicit-owner-approval-required",
     },
@@ -130,6 +151,7 @@ const cities = portfolio.cityGoals.map((goal) => {
   return row;
 });
 
+const citiesPendingServiceAreaEvidence = cities.filter((city) => city.googleRankingAxes.relevance.serviceAreaEvidence.startsWith("pending-")).length;
 const laneCounts = Object.fromEntries([...new Set(cities.map((city) => city.lane))].sort().map((lane) => [lane, cities.filter((city) => city.lane === lane).length]));
 const ledger = {
   schemaVersion: 1,
@@ -196,8 +218,14 @@ const ledger = {
   },
   systemNextActions: [
     "Land the exact-CID review measurement workflow, then measure the Salt Lake Valley review baseline without storing reviewer identity or review text.",
-    "Collect the read-only exact-CID owner profile audit under ryan@framerestorations.com; no profile edit is authorized.",
-    "Collect current service-area evidence for the 16 pending cities before exact-CID page identity planning.",
+    // Ask only for evidence that is still missing. Both lines used to be fixed text, which kept
+    // requesting the owner audit and proof for "16 pending cities" after a readout supplied them.
+    ...(ownerProfileCompletenessState === "measured-exact-cid-owner-view" ? [] : [
+      "Collect the read-only exact-CID owner profile audit under ryan@framerestorations.com; no profile edit is authorized.",
+    ]),
+    ...(citiesPendingServiceAreaEvidence > 0 ? [
+      `Collect current service-area evidence for the ${citiesPendingServiceAreaEvidence} pending cities before exact-CID page identity planning.`,
+    ] : []),
     "Keep fixed city/device panels and compare exact competing CIDs weekly; never interpret distance as permission for a fake location or duplicate profile."
   ],
   prohibited: [

@@ -45,14 +45,50 @@ function sameDomain(candidate, target) {
   return Boolean(actual && expected && (actual === expected || actual.endsWith(`.${expected}`)));
 }
 
-function referenceMatches(reference, domain) {
-  if (sameDomain(reference?.domain, domain)) return true;
-  if (!reference?.url) return false;
-  try {
-    return sameDomain(new URL(reference.url).hostname, domain);
-  } catch {
-    return false;
+// Google serves result links as https://google.com/goto?url=<opaque> wrappers.
+// DataForSEO resolves them provider-side, but resolve_goto_urls defaults to
+// false for the priority 2 tasks this tracker posts, and from 2026-11-02 Google
+// rate-limited goto resolution per SERP page. Wrapped items arrive with
+// domain "google.com", no destination path, and an encrypted payload that
+// cannot be decoded locally -- so 2026-11-02 through 2026-11-30 reported
+// "not ranked" for every query while seeing no real domain at all.
+const GOTO_WRAPPER = /^https?:\/\/(?:www\.)?google\.com\/goto\b/i;
+const HOSTNAME = /^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/;
+
+// The display URL Google renders survives the wrapper and carries the
+// destination origin. For social and video results Google prints engagement
+// text there instead ("480+ followers"), which is not a host and must not be
+// mistaken for one.
+function displayHost(value) {
+  const head = String(value || '')
+    .trim()
+    .replace(/^https?:\/\//i, '')
+    .split(/[›>/]/)[0]
+    .trim()
+    .toLowerCase()
+    .replace(/^www\./, '');
+  return HOSTNAME.test(head) ? head : null;
+}
+
+// Resolved per item so a report can tell "target absent from a readable SERP"
+// apart from "SERP unreadable", which must never be published as a rank of null.
+function resolveDestination(item) {
+  if (!GOTO_WRAPPER.test(String(item?.url || ''))) {
+    const domain = itemDomain(item);
+    return { domain, url: item?.url || null, resolved: Boolean(domain) };
   }
+  // A wrapper hides the path, so only the origin is recoverable. The wrapper URL
+  // is dropped rather than stored: it names google.com, not the result, and
+  // carries a throwaway SERP session id.
+  const origin = displayHost(item?.breadcrumb)
+    || displayHost(item?.website_name)
+    || displayHost(item?.source);
+  const domain = origin && origin !== 'google.com' ? origin : null;
+  return { domain, url: null, resolved: Boolean(domain) };
+}
+
+function referenceMatches(reference, domain) {
+  return sameDomain(resolveDestination(reference).domain, domain);
 }
 
 function sameBusiness(item, target) {
@@ -67,11 +103,15 @@ export function extractRank(result, target) {
   const reading = {
     organicRank: null,
     rankingUrl: null,
+    organicStatus: 'measured',
+    unresolvedOrganicItems: 0,
     mapPackPresent: false,
     mapPackRank: null,
     paidMapPackPresent: false,
     aiOverviewPresent: false,
     aiOverviewCited: false,
+    aiOverviewCitationStatus: 'measured',
+    unresolvedAiOverviewSources: 0,
     organicLeaders: [],
     mapPackLeaders: [],
     paidMapPackLeaders: [],
@@ -85,20 +125,24 @@ export function extractRank(result, target) {
   for (const item of items) {
     if (item?.type) features.add(item.type);
 
-    if (item?.type === 'organic' && reading.organicRank === null && sameDomain(item.domain || item.url, target.domain)) {
-      reading.organicRank = item.rank_group ?? item.rank_absolute ?? null;
-      reading.rankingUrl = item.url || null;
-    }
-
     if (item?.type === 'organic') {
+      const destination = resolveDestination(item);
+      if (!destination.resolved) reading.unresolvedOrganicItems += 1;
+      const isTarget = sameDomain(destination.domain, target.domain);
       const rank = item.rank_group ?? item.rank_absolute ?? null;
+      if (reading.organicRank === null && isTarget) {
+        reading.organicRank = rank;
+        // Null when the destination came from a wrapper: the origin is known,
+        // the page path is not, and guessing one would misreport URL selection.
+        reading.rankingUrl = destination.url;
+      }
       if (Number.isInteger(rank) && rank >= 1 && rank <= 3) {
         reading.organicLeaders.push({
           rank,
-          domain: itemDomain(item),
-          url: item.url || null,
+          domain: destination.domain,
+          url: destination.url,
           title: cleanText(item.title),
-          isTarget: sameDomain(item.domain || item.url, target.domain),
+          isTarget,
         });
       }
     }
@@ -155,8 +199,11 @@ export function extractRank(result, target) {
       ];
       reading.aiOverviewCited ||= references.some((reference) => referenceMatches(reference, target.domain));
       for (const reference of references) {
-        const domain = itemDomain(reference);
-        const url = reference.url || null;
+        const destination = resolveDestination(reference);
+        // Counted before the dedupe and the 10-source cap, so the count covers
+        // every reference the overview carried, not just the stored sample.
+        if (!destination.resolved) reading.unresolvedAiOverviewSources += 1;
+        const { domain, url } = destination;
         const key = `${domain || ''}\n${url || ''}`;
         if ((!domain && !url) || aiSourceKeys.has(key) || reading.aiOverviewSources.length >= 10) continue;
         aiSourceKeys.add(key);
@@ -164,10 +211,18 @@ export function extractRank(result, target) {
           domain,
           url,
           title: cleanText(reference.title),
-          isTarget: referenceMatches(reference, target.domain),
+          isTarget: sameDomain(domain, target.domain),
         });
       }
     }
+  }
+
+  // A missing rank is only "outside the measured depth" when every organic
+  // destination inside that depth was readable. With an unreadable item the
+  // target may have been one of them, so the query is unmeasured, not unranked.
+  if (reading.organicRank === null && reading.unresolvedOrganicItems > 0) reading.organicStatus = 'unmeasured';
+  if (reading.aiOverviewPresent && !reading.aiOverviewCited && reading.unresolvedAiOverviewSources > 0) {
+    reading.aiOverviewCitationStatus = 'unmeasured';
   }
 
   reading.organicLeaders.sort((a, b) => a.rank - b.rank);
@@ -228,6 +283,10 @@ export function buildTasks(config) {
     depth: config.depth,
     load_async_ai_overview: Boolean(config.loadAsyncAiOverview),
     priority: PROVIDER_PRIORITY,
+    // Documented default is true for priority 1 and false for priority 2, which
+    // is why this high-priority panel went blind. It adds up to 40s turnaround
+    // (260s provider cap) at no extra charge -- well inside the 24-minute poll.
+    resolve_goto_urls: true,
     tag: id,
   }));
 }
@@ -279,9 +338,13 @@ export function buildReport(config, rawResults, observedAt = new Date().toISOStr
     summary: {
       queries: results.length,
       organicRanked: results.filter((result) => result.organicRank !== null).length,
+      // Queries whose organic miss is not evidence of a miss. A non-zero count
+      // means the panel was partly blind; it must not be read as "not ranking".
+      organicUnmeasured: results.filter((result) => result.organicStatus === 'unmeasured').length,
       mapPackMatched: results.filter((result) => result.mapPackRank !== null).length,
       aiOverviewsPresent: results.filter((result) => result.aiOverviewPresent).length,
       aiOverviewCitations: results.filter((result) => result.aiOverviewCited).length,
+      aiOverviewCitationsUnmeasured: results.filter((result) => result.aiOverviewCitationStatus === 'unmeasured').length,
     },
     results,
   };
@@ -289,8 +352,14 @@ export function buildReport(config, rawResults, observedAt = new Date().toISOStr
 
 export function markdownReport(report) {
   const rank = (value) => value === null ? `Not found in top ${report.provider.depth}` : `#${value}`;
+  const organic = (result) => result.organicStatus === 'unmeasured'
+    ? `Unmeasured (${result.unresolvedOrganicItems} unreadable result(s))`
+    : rank(result.organicRank);
+  const cited = (result) => result.aiOverviewCitationStatus === 'unmeasured'
+    ? 'Unmeasured'
+    : (result.aiOverviewCited ? 'Yes' : 'No');
   const rows = report.results.map((result) => (
-    `| ${result.keyword} | ${rank(result.organicRank)} | ${rank(result.mapPackRank)} | ${result.aiOverviewPresent ? 'Yes' : 'No'} | ${result.aiOverviewCited ? 'Yes' : 'No'} |`
+    `| ${result.keyword} | ${organic(result)} | ${rank(result.mapPackRank)} | ${result.aiOverviewPresent ? 'Yes' : 'No'} | ${cited(result)} |`
   ));
   const title = report.city ? `${report.city} Google rank tracker` : 'Salt Lake City Google rank tracker';
   const leaderLines = report.results.flatMap((result) => {
@@ -327,7 +396,8 @@ export function markdownReport(report) {
     + `${rows.join('\n')}\n\n`
     + '## Displacement targets\n\n'
     + `${leaderLines.join('\n')}`
-    + `> A missing rank means the exact target was not found within this fixed top-${report.provider.depth} mobile panel. It is not proof of visibility outside the measured depth or location.\n`;
+    + `> A missing rank means the exact target was not found within this fixed top-${report.provider.depth} mobile panel. It is not proof of visibility outside the measured depth or location.\n`
+    + '> An unmeasured row means at least one result in that depth did not expose its destination, so the panel could not see whether the target was there. Unmeasured is not a ranking claim in either direction.\n';
 }
 
 async function atomicWrite(filePath, contents) {
@@ -478,7 +548,7 @@ async function main(args = process.argv.slice(2)) {
     for (const { report, outputDir } of reports) await persistReport(report, outputDir);
   });
   for (const { report } of reports) {
-    console.log(`Wrote complete ${report.date} ${report.panelId}: organic ${report.summary.organicRanked}/${report.summary.queries}, exact-CID map pack ${report.summary.mapPackMatched}/${report.summary.queries}, AIO citations ${report.summary.aiOverviewCitations}/${report.summary.queries}.`);
+    console.log(`Wrote complete ${report.date} ${report.panelId}: organic ${report.summary.organicRanked}/${report.summary.queries} (unmeasured ${report.summary.organicUnmeasured}), exact-CID map pack ${report.summary.mapPackMatched}/${report.summary.queries}, AIO citations ${report.summary.aiOverviewCitations}/${report.summary.queries} (unmeasured ${report.summary.aiOverviewCitationsUnmeasured}).`);
   }
   });
 }

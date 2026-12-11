@@ -52,15 +52,15 @@
   "sources": {
     "portfolio": {
       "file": "data/rank-tracker/SLV-18-CITY-GOAL-PORTFOLIO-2026-08-12.json",
-      "sha256": "26b115c5ec4cd91e0073030f83a5f6229f043f28c2ac181b92da4a4a56f6339b"
+      "sha256": "e091cb1b4b7fafa7308b6774cf265ba8e7ff021fff13f6216111cd6d8a01a20b"
     },
     "displacement": {
       "file": "data/rank-tracker/SLV-COMPETITOR-DISPLACEMENT-2026-08-12.json",
-      "sha256": "a9985d6485d6c7e1db1f100c2c5d73a8c9c60c1263a04f04dc4d11e94110a4bb"
+      "sha256": "b06b90a8fe04d0e4ac222cec06a8f330af5f2bc22a930dd4bfee07b1b7758452"
     },
     "entityHealth": {
       "file": "data/rank-tracker/SLV-ENTITY-HEALTH-2026-08-12.json",
-      "sha256": "e4be16dd1d570f5b421686232192cc720e309c28dc9a0bd348f7882d08379585"
+      "sha256": "b9d7153eebe09f68072d2dd568aa4501fdc2c4af5d4ec145b0127c230264e12f"
     },
     "serviceAreaRequest": {
       "file": "data/authority/SLV-SERVICE-AREA-EVIDENCE-REQUEST-2026-08-12.json",
@@ -152,7 +152,7 @@
             "cid": "9926634112120129216",
             "domain": "shingleproroofing.com",
             "appearances": 3,
-            "numberOneQueries": 3,
+            "numberOneQueries": 2,
             "bestRank": 1,
             "keywords": [
               "roofing contractor salt lake city",
@@ -175,16 +175,16 @@
             ]
           },
           {
-            "name": "Nelson Roofing Salt Lake City",
-            "cid": "8441891659230110129",
-            "domain": "nelsonroofingslc.com",
+            "name": "The Roof Doctor",
+            "cid": "16329927680093228178",
+            "domain": "roofdoctorutah.com",
             "appearances": 3,
-            "numberOneQueries": 0,
-            "bestRank": 3,
+            "numberOneQueries": 1,
+            "bestRank": 1,
             "keywords": [
-              "roofing contractor salt lake city",
               "roof repair salt lake city",
-              "roof replacement salt lake city"
+              "roof replacement salt lake city",
+              "roofer salt lake city"
             ]
           }
         ]
@@ -206,8 +206,8 @@
           "packState": "exact-cid-not-returned-in-pack",
           "exactCidRank": null,
           "numberOneEntity": {
-            "name": "Whitaker Roofing Services",
-            "cid": "11316815627233980109"
+            "name": "The Roof Doctor",
+            "cid": "16329927680093228178"
           }
         },
         {
@@ -216,8 +216,8 @@
           "packState": "exact-cid-not-returned-in-pack",
           "exactCidRank": null,
           "numberOneEntity": {
-            "name": "Shingle Pro Roofing",
-            "cid": "9926634112120129216"
+            "name": "Whitaker Roofing Services",
+            "cid": "11316815627233980109"
           }
         },
         {
@@ -277,11 +277,11 @@
         ],
         "dominantDisplacers": [
           {
-            "name": "Whitaker Roofing Services",
-            "cid": "11316815627233980109",
-            "domain": "whitakerroofing.com",
+            "name": "RoofTek",
+            "cid": "2008385778269964311",
+            "domain": null,
             "appearances": 4,
-            "numberOneQueries": 4,
+            "numberOneQueries": 2,
             "bestRank": 1,
             "keywords": [
               "roofing contractor millcreek",
@@ -291,12 +291,12 @@
             ]
           },
           {
-            "name": "RoofTek",
-            "cid": "2008385778269964311",
-            "domain": null,
+            "name": "Whitaker Roofing Services",
+            "cid": "11316815627233980109",
+            "domain": "whitakerroofing.com",
             "appearances": 4,
-            "numberOneQueries": 0,
-            "bestRank": 2,
+            "numberOneQueries": 2,
+            "bestRank": 1,
             "keywords": [
               "roofing contractor millcreek",
               "roof repair millcreek",
@@ -327,8 +327,8 @@
           "packState": "exact-cid-not-returned-in-pack",
           "exactCidRank": null,
           "numberOneEntity": {
-            "name": "Whitaker Roofing Services",
-            "cid": "11316815627233980109"
+            "name": "RoofTek",
+            "cid": "2008385778269964311"
           }
         },
         {
@@ -357,8 +357,8 @@
           "packState": "exact-cid-not-returned-in-pack",
           "exactCidRank": null,
           "numberOneEntity": {
-            "name": "Whitaker Roofing Services",
-            "cid": "11316815627233980109"
+            "name": "RoofTek",
+            "cid": "2008385778269964311"
           }
         }
       ],
@@ -412,25 +412,12 @@
             "cid": "5187111774548334344",
             "domain": "roofingcenter.com",
             "appearances": 4,
-            "numberOneQueries": 3,
+            "numberOneQueries": 4,
             "bestRank": 1,
             "keywords": [
               "roofing contractor sandy",
               "roof repair sandy",
               "roof replacement sandy",
-              "roofer sandy"
-            ]
-          },
-          {
-            "name": "Red Star Roofing",
-            "cid": "16317468138973610641",
-            "domain": "redstar-roofing.com",
-            "appearances": 3,
-            "numberOneQueries": 1,
-            "bestRank": 1,
-            "keywords": [
-              "roofing contractor sandy",
-              "roof repair sandy",
               "roofer sandy"
             ]
           },
@@ -445,6 +432,19 @@
               "roofing contractor sandy",
               "roof repair sandy",
               "roof replacement sandy",
+              "roofer sandy"
+            ]
+          },
+          {
+            "name": "Red Star Roofing",
+            "cid": "16317468138973610641",
+            "domain": "redstar-roofing.com",
+            "appearances": 3,
+            "numberOneQueries": 0,
+            "bestRank": 3,
+            "keywords": [
+              "roofing contractor sandy",
+              "roof repair sandy",
               "roofer sandy"
             ]
           }
@@ -467,8 +467,8 @@
           "packState": "exact-cid-not-returned-in-pack",
           "exactCidRank": null,
           "numberOneEntity": {
-            "name": "Red Star Roofing",
-            "cid": "16317468138973610641"
+            "name": "The Roofing Center",
+            "cid": "5187111774548334344"
           }
         },
         {
@@ -804,7 +804,7 @@
             "cid": "15206834657984643450",
             "domain": "prideroofing.net",
             "appearances": 4,
-            "numberOneQueries": 3,
+            "numberOneQueries": 4,
             "bestRank": 1,
             "keywords": [
               "roofing contractor draper",
@@ -818,8 +818,8 @@
             "cid": "11642763325802433097",
             "domain": "rockymountainroofingut.net",
             "appearances": 4,
-            "numberOneQueries": 1,
-            "bestRank": 1,
+            "numberOneQueries": 0,
+            "bestRank": 2,
             "keywords": [
               "roofing contractor draper",
               "roof repair draper",
@@ -831,11 +831,12 @@
             "name": "Patriot Roofing & Construction",
             "cid": "103033090419837437",
             "domain": "prcroofingpro.com",
-            "appearances": 3,
+            "appearances": 4,
             "numberOneQueries": 0,
             "bestRank": 3,
             "keywords": [
               "roofing contractor draper",
+              "roof repair draper",
               "roof replacement draper",
               "roofer draper"
             ]
@@ -879,8 +880,8 @@
           "packState": "exact-cid-not-returned-in-pack",
           "exactCidRank": null,
           "numberOneEntity": {
-            "name": "Rocky Mountain Roofing UT, LLC",
-            "cid": "11642763325802433097"
+            "name": "Pride Roofing & Contracting, LLC",
+            "cid": "15206834657984643450"
           }
         }
       ],

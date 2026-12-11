@@ -67,7 +67,12 @@ for (const registryRef of registries) {
         },
         surfaces: {
           organic: {
-            state: result.organicRank === 1 ? "protected-target-number-one" : result.organicRank === null ? "target-outside-measured-depth" : "target-displaced",
+            // An unmeasured panel could not read every destination in the
+            // measured depth, so a missing rank there is a blind spot and must
+            // not be published as the target being outside the depth.
+            state: result.organicRank === 1 ? "protected-target-number-one"
+              : result.organicStatus === "unmeasured" ? "target-unmeasured-unreadable-destinations"
+                : result.organicRank === null ? "target-outside-measured-depth" : "target-displaced",
             top: topOrganic,
             leaders: result.organicLeaders,
           },
@@ -139,7 +144,7 @@ const ledger = {
   score: {
     organicNumberOne,
     organicDisplacedOrOutsideDepth: queries.length - organicNumberOne,
-    organicOutsideMeasuredDepth: count((row) => row.target.organicRank === null),
+    organicOutsideMeasuredDepth: count((row) => row.surfaces.organic.state === "target-outside-measured-depth"),
     mapsPacksPresent: count((row) => row.surfaces.maps.packPresent),
     mapsPacksAbsent: count((row) => !row.surfaces.maps.packPresent),
     exactCidMapsNumberOne,

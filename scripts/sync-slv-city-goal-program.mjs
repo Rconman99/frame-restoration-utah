@@ -5,8 +5,9 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   baselineServiceAreaStatus,
+  effectiveOwnerEvidence,
+  latestCoreGooglePanelObservedAt,
   serviceAreaStatusFromReceipt,
-  validateOwnerEvidenceReceipt,
 } from "./lib/slv-gbp-owner-evidence.mjs";
 
 const repoRoot = process.cwd();
@@ -29,13 +30,20 @@ const consumerAi = JSON.parse(fs.readFileSync(path.join(repoRoot, consumerAiPath
 const consumerAiByCity = new Map(consumerAi.cities.map((city) => [city.city, city]));
 const next = structuredClone(current);
 const ownerEvidencePath = next.authoritativeSources.ownerViewGbpEvidence;
-const ownerEvidence = JSON.parse(fs.readFileSync(path.join(repoRoot, ownerEvidencePath), "utf8"));
 const ownerEvidenceCities = [
   ...next.cityTracks.map((track) => track.city),
   "Bluffdale", "Herriman", "Kearns", "Magna", "Midvale", "Murray", "Riverton",
   "South Jordan", "South Salt Lake", "Taylorsville", "West Jordan", "West Valley City",
 ];
-validateOwnerEvidenceReceipt(ownerEvidence, { expectedCities: ownerEvidenceCities });
+// One panel time for the whole ledger: the newest core report, compared as an instant. It is
+// both the ledger's own "as of" time and the reference for judging the owner-view receipt.
+const latestGoogleObservedAt = latestCoreGooglePanelObservedAt(repoRoot, current.authoritativeSources.googlePanelRegistry);
+// This runs inside the paid weekly tracker. A stored receipt that has aged past the freshness
+// window for this week's panel is read as awaiting; it must not stop the run.
+const ownerEvidence = effectiveOwnerEvidence(
+  JSON.parse(fs.readFileSync(path.join(repoRoot, ownerEvidencePath), "utf8")),
+  { expectedCities: ownerEvidenceCities, asOf: latestGoogleObservedAt },
+);
 const serviceAreaByCity = new Map(ownerEvidence.serviceAreas.map((row) => [row.city, row]));
 const ownerEvidenceComplete = ownerEvidence.status === "MEASURED_EXACT_CID_OWNER_VIEW"
   && ownerEvidence.summary.knownProfileFields === 12
@@ -47,7 +55,6 @@ let mapsNumberOneQueries = 0;
 let mapsQueriesMeasured = 0;
 let aiOverviewsPresent = 0;
 let aiOverviewCitations = 0;
-let latestGoogleObservedAt = "";
 
 for (const track of next.cityTracks) {
   const registryPanel = registryByPanel.get(track.panelId);
@@ -77,13 +84,15 @@ for (const track of next.cityTracks) {
   mapsQueriesMeasured += report.results.length;
   aiOverviewsPresent += report.summary.aiOverviewsPresent;
   aiOverviewCitations += report.summary.aiOverviewCitations;
-  if (report.observedAt > latestGoogleObservedAt) latestGoogleObservedAt = report.observedAt;
 }
 
 assert.equal(registryByPanel.size, next.cityTracks.length);
 next.authoritativeSources.googlePanelObservedAt = latestGoogleObservedAt;
 next.authoritativeSources.consumerAiLedger = consumerAiPath;
-next.asOf = [next.asOf, latestGoogleObservedAt].sort().at(-1);
+// Keep a later carried-forward asOf only when it is explicit UTC; a value without a zone marker
+// would be read in the machine's own time zone and could win or lose depending on where this runs.
+const carriedAsOfIsUtc = typeof next.asOf === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/u.test(next.asOf);
+next.asOf = carriedAsOfIsUtc && Date.parse(next.asOf) >= Date.parse(latestGoogleObservedAt) ? next.asOf : latestGoogleObservedAt;
 next.currentScore = {
   organicNumberOneQueries,
   organicQueriesMeasured,

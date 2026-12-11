@@ -5,8 +5,9 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   baselineServiceAreaStatus,
+  effectiveOwnerEvidence,
+  latestCoreGooglePanelObservedAt,
   serviceAreaStatusFromReceipt,
-  validateOwnerEvidenceReceipt,
 } from "./lib/slv-gbp-owner-evidence.mjs";
 
 const root = process.cwd();
@@ -26,8 +27,14 @@ const consumerAiByCity = new Map(consumerAi.cities.map((city) => [city.city, cit
 const coreById = new Map(core.cityTracks.map((track) => [track.panelId, track]));
 const corePanelById = new Map(coreRegistry.panels.map((panel) => [panel.id, panel]));
 const expansionById = new Map(expansion.panels.map((panel) => [panel.id, panel]));
-const ownerEvidence = JSON.parse(fs.readFileSync(path.join(root, next.sources.ownerViewGbpEvidence), "utf8"));
-validateOwnerEvidenceReceipt(ownerEvidence, { expectedCities: next.cityGoals.map((goal) => goal.city) });
+// Runs inside the paid weekly tracker: an aged-out receipt reads as awaiting and never throws.
+const ownerEvidence = effectiveOwnerEvidence(
+  JSON.parse(fs.readFileSync(path.join(root, next.sources.ownerViewGbpEvidence), "utf8")),
+  {
+    expectedCities: next.cityGoals.map((goal) => goal.city),
+    asOf: latestCoreGooglePanelObservedAt(root, next.sources.coreGoogleRegistry),
+  },
+);
 const serviceAreaByCity = new Map(ownerEvidence.serviceAreas.map((row) => [row.city, row]));
 
 let expansionObservedAt = "";
