@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "decisionId": "frame-utah-slv-weekly-keep-revert-v1",
   "market": "utah-salt-lake-valley",
-  "asOf": "2026-11-30T09:16:00.514Z",
+  "asOf": "2026-12-07T09:15:10.358Z",
   "status": "active-insufficient-four-week-history",
   "publicMutationPerformed": false,
   "policy": {
@@ -15,7 +15,7 @@
   "sources": {
     "portfolio": {
       "file": "data/rank-tracker/SLV-18-CITY-GOAL-PORTFOLIO-2026-08-12.json",
-      "sha256": "f885699e3b55192aefade484d9ec974f65372133c8a11bfa17923fec7338b739"
+      "sha256": "e091cb1b4b7fafa7308b6774cf265ba8e7ff021fff13f6216111cd6d8a01a20b"
     },
     "saltLakeCityExperiment": {
       "file": "data/seo-experiments/utah-slc-entity-trust-correction-2026-08-12.json",
@@ -98,6 +98,10 @@
         {
           "file": "data/rank-tracker/2026-11-30.json",
           "sha256": "cfbe99b444bf9a63a743072b2fa95d4705dd938cbcfc44ce3e4c3ca00d2cbf76"
+        },
+        {
+          "file": "data/rank-tracker/2026-12-07.json",
+          "sha256": "ea41b1c0743b43cb994cd1af181db864b53dad63039dcf695a6910e529dd4105"
         }
       ],
       "millcreek": [
@@ -168,6 +172,10 @@
         {
           "file": "data/rank-tracker/panels/millcreek/2026-11-30.json",
           "sha256": "bbbe522738c027336a616b7087fad6cce4b9f0e326d2181da1fa0f281ab7dec0"
+        },
+        {
+          "file": "data/rank-tracker/panels/millcreek/2026-12-07.json",
+          "sha256": "1934bb092565af22a4efa41a4eb4bc827a8c91fa5afcac9195bffdf7893b3ae1"
         }
       ],
       "sandy": [
@@ -238,6 +246,10 @@
         {
           "file": "data/rank-tracker/panels/sandy/2026-11-30.json",
           "sha256": "aefc2bf21091bdcc5d441dd08b7b6e2bb75e53cb2d569ec9d99b7e94a669d3b7"
+        },
+        {
+          "file": "data/rank-tracker/panels/sandy/2026-12-07.json",
+          "sha256": "0144226ffd43310e68664c8f7dca42cf7b60b69be6307bcfbc1df030f1d527ed"
         }
       ],
       "holladay": [
@@ -308,6 +320,10 @@
         {
           "file": "data/rank-tracker/panels/holladay/2026-11-30.json",
           "sha256": "bd3827183080a8d6098b4ea4974d0f6bf8d4a36ace58c37c36133ba960bb5be9"
+        },
+        {
+          "file": "data/rank-tracker/panels/holladay/2026-12-07.json",
+          "sha256": "56dfccd618acaf4e9ae5aeccef87abb72e2abacdb9af748b330d9f727fe2530a"
         }
       ],
       "cottonwood-heights": [
@@ -378,6 +394,10 @@
         {
           "file": "data/rank-tracker/panels/cottonwood-heights/2026-11-30.json",
           "sha256": "87dc58d7916bf3da3fd2831e5dd1faadaa3138fa3ad99a4216ef373f657aecfb"
+        },
+        {
+          "file": "data/rank-tracker/panels/cottonwood-heights/2026-12-07.json",
+          "sha256": "bb8c64c23ee82d818b114b818e479d4cb1872b1a4a46edd6e559669a93226188"
         }
       ],
       "draper": [
@@ -448,6 +468,10 @@
         {
           "file": "data/rank-tracker/panels/draper/2026-11-30.json",
           "sha256": "4d61d1538bc10f420aa9b5b94f6badada400e7e0521fe94a451e50f96f191916"
+        },
+        {
+          "file": "data/rank-tracker/panels/draper/2026-12-07.json",
+          "sha256": "d857de8c533d8ed689a869a4304e322f4423f996e62ee4018b10117d9bd9b53e"
         }
       ],
       "bluffdale": [
@@ -535,8 +559,8 @@
     "protectedGoogleAiOverviewCitations": 1,
     "citiesAtSustainedGoal": 0
   },
-  "nextDecisionDate": "2026-12-07",
-  "nextAction": "Run the scheduled six-city core Google panel on 2026-12-07. Do not admit the 12 expansion cities to recurring paid measurement without explicit spend approval, and do not call a ranking keep/revert before comparable evidence exists.",
+  "nextDecisionDate": "2026-12-14",
+  "nextAction": "Run the scheduled six-city core Google panel on 2026-12-14. Do not admit the 12 expansion cities to recurring paid measurement without explicit spend approval, and do not call a ranking keep/revert before comparable evidence exists.",
   "cities": [
     {
       "city": "Salt Lake City",
@@ -544,9 +568,9 @@
       "cohort": "core-measured",
       "panelId": "utah-salt-lake-city-google-v1",
       "page": "locations/salt-lake-city.html",
-      "latestObservedAt": "2026-11-30T09:16:00.514Z",
-      "rawDatedGoogleReports": 18,
-      "comparableWeeklyGooglePanels": 17,
+      "latestObservedAt": "2026-12-07T09:15:10.358Z",
+      "rawDatedGoogleReports": 19,
+      "comparableWeeklyGooglePanels": 18,
       "consumerAiState": "configured-scheduled-unmeasured-invalid-provider-credential",
       "consumerAi": {
         "comparableWeeklyPanels": 0,
@@ -563,7 +587,7 @@
         "allFourOrganicNumberOneStreak": 0,
         "allFourExactCidMapsNumberOneStreak": 0,
         "allObservedAiOverviewsCitedStreak": 0,
-        "intendedPageSelectionStreak": 17,
+        "intendedPageSelectionStreak": 18,
         "consumerAiCompleteStreak": 0,
         "sameWindowCompleteStreak": 0,
         "integrityGreen": true,
@@ -579,7 +603,7 @@
           "verdict": "hold",
           "reason": "The calendar and panel-count gates have passed, but the running contract remains confounded and requires a fresh same-window consumer-AI reading before attribution.",
           "activeExperiment": "utah-slc-entity-trust-correction-2026-08-12",
-          "postDeploymentGooglePanels": 17,
+          "postDeploymentGooglePanels": 18,
           "requiredGooglePanels": 4,
           "earliestEvaluationAt": "2026-09-09T04:40:58.000Z",
           "calendarGatePassedAtLatestPanel": true,
@@ -611,7 +635,7 @@
           "current": {
             "organicRank": null,
             "exactCidMapRank": null,
-            "aiOverviewPresent": true,
+            "aiOverviewPresent": false,
             "aiOverviewCited": false,
             "rankingUrl": null
           },
@@ -625,7 +649,7 @@
           "current": {
             "organicRank": null,
             "exactCidMapRank": null,
-            "aiOverviewPresent": true,
+            "aiOverviewPresent": false,
             "aiOverviewCited": false,
             "rankingUrl": null
           },
@@ -639,7 +663,7 @@
           "current": {
             "organicRank": null,
             "exactCidMapRank": null,
-            "aiOverviewPresent": true,
+            "aiOverviewPresent": false,
             "aiOverviewCited": false,
             "rankingUrl": null
           },
@@ -655,9 +679,9 @@
       "cohort": "core-measured",
       "panelId": "utah-millcreek-google-v1",
       "page": "locations/millcreek.html",
-      "latestObservedAt": "2026-11-30T09:16:00.514Z",
-      "rawDatedGoogleReports": 17,
-      "comparableWeeklyGooglePanels": 17,
+      "latestObservedAt": "2026-12-07T09:15:10.358Z",
+      "rawDatedGoogleReports": 18,
+      "comparableWeeklyGooglePanels": 18,
       "consumerAiState": "configured-scheduled-unmeasured-invalid-provider-credential",
       "consumerAi": {
         "comparableWeeklyPanels": 0,
@@ -674,7 +698,7 @@
         "allFourOrganicNumberOneStreak": 0,
         "allFourExactCidMapsNumberOneStreak": 0,
         "allObservedAiOverviewsCitedStreak": 0,
-        "intendedPageSelectionStreak": 17,
+        "intendedPageSelectionStreak": 18,
         "consumerAiCompleteStreak": 0,
         "sameWindowCompleteStreak": 0,
         "integrityGreen": false,
@@ -690,7 +714,7 @@
           "verdict": "hold",
           "reason": "No isolated ranking experiment is running; additional observations do not create a keep/revert decision by themselves.",
           "activeExperiment": null,
-          "observedGooglePanels": 17,
+          "observedGooglePanels": 18,
           "requiredGooglePanels": 4
         }
       },
@@ -701,7 +725,7 @@
           "current": {
             "organicRank": null,
             "exactCidMapRank": null,
-            "aiOverviewPresent": true,
+            "aiOverviewPresent": false,
             "aiOverviewCited": false,
             "rankingUrl": null
           },
@@ -715,7 +739,7 @@
           "current": {
             "organicRank": null,
             "exactCidMapRank": null,
-            "aiOverviewPresent": false,
+            "aiOverviewPresent": true,
             "aiOverviewCited": false,
             "rankingUrl": null
           },
@@ -759,9 +783,9 @@
       "cohort": "core-measured",
       "panelId": "utah-sandy-google-v1",
       "page": "locations/sandy.html",
-      "latestObservedAt": "2026-11-30T09:16:00.514Z",
-      "rawDatedGoogleReports": 17,
-      "comparableWeeklyGooglePanels": 17,
+      "latestObservedAt": "2026-12-07T09:15:10.358Z",
+      "rawDatedGoogleReports": 18,
+      "comparableWeeklyGooglePanels": 18,
       "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
       "consumerAi": {
         "comparableWeeklyPanels": 0,
@@ -778,7 +802,7 @@
         "allFourOrganicNumberOneStreak": 0,
         "allFourExactCidMapsNumberOneStreak": 0,
         "allObservedAiOverviewsCitedStreak": 0,
-        "intendedPageSelectionStreak": 17,
+        "intendedPageSelectionStreak": 18,
         "consumerAiCompleteStreak": 0,
         "sameWindowCompleteStreak": 0,
         "integrityGreen": false,
@@ -794,7 +818,7 @@
           "verdict": "hold",
           "reason": "No isolated ranking experiment is running; additional observations do not create a keep/revert decision by themselves.",
           "activeExperiment": null,
-          "observedGooglePanels": 17,
+          "observedGooglePanels": 18,
           "requiredGooglePanels": 4
         }
       },
@@ -817,9 +841,9 @@
           "queryId": "sandy-roof-repair",
           "keyword": "roof repair sandy",
           "current": {
-            "organicRank": 19,
+            "organicRank": null,
             "exactCidMapRank": null,
-            "aiOverviewPresent": true,
+            "aiOverviewPresent": false,
             "aiOverviewCited": false,
             "rankingUrl": null
           },
@@ -833,7 +857,7 @@
           "current": {
             "organicRank": null,
             "exactCidMapRank": null,
-            "aiOverviewPresent": true,
+            "aiOverviewPresent": false,
             "aiOverviewCited": false,
             "rankingUrl": null
           },
@@ -863,9 +887,9 @@
       "cohort": "core-measured",
       "panelId": "utah-holladay-google-v1",
       "page": "locations/holladay.html",
-      "latestObservedAt": "2026-11-30T09:16:00.514Z",
-      "rawDatedGoogleReports": 17,
-      "comparableWeeklyGooglePanels": 17,
+      "latestObservedAt": "2026-12-07T09:15:10.358Z",
+      "rawDatedGoogleReports": 18,
+      "comparableWeeklyGooglePanels": 18,
       "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
       "consumerAi": {
         "comparableWeeklyPanels": 0,
@@ -882,7 +906,7 @@
         "allFourOrganicNumberOneStreak": 0,
         "allFourExactCidMapsNumberOneStreak": 0,
         "allObservedAiOverviewsCitedStreak": 0,
-        "intendedPageSelectionStreak": 5,
+        "intendedPageSelectionStreak": 0,
         "consumerAiCompleteStreak": 0,
         "sameWindowCompleteStreak": 0,
         "integrityGreen": false,
@@ -898,7 +922,7 @@
           "verdict": "hold",
           "reason": "No isolated ranking experiment is running; additional observations do not create a keep/revert decision by themselves.",
           "activeExperiment": null,
-          "observedGooglePanels": 17,
+          "observedGooglePanels": 18,
           "requiredGooglePanels": 4
         }
       },
@@ -907,21 +931,21 @@
           "queryId": "holladay-roofing-contractor",
           "keyword": "roofing contractor holladay",
           "current": {
-            "organicRank": 27,
+            "organicRank": 6,
             "exactCidMapRank": null,
-            "aiOverviewPresent": false,
+            "aiOverviewPresent": true,
             "aiOverviewCited": false,
-            "rankingUrl": null
+            "rankingUrl": "https://www.framerestorationutah.com/blog/holladay/roof-replacement-holladay-utah"
           },
           "consecutiveOrganicNumberOnePanels": 0,
           "consecutiveExactCidMapsNumberOnePanels": 0,
-          "intendedPageSelected": true
+          "intendedPageSelected": false
         },
         {
           "queryId": "holladay-roof-repair",
           "keyword": "roof repair holladay",
           "current": {
-            "organicRank": 12,
+            "organicRank": null,
             "exactCidMapRank": null,
             "aiOverviewPresent": false,
             "aiOverviewCited": false,
@@ -935,7 +959,7 @@
           "queryId": "holladay-roof-replacement",
           "keyword": "roof replacement holladay",
           "current": {
-            "organicRank": 21,
+            "organicRank": null,
             "exactCidMapRank": null,
             "aiOverviewPresent": false,
             "aiOverviewCited": false,
@@ -949,15 +973,15 @@
           "queryId": "holladay-roofer",
           "keyword": "roofer holladay",
           "current": {
-            "organicRank": 4,
+            "organicRank": 11,
             "exactCidMapRank": null,
             "aiOverviewPresent": true,
             "aiOverviewCited": false,
-            "rankingUrl": null
+            "rankingUrl": "https://www.framerestorationutah.com/blog/holladay/roof-replacement-holladay-utah"
           },
           "consecutiveOrganicNumberOnePanels": 0,
           "consecutiveExactCidMapsNumberOnePanels": 0,
-          "intendedPageSelected": true
+          "intendedPageSelected": false
         }
       ]
     },
@@ -967,9 +991,9 @@
       "cohort": "core-measured",
       "panelId": "utah-cottonwood-heights-google-v1",
       "page": "locations/cottonwood-heights.html",
-      "latestObservedAt": "2026-11-30T09:16:00.514Z",
-      "rawDatedGoogleReports": 17,
-      "comparableWeeklyGooglePanels": 17,
+      "latestObservedAt": "2026-12-07T09:15:10.358Z",
+      "rawDatedGoogleReports": 18,
+      "comparableWeeklyGooglePanels": 18,
       "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
       "consumerAi": {
         "comparableWeeklyPanels": 0,
@@ -986,7 +1010,7 @@
         "allFourOrganicNumberOneStreak": 0,
         "allFourExactCidMapsNumberOneStreak": 0,
         "allObservedAiOverviewsCitedStreak": 0,
-        "intendedPageSelectionStreak": 17,
+        "intendedPageSelectionStreak": 0,
         "consumerAiCompleteStreak": 0,
         "sameWindowCompleteStreak": 0,
         "integrityGreen": false,
@@ -1002,7 +1026,7 @@
           "verdict": "hold",
           "reason": "No isolated ranking experiment is running; additional observations do not create a keep/revert decision by themselves.",
           "activeExperiment": null,
-          "observedGooglePanels": 17,
+          "observedGooglePanels": 18,
           "requiredGooglePanels": 4
         }
       },
@@ -1015,39 +1039,39 @@
             "exactCidMapRank": null,
             "aiOverviewPresent": false,
             "aiOverviewCited": false,
-            "rankingUrl": null
+            "rankingUrl": "https://www.framerestorationutah.com/blog/cottonwood-heights/roof-replacement-cottonwood-heights-utah"
           },
           "consecutiveOrganicNumberOnePanels": 0,
           "consecutiveExactCidMapsNumberOnePanels": 0,
-          "intendedPageSelected": true
+          "intendedPageSelected": false
         },
         {
           "queryId": "cottonwood-heights-roof-repair",
           "keyword": "roof repair cottonwood heights",
           "current": {
-            "organicRank": 20,
+            "organicRank": 25,
             "exactCidMapRank": null,
             "aiOverviewPresent": false,
             "aiOverviewCited": false,
-            "rankingUrl": null
+            "rankingUrl": "https://www.framerestorationutah.com/blog/cottonwood-heights/roof-replacement-cottonwood-heights-utah"
           },
           "consecutiveOrganicNumberOnePanels": 0,
           "consecutiveExactCidMapsNumberOnePanels": 0,
-          "intendedPageSelected": true
+          "intendedPageSelected": false
         },
         {
           "queryId": "cottonwood-heights-roof-replacement",
           "keyword": "roof replacement cottonwood heights",
           "current": {
-            "organicRank": 21,
+            "organicRank": 30,
             "exactCidMapRank": null,
             "aiOverviewPresent": false,
             "aiOverviewCited": false,
-            "rankingUrl": null
+            "rankingUrl": "https://www.framerestorationutah.com/blog/cottonwood-heights/roof-replacement-cottonwood-heights-utah"
           },
           "consecutiveOrganicNumberOnePanels": 0,
           "consecutiveExactCidMapsNumberOnePanels": 0,
-          "intendedPageSelected": true
+          "intendedPageSelected": false
         },
         {
           "queryId": "cottonwood-heights-roofer",
@@ -1057,7 +1081,7 @@
             "exactCidMapRank": null,
             "aiOverviewPresent": true,
             "aiOverviewCited": false,
-            "rankingUrl": null
+            "rankingUrl": "https://www.framerestorationutah.com/locations/cottonwood-heights"
           },
           "consecutiveOrganicNumberOnePanels": 0,
           "consecutiveExactCidMapsNumberOnePanels": 0,
@@ -1071,9 +1095,9 @@
       "cohort": "core-measured",
       "panelId": "utah-draper-google-v1",
       "page": "locations/draper.html",
-      "latestObservedAt": "2026-11-30T09:16:00.514Z",
-      "rawDatedGoogleReports": 17,
-      "comparableWeeklyGooglePanels": 17,
+      "latestObservedAt": "2026-12-07T09:15:10.358Z",
+      "rawDatedGoogleReports": 18,
+      "comparableWeeklyGooglePanels": 18,
       "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
       "consumerAi": {
         "comparableWeeklyPanels": 0,
@@ -1090,7 +1114,7 @@
         "allFourOrganicNumberOneStreak": 0,
         "allFourExactCidMapsNumberOneStreak": 0,
         "allObservedAiOverviewsCitedStreak": 0,
-        "intendedPageSelectionStreak": 17,
+        "intendedPageSelectionStreak": 18,
         "consumerAiCompleteStreak": 0,
         "sameWindowCompleteStreak": 0,
         "integrityGreen": false,
@@ -1106,7 +1130,7 @@
           "verdict": "hold",
           "reason": "No isolated ranking experiment is running; additional observations do not create a keep/revert decision by themselves.",
           "activeExperiment": null,
-          "observedGooglePanels": 17,
+          "observedGooglePanels": 18,
           "requiredGooglePanels": 4
         }
       },
@@ -1117,7 +1141,7 @@
           "current": {
             "organicRank": null,
             "exactCidMapRank": null,
-            "aiOverviewPresent": true,
+            "aiOverviewPresent": false,
             "aiOverviewCited": false,
             "rankingUrl": null
           },
@@ -1129,11 +1153,11 @@
           "queryId": "draper-roof-repair",
           "keyword": "roof repair draper",
           "current": {
-            "organicRank": 14,
+            "organicRank": 12,
             "exactCidMapRank": null,
             "aiOverviewPresent": true,
             "aiOverviewCited": false,
-            "rankingUrl": null
+            "rankingUrl": "https://www.framerestorationutah.com/locations/draper"
           },
           "consecutiveOrganicNumberOnePanels": 0,
           "consecutiveExactCidMapsNumberOnePanels": 0,
@@ -1145,7 +1169,7 @@
           "current": {
             "organicRank": null,
             "exactCidMapRank": null,
-            "aiOverviewPresent": true,
+            "aiOverviewPresent": false,
             "aiOverviewCited": false,
             "rankingUrl": null
           },
@@ -1159,7 +1183,7 @@
           "current": {
             "organicRank": null,
             "exactCidMapRank": null,
-            "aiOverviewPresent": true,
+            "aiOverviewPresent": false,
             "aiOverviewCited": false,
             "rankingUrl": null
           },
