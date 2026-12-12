@@ -13,7 +13,7 @@
         "Holladay",
         "Herriman"
       ],
-      "activeSnapshotSha256": "52fcce654894a1ca53ea8f854ad172a518c81563b380224041411b6d8bd31b89",
+      "activeSnapshotSha256": "c2e74508d9b2b0d70853ae1e1648e88c9b8cbba2636a8ccf65c2ad81b0caef64",
       "diagnosisSnapshotSha256": "a1b7d5aa2acc3a5b663da345ba6eb7242e411661807ae1296f50854702b1a7eb",
       "behavior": "Ignore the stale split-URL disposition and keep affected URL-competition cities in the diagnosis lane; do not suppress, redirect, canonicalize, noindex, delete, or rewrite a route from stale evidence.",
       "requiredAction": "Refresh the bounded Holladay/Herriman split-URL diagnosis against the current GSC attribution snapshot."
@@ -88,7 +88,7 @@
     },
     "gscAttribution": {
       "file": "data/rank-tracker/SLV-GSC-URL-ATTRIBUTION-LATEST.json",
-      "sha256": "2af6b2fe06f4055dd861e88371b0d7785e612d81c7c32516e8584424fd596eef"
+      "sha256": "f2ba6b50baeeb75ca1dc22eee976db4f2f8cdcf8bf31985d6536b1de4060f2ec"
     },
     "gscSplitUrlDiagnosis": {
       "file": "data/rank-tracker/SLV-GSC-SPLIT-URL-DIAGNOSIS-2026-08-12.json",
@@ -108,7 +108,7 @@
     },
     "expansionArchitecture": {
       "file": "data/rank-tracker/SLV-EXPANSION-ARCHITECTURE-2026-08-12.json",
-      "sha256": "7bc6b82ecd168b0ebccabdbf4fce74ab8c34a6e3af7cfa9c3a14d5fbc0336544"
+      "sha256": "0c59f82ba0e75d264366cb25953a321cbd38494d6f3b74437d40c80ef7e65940"
     },
     "corePriority": {
       "file": "data/rank-tracker/SLV-PRIORITY-2026-08-12.json",
@@ -799,8 +799,7 @@
         "gscReturnedQueries": 4,
         "gscAlternateNormalizedUrls": [
           "framerestorationutah.com/blog/holladay/roof-replacement-holladay-utah",
-          "framerestorationutah.com/locations/vineyard",
-          "framerestorationutah.com/salt-lake-city"
+          "framerestorationutah.com/locations/vineyard"
         ],
         "gscUrlDiagnosis": null,
         "serviceAreaStatus": "pending-current-profile-service-area-verification",
