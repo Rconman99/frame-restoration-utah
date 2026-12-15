@@ -1,5 +1,29 @@
 {
   "last_run": {
+    "timestamp": "2026-12-15T14:17:00Z",
+    "date": "2026-12-15",
+    "routine": "frame-roofing-google-reviews",
+    "trigger_id": "trig_01NZuRWGiWRybBqCYgrG5zcC",
+    "outcome": "failed_no_data",
+    "summary": "Google review updater BLOCKED. scripts/update-google-reviews.py exited 1 at its first network call: serpapi.com is not allowed by this container's egress policy (HTTP 403 connect_rejected on both the /account quota probe and the google_maps place lookup). No live review count was obtained, so no site file, carousel feed or audit feed was written and nothing was committed. Not retried — a 403 is a policy denial per /root/.ccr/README.md, not the transient SerpAPI error the stored prompt's retry allowance covers. The DataForSEO failover could not absorb it: DATAFORSEO_LOGIN/PASSWORD are unset here, so the script's preferred provider is inert and it lands on the one its own docstring records as exhausted since ~2026-07-20. Recorded as unmeasured, NOT as an unchanged count. Separately surfaced: data/google-reviews.json last logged count 36 at 2026-09-10T17:40:43Z while reviews.json carries review_count 51 at the same timestamp, so the live site number was set outside this script and the audit log is three months behind it.",
+    "live_count_observed": null,
+    "site_count_at_run": 51,
+    "audit_log_last_count": 36,
+    "audit_log_last_timestamp": "2026-09-10T17:40:43Z",
+    "files_changed": [],
+    "commit": null,
+    "pushed": false,
+    "instrument": "scripts/update-google-reviews.py, SerpAPI google_maps engine, data_id-pinned to CID 8458659884566588108",
+    "environment": "remote cloud container (Claude Code on the web); serpapi.com blocked by network egress proxy; no DataForSEO credentials present",
+    "note": "The score / cited_this_cycle / still_failing / threats_* fields below belong to the aeo-citation-monitor 5-query panel and were NOT measured by this run. They remain as the 2026-09-05 run left them; do not read them as current.",
+    "prior_run": {
+      "timestamp": "2026-09-05T14:40:00Z",
+      "routine": "aeo-citation-monitor",
+      "outcome": "success_with_errors",
+      "commit": "f6bf616"
+    }
+  },
+  "last_run_aeo_citation_monitor": {
     "timestamp": "2026-09-05T14:40:00Z",
     "date": "2026-09-05",
     "routine": "aeo-citation-monitor",
@@ -55,12 +79,41 @@
   ],
   "last_error": {
     "type": "EGRESS_BLOCKED",
+    "routine": "frame-roofing-google-reviews",
+    "at": "2026-12-15T14:17:00Z",
+    "target": "https://serpapi.com",
+    "detail": "Both SerpAPI calls refused by the container's egress proxy with HTTP 403 (connect_rejected — 'no rule or network setting allows this host'): the non-billing /account quota probe and then, fatally, the google_maps place lookup. scripts/update-google-reviews.py exited 1. Not retried: /root/.ccr/README.md states a 403/407 is a policy denial and must not be retried, and the host is unreachable from this environment rather than intermittently failing. The DataForSEO failover was unavailable (DATAFORSEO_LOGIN/PASSWORD unset), so fetch_place() raised instead of degrading. Recorded as unmeasured rather than as a zero or an unchanged count, per the standing lesson from 2026-08-05 where swallowed SerpAPI 429s were published as real data.",
+    "blocking": true,
+    "impact": "The routine cannot obtain a live review count from this environment and will fail identically on every future fire until serpapi.com (or api.dataforseo.com plus credentials) is allowed. The site's published count is unverified since 2026-09-10. No false data was written.",
+    "exit_code": 1,
+    "resolution": "Allow serpapi.com and api.dataforseo.com in the environment's network settings and supply DATAFORSEO_LOGIN/DATAFORSEO_PASSWORD, or move this routine to an environment with that egress."
+  },
+  "last_error_aeo_citation_monitor": {
+    "type": "EGRESS_BLOCKED",
     "target": "https://www.perplexity.ai/search",
     "detail": "All Perplexity citation checks blocked by the remote environment's network egress proxy. Zero queries measured on that channel. Recorded as unmeasured rather than not-cited, to avoid repeating the 2026-08-05 incident where 12 swallowed SerpAPI 429s were published as a false 0/12 and overwrote a real 2/5 report.",
     "blocking": false,
     "impact": "Perplexity channel produced no data this cycle. Google-proxy channel unaffected."
   },
   "pending_actions": [
+    {
+      "priority": "high",
+      "action": "Unblock the Google review updater. serpapi.com is refused by the remote container's egress proxy (HTTP 403), so the frame-roofing-google-reviews routine fetched nothing on 2026-12-15 and will fail on every fire until this changes. Allow serpapi.com AND api.dataforseo.com in the environment's network settings, and set DATAFORSEO_LOGIN / DATAFORSEO_PASSWORD so the script's preferred provider actually works — the script was rebuilt around DataForSEO because SerpAPI's free plan has been exhausted since ~2026-07-20, but with no credentials present it falls back onto the dead provider. Same defect class as the egress-blocked Perplexity channel below.",
+      "owner": "Ryan",
+      "opened": "2026-12-15"
+    },
+    {
+      "priority": "high",
+      "action": "Reconcile the review count drift. data/google-reviews.json last logged count 36 at 2026-09-10T17:40:43Z, but reviews.json carries review_count 51 with that same updated_at, and index.html / pages/about.html render from that aggregate. The +15 was applied outside scripts/update-google-reviews.py and has no audit entry, so the number currently published to customers is unverified against Google. Confirm the true live count once egress is restored, then let the script rewrite all surfaces so the audit log and the site agree again.",
+      "owner": "Ryan",
+      "opened": "2026-12-15"
+    },
+    {
+      "priority": "high",
+      "action": "Fix the stored frame-roofing-google-reviews prompt on two counts. (1) Its git add list omits reviews.json and data/reviews-full.json, which the script also writes — every prior audit entry lists four changed files, so as written the next successful run commits updated HTML while leaving the homepage carousel feed and the language-audit feed uncommitted. (2) The SerpAPI key is embedded in the prompt in plaintext and is therefore echoed into every transcript the routine produces; move it to an environment secret and rotate it.",
+      "owner": "Ryan",
+      "opened": "2026-12-15"
+    },
     {
       "priority": "high",
       "action": "Fix the stored scheduled-task prompt's domain match. It still instructs a check for frameroofingutah.com, which has 301'd to www.framerestorationutah.com since the 2026-06-17 canonical migration (0ef10e6). BOTH of today's citations landed on the canonical host and would score as misses under a literal reading. Same defect class as the stale TARGET_DOMAIN that produced a false 0/5 before 331dc22 fixed it in the scripts — fixed in code, still live in this prompt.",

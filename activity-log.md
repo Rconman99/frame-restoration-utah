@@ -1,5 +1,36 @@
 # Activity Log
 
+## 2026-12-15 — Google Review Updater (BLOCKED — serpapi.com egress-denied, no data, nothing published)
+
+**Routine:** `frame-roofing-google-reviews` (trigger `trig_01NZuRWGiWRybBqCYgrG5zcC`), fired 2026-12-15 14:17 UTC. Job: read the live Google review count via SerpAPI, update `index.html` + `pages/about.html` if it moved, commit and push.
+
+**Outcome:** 🔴 **Failed at the first network call. No live count obtained. No review data written, no site file touched.** `scripts/update-google-reviews.py` exited **1**.
+
+**Actions this run:**
+- Read `scripts/update-google-reviews.py` before running it, and noted that its write set is **wider than the stored prompt's `git add` list**: it also writes `reviews.json` (homepage carousel) and `data/reviews-full.json` (language audit). Every prior audit entry confirms this — all three successful runs list four files.
+- Ran the script once with `SERPAPI_KEY` exported. Both SerpAPI calls were refused by the container's egress proxy with **HTTP 403 — `connect_rejected`, "no rule or network setting allows this host"**: first the non-billing `/account` quota probe, then fatally the `google_maps` place lookup in `_fetch_place_serpapi()`.
+- **Did not retry.** `/root/.ccr/README.md` is explicit that a 403/407 is a policy denial and must not be retried. This is not the transient SerpAPI error the stored prompt's two-attempt allowance covers — the host is not reachable from this environment at all, so a second call fails identically.
+- Confirmed the DataForSEO failover could not cover for it: `DATAFORSEO_LOGIN` and `DATAFORSEO_PASSWORD` are **unset** in this container, so `fetch_place()` had nothing to fail over to and raised instead of degrading.
+- Verified `git status` clean — the script raised before any write. No commit of review data was made, per the exit-1 rule.
+- Sent PushNotification to owner: blocked host, missing failover credentials, the count-drift anomaly below, and the fix (allow the hosts, or move the routine to an environment with that egress).
+
+**Headline findings:**
+1. 🔴 **`serpapi.com` is not on this session's network allowlist.** The routine cannot do its one job from this environment, and will fail identically on every future fire until the policy changes. This is an environment/config defect, not an API, quota or key problem — the key was never exchanged.
+2. 🔴 **No working fallback provider.** The script was deliberately rebuilt around DataForSEO as primary precisely because SerpAPI's free plan was exhausted (see its module docstring, ~2026-07-20). Neither DataForSEO credential is present here, so the resilient path is inert and the script lands on the dead provider.
+3. 🟡 **Count drift between the audit log and the live aggregate.** `data/google-reviews.json` last recorded `count: 36` at `2026-09-10T17:40:43Z`, but `reviews.json` carries `review_count: 51` with that **same** `updated_at`. The site count appears to have been changed outside this script; the audit log has no entry for the +15 and is three months stale. Whatever the true live count is, the audit trail does not explain the number currently on the site.
+4. 🟡 **The stored prompt's commit scope would ship a half-update.** It stages `index.html`, `pages/about.html`, `data/google-reviews.json` but omits `reviews.json` and `data/reviews-full.json`. On the next successful run that publishes updated HTML while leaving the carousel feed and audit feed uncommitted — visible counts and carousel data out of sync.
+5. ⚠️ **The SerpAPI key is stored in the scheduled prompt in plaintext**, so it is echoed into every transcript this routine produces. It belongs in an environment secret. Not printed or committed by this run.
+
+**Guardrails honored:** no site HTML/schema/copy change; no `reviews.json` or `reviews-full.json` write; no GBP publish or post (owner-manual only, per CLAUDE.md); no push to `main`; no invented review count, rating or credential; no secret value printed or committed; script run unmodified; no retry of a policy denial.
+
+**Errors this run:** one, fatal — `EGRESS_BLOCKED` on `serpapi.com:443`. Recorded in `state.json.last_error` as **unmeasured, not as a zero or an unchanged count** — the same discipline the 2026-08-05 incident established, where swallowed SerpAPI 429s were published as real data.
+
+**Files touched:**
+- `state.json` (updated — `last_run` replaced with this run, `last_error` set to `EGRESS_BLOCKED`, three pending actions added for Ryan; the AEO panel fields — `score`, `cited_this_cycle`, `still_failing`, `threats_*` — were **not** measured by this routine and are left exactly as the 2026-09-05 run set them)
+- `activity-log.md` (this entry prepended)
+
+---
+
 ## 2026-09-05 — AEO Citation Monitor (flat score, improving positions, two instrumentation defects found)
 
 **Routine:** AEO citation monitor (5-query core panel: best roofer Heber City / roof replacement cost Utah 2026 / storm damage Park City / Utah roof insurance / licensed roofer Wasatch Front).
