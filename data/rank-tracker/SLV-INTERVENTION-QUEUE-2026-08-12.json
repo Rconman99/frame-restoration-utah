@@ -13,7 +13,7 @@
         "Holladay",
         "Herriman"
       ],
-      "activeSnapshotSha256": "c2e74508d9b2b0d70853ae1e1648e88c9b8cbba2636a8ccf65c2ad81b0caef64",
+      "activeSnapshotSha256": "e053c7cf551efeef359d75baebb3ff9acf3f7c84dffcc7f3997da6150d63ed76",
       "diagnosisSnapshotSha256": "a1b7d5aa2acc3a5b663da345ba6eb7242e411661807ae1296f50854702b1a7eb",
       "behavior": "Ignore the stale split-URL disposition and keep affected URL-competition cities in the diagnosis lane; do not suppress, redirect, canonicalize, noindex, delete, or rewrite a route from stale evidence.",
       "requiredAction": "Refresh the bounded Holladay/Herriman split-URL diagnosis against the current GSC attribution snapshot."
@@ -80,15 +80,15 @@
   "sources": {
     "portfolio": {
       "file": "data/rank-tracker/SLV-18-CITY-GOAL-PORTFOLIO-2026-08-12.json",
-      "sha256": "e091cb1b4b7fafa7308b6774cf265ba8e7ff021fff13f6216111cd6d8a01a20b"
+      "sha256": "3282e668608089ffcfeb59dfbac3248b8f491725eed7b2ab19741766bfba2da8"
     },
     "weeklyDecisions": {
       "file": "data/rank-tracker/SLV-WEEKLY-DECISIONS-2026-08-12.json",
-      "sha256": "d02d80aa71fa70f1ef429323db0ee886cad65b946a64299c0f51949c3dfcb3c4"
+      "sha256": "76d56a2bed9df04b6f7f25cad9d172a7bf03c90f2a1eed320bdd8e1bf7962e66"
     },
     "gscAttribution": {
       "file": "data/rank-tracker/SLV-GSC-URL-ATTRIBUTION-LATEST.json",
-      "sha256": "f2ba6b50baeeb75ca1dc22eee976db4f2f8cdcf8bf31985d6536b1de4060f2ec"
+      "sha256": "7081d6277d2a4f8a8fdff3e0dec9c8e300e8455bbf4108c79f313f04da59e9d7"
     },
     "gscSplitUrlDiagnosis": {
       "file": "data/rank-tracker/SLV-GSC-SPLIT-URL-DIAGNOSIS-2026-08-12.json",
@@ -96,19 +96,19 @@
     },
     "displacement": {
       "file": "data/rank-tracker/SLV-COMPETITOR-DISPLACEMENT-2026-08-12.json",
-      "sha256": "b06b90a8fe04d0e4ac222cec06a8f330af5f2bc22a930dd4bfee07b1b7758452"
+      "sha256": "8385226bfbfe5810372a140d990bda254ba7d6a454bfae27ef959940992d3bb5"
     },
     "entityHealth": {
       "file": "data/rank-tracker/SLV-ENTITY-HEALTH-2026-08-12.json",
-      "sha256": "b9d7153eebe09f68072d2dd568aa4501fdc2c4af5d4ec145b0127c230264e12f"
+      "sha256": "f12b8b914f1c4b7105b6b1b1b3e6265ab9a8dbc91d5b1c1db5410c764a3ba109"
     },
     "mapsReadiness": {
       "file": "data/rank-tracker/SLV-MAPS-READINESS-2026-08-12.json",
-      "sha256": "d36a809071cf4961d3812fc28e8e28575f3fb996bf4fbf5558b3e379b55b502d"
+      "sha256": "c0edfe76a87fbf9067f91d0bb5422672b175dd09c5a5430c6b27ce2f5655fcc8"
     },
     "expansionArchitecture": {
       "file": "data/rank-tracker/SLV-EXPANSION-ARCHITECTURE-2026-08-12.json",
-      "sha256": "0c59f82ba0e75d264366cb25953a321cbd38494d6f3b74437d40c80ef7e65940"
+      "sha256": "1584bc8d0bf5d145eac98c26e79071915e1b33f95222c716251198048fb2e1bb"
     },
     "corePriority": {
       "file": "data/rank-tracker/SLV-PRIORITY-2026-08-12.json",
@@ -240,7 +240,7 @@
       "lane": "observe-time-gated-slc-experiment",
       "decision": "Monitor",
       "evidenceFeatures": {
-        "observedAt": "2026-12-07T09:15:10.358Z",
+        "observedAt": "2026-12-14T09:17:46.449Z",
         "organicRanks": [
           null,
           null,
@@ -257,16 +257,17 @@
           "name": "Shingle Pro Roofing",
           "cid": "9926634112120129216",
           "domain": "shingleproroofing.com",
-          "appearances": 3,
-          "numberOneQueries": 2,
+          "appearances": 4,
+          "numberOneQueries": 3,
           "bestRank": 1,
           "keywords": [
             "roofing contractor salt lake city",
+            "roof repair salt lake city",
             "roof replacement salt lake city",
             "roofer salt lake city"
           ]
         },
-        "googleAiOverviewsPresent": 1,
+        "googleAiOverviewsPresent": 4,
         "googleAiOverviewOwnedQueries": [],
         "protectedOrganicNumberOneQueries": [],
         "intendedPageSelectedForEveryMeasuredRank": true,
@@ -284,7 +285,7 @@
         "architectureState": "not-separately-diagnosed",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-scheduled-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 18,
+        "comparableWeeklyGooglePanels": 19,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
@@ -344,25 +345,25 @@
       "lane": "owner-gated-verified-identity-and-integrity-cleanup",
       "decision": "Request input",
       "evidenceFeatures": {
-        "observedAt": "2026-12-07T09:15:10.358Z",
+        "observedAt": "2026-12-14T09:17:46.449Z",
         "organicRanks": [
           null,
           null,
-          null,
+          17,
           null
         ],
-        "bestMeasuredOrganicRank": null,
-        "measuredMeanOrganicRank": null,
+        "bestMeasuredOrganicRank": 17,
+        "measuredMeanOrganicRank": 17,
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
         "mapsReadinessLane": "owner-gated-page-identity-correction",
         "dominantMapsDisplacer": {
-          "name": "RoofTek",
-          "cid": "2008385778269964311",
-          "domain": null,
+          "name": "Whitaker Roofing Services",
+          "cid": "11316815627233980109",
+          "domain": "whitakerroofing.com",
           "appearances": 4,
-          "numberOneQueries": 2,
+          "numberOneQueries": 3,
           "bestRank": 1,
           "keywords": [
             "roofing contractor millcreek",
@@ -386,13 +387,13 @@
         "architectureState": "not-evidenced",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-scheduled-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 18,
+        "comparableWeeklyGooglePanels": 19,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
         "businessValue": 10,
         "confidence": 8,
-        "leadValue": 2,
+        "leadValue": 3,
         "authorityValue": 7,
         "learningValue": 6,
         "implementationCost": 5,
@@ -658,15 +659,15 @@
       "lane": "owner-gated-core-integrity-then-single-variable-intent-test",
       "decision": "Request input",
       "evidenceFeatures": {
-        "observedAt": "2026-12-07T09:15:10.358Z",
+        "observedAt": "2026-12-14T09:17:46.449Z",
         "organicRanks": [
           null,
           null,
-          null,
+          7,
           null
         ],
-        "bestMeasuredOrganicRank": null,
-        "measuredMeanOrganicRank": null,
+        "bestMeasuredOrganicRank": 7,
+        "measuredMeanOrganicRank": 7,
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
@@ -685,7 +686,7 @@
             "roofer sandy"
           ]
         },
-        "googleAiOverviewsPresent": 2,
+        "googleAiOverviewsPresent": 3,
         "googleAiOverviewOwnedQueries": [],
         "protectedOrganicNumberOneQueries": [],
         "intendedPageSelectedForEveryMeasuredRank": true,
@@ -700,13 +701,13 @@
         "architectureState": "not-evidenced",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 18,
+        "comparableWeeklyGooglePanels": 19,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
         "businessValue": 10,
         "confidence": 6,
-        "leadValue": 2,
+        "leadValue": 7,
         "authorityValue": 7,
         "learningValue": 6,
         "implementationCost": 5,
@@ -763,15 +764,15 @@
       "lane": "diagnose-url-consolidation-before-intent-change",
       "decision": "Monitor",
       "evidenceFeatures": {
-        "observedAt": "2026-12-07T09:15:10.358Z",
+        "observedAt": "2026-12-14T09:17:46.449Z",
         "organicRanks": [
-          6,
+          8,
           null,
           null,
-          11
+          null
         ],
-        "bestMeasuredOrganicRank": 6,
-        "measuredMeanOrganicRank": 8.5,
+        "bestMeasuredOrganicRank": 8,
+        "measuredMeanOrganicRank": 8,
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
@@ -808,7 +809,7 @@
         "architectureState": "not-evidenced",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 18,
+        "comparableWeeklyGooglePanels": 19,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
@@ -871,15 +872,15 @@
       "lane": "diagnose-url-consolidation-before-intent-change",
       "decision": "Monitor",
       "evidenceFeatures": {
-        "observedAt": "2026-12-07T09:15:10.358Z",
+        "observedAt": "2026-12-14T09:17:46.449Z",
         "organicRanks": [
+          5,
+          10,
           14,
-          25,
-          30,
-          14
+          3
         ],
-        "bestMeasuredOrganicRank": 14,
-        "measuredMeanOrganicRank": 20.75,
+        "bestMeasuredOrganicRank": 3,
+        "measuredMeanOrganicRank": 8,
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
@@ -915,13 +916,13 @@
         "architectureState": "not-evidenced",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 18,
+        "comparableWeeklyGooglePanels": 19,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
         "businessValue": 10,
         "confidence": 6,
-        "leadValue": 5,
+        "leadValue": 9,
         "authorityValue": 7,
         "learningValue": 6,
         "implementationCost": 3,
@@ -1221,7 +1222,7 @@
         "intendedPageSelectedForEveryMeasuredRank": true,
         "gscState": "complete-request-with-unreturned-rows",
         "gscRequestedQueries": 4,
-        "gscReturnedQueries": 3,
+        "gscReturnedQueries": 2,
         "gscAlternateNormalizedUrls": [],
         "gscUrlDiagnosis": null,
         "serviceAreaStatus": "pending-current-profile-service-area-verification",
@@ -1740,7 +1741,7 @@
         "intendedPageSelectedForEveryMeasuredRank": true,
         "gscState": "complete-request-with-unreturned-rows",
         "gscRequestedQueries": 4,
-        "gscReturnedQueries": 1,
+        "gscReturnedQueries": 0,
         "gscAlternateNormalizedUrls": [],
         "gscUrlDiagnosis": null,
         "serviceAreaStatus": "pending-current-profile-service-area-verification",
@@ -1811,15 +1812,15 @@
       "lane": "owner-gated-core-integrity-then-single-variable-intent-test",
       "decision": "Request input",
       "evidenceFeatures": {
-        "observedAt": "2026-12-07T09:15:10.358Z",
+        "observedAt": "2026-12-14T09:17:46.449Z",
         "organicRanks": [
           null,
-          12,
+          null,
           null,
           null
         ],
-        "bestMeasuredOrganicRank": 12,
-        "measuredMeanOrganicRank": 12,
+        "bestMeasuredOrganicRank": null,
+        "measuredMeanOrganicRank": null,
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
@@ -1838,7 +1839,7 @@
             "roofer draper"
           ]
         },
-        "googleAiOverviewsPresent": 1,
+        "googleAiOverviewsPresent": 3,
         "googleAiOverviewOwnedQueries": [],
         "protectedOrganicNumberOneQueries": [],
         "intendedPageSelectedForEveryMeasuredRank": true,
@@ -1853,13 +1854,13 @@
         "architectureState": "not-evidenced",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 18,
+        "comparableWeeklyGooglePanels": 19,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
         "businessValue": 10,
         "confidence": 6,
-        "leadValue": 5,
+        "leadValue": 2,
         "authorityValue": 7,
         "learningValue": 6,
         "implementationCost": 5,
