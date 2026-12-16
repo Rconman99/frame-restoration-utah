@@ -1,41 +1,41 @@
-# Draper Google rank tracker — 2026-12-07
+# Draper Google rank tracker — 2026-12-14
 
 - Panel: `utah-draper-google-v1`
 - Provider: DataForSEO task-queue
 - Location: Draper,Utah,United States
 - Device/depth: mobile / top 30
-- Observed: 2026-12-07T09:15:10.358Z
+- Observed: 2026-12-14T09:17:46.449Z
 - Estimated panel cost: $0.0192
 
 | Query | Organic | Exact-CID map pack | AI Overview | Frame cited in AI Overview |
 |---|---:|---:|---:|---:|
-| roofing contractor draper | Not found in top 30 | Not found in top 30 | No | No |
-| roof repair draper | #12 | Not found in top 30 | Yes | No |
-| roof replacement draper | Not found in top 30 | Not found in top 30 | No | No |
+| roofing contractor draper | Not found in top 30 | Not found in top 30 | Yes | No |
+| roof repair draper | Not found in top 30 | Not found in top 30 | Yes | No |
+| roof replacement draper | Not found in top 30 | Not found in top 30 | Yes | No |
 | roofer draper | Not found in top 30 | Not found in top 30 | No | No |
 
 ## Displacement targets
 
 ### roofing contractor draper
-- Organic top 3: #1 yelp.com; #2 shingleproroofing.com; #3 roofingforce.com.
+- Organic top 3: #1 todayshomeowner.com; #2 cbuxtonexteriors.com; #3 directorii.com.
 - Map-pack top 3: #1 Pride Roofing & Contracting, LLC [CID 15206834657984643450]; #2 Rocky Mountain Roofing UT, LLC [CID 11642763325802433097]; #3 Patriot Roofing & Construction [CID 103033090419837437].
 - Paid local placements (excluded from Maps rank): none.
-- AI Overview sources: no AI Overview.
+- AI Overview sources: google.com; google.com.
 
 ### roof repair draper
-- Organic top 3: #1 roofing-pros-nation.vercel.app; #2 southvalleylocal.com; #3 roofingas.com.
+- Organic top 3: #1 modernize.com; #2 utahroofing.com; #3 bbb.org.
 - Map-pack top 3: #1 Pride Roofing & Contracting, LLC [CID 15206834657984643450]; #2 Rocky Mountain Roofing UT, LLC [CID 11642763325802433097]; #3 Patriot Roofing & Construction [CID 103033090419837437].
 - Paid local placements (excluded from Maps rank): none.
-- AI Overview sources: google.com; google.com; google.com; google.com; google.com; google.com; google.com; google.com; google.com; google.com.
+- AI Overview sources: google.com; google.com.
 
 ### roof replacement draper
-- Organic top 3: #1 bbb.org; #2 modernize.com; #3 utahroofing.com.
+- Organic top 3: #1 modernize.com; #2 todayshomeowner.com; #3 signatureroofingut.com.
 - Map-pack top 3: #1 Pride Roofing & Contracting, LLC [CID 15206834657984643450]; #2 Rocky Mountain Roofing UT, LLC [CID 11642763325802433097]; #3 Patriot Roofing & Construction [CID 103033090419837437].
 - Paid local placements (excluded from Maps rank): none.
-- AI Overview sources: no AI Overview.
+- AI Overview sources: modernize.com; google.com; google.com.
 
 ### roofer draper
-- Organic top 3: #1 utahroofing.com; #2 todayshomeowner.com; #3 signatureroofingut.com.
+- Organic top 3: #1 draperroofers.com; #2 draperroofers.com; #3 draperroofers.com.
 - Map-pack top 3: #1 Pride Roofing & Contracting, LLC [CID 15206834657984643450]; #2 Rocky Mountain Roofing UT, LLC [CID 11642763325802433097]; #3 Patriot Roofing & Construction [CID 103033090419837437].
 - Paid local placements (excluded from Maps rank): none.
 - AI Overview sources: no AI Overview.
