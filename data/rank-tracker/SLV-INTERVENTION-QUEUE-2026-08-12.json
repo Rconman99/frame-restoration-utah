@@ -13,7 +13,7 @@
         "Holladay",
         "Herriman"
       ],
-      "activeSnapshotSha256": "4b734313367bb73e48c85331313faf9ac1a6683be6da715f76a0a13241267359",
+      "activeSnapshotSha256": "0f47d95fce76eda8c8a5776cde783bf59f170eae7af00edcb74edbc008e2c258",
       "diagnosisSnapshotSha256": "a1b7d5aa2acc3a5b663da345ba6eb7242e411661807ae1296f50854702b1a7eb",
       "behavior": "Ignore the stale split-URL disposition and keep affected URL-competition cities in the diagnosis lane; do not suppress, redirect, canonicalize, noindex, delete, or rewrite a route from stale evidence.",
       "requiredAction": "Refresh the bounded Holladay/Herriman split-URL diagnosis against the current GSC attribution snapshot."
@@ -88,7 +88,7 @@
     },
     "gscAttribution": {
       "file": "data/rank-tracker/SLV-GSC-URL-ATTRIBUTION-LATEST.json",
-      "sha256": "deac88810ef07edac64dd6e672406b9226ce2e5ff628b93a93d13e358b00ba1e"
+      "sha256": "4e807fe7e75583a0b9c48b958363ec533c1bc971edf34b4478b83a720d6b770d"
     },
     "gscSplitUrlDiagnosis": {
       "file": "data/rank-tracker/SLV-GSC-SPLIT-URL-DIAGNOSIS-2026-08-12.json",
@@ -100,15 +100,15 @@
     },
     "entityHealth": {
       "file": "data/rank-tracker/SLV-ENTITY-HEALTH-2026-08-12.json",
-      "sha256": "f12b8b914f1c4b7105b6b1b1b3e6265ab9a8dbc91d5b1c1db5410c764a3ba109"
+      "sha256": "5565d5924f7f120b209f11465f3a718f944e4961b47cadfc095bb8166b9879b3"
     },
     "mapsReadiness": {
       "file": "data/rank-tracker/SLV-MAPS-READINESS-2026-08-12.json",
-      "sha256": "c0edfe76a87fbf9067f91d0bb5422672b175dd09c5a5430c6b27ce2f5655fcc8"
+      "sha256": "d705c7418a9d10edc565c3e1f2a3b045f1389f4685d05e084ef69fbddbdf12f3"
     },
     "expansionArchitecture": {
       "file": "data/rank-tracker/SLV-EXPANSION-ARCHITECTURE-2026-08-12.json",
-      "sha256": "a62bf1132cedf62c46f7cf202628df6c2fb14fef9f6f838c10073e24b6e0e6da"
+      "sha256": "9fb5dfc3ba501446dd5d104f5e496ccda83fb292c2440b105953e1c210c58014"
     },
     "corePriority": {
       "file": "data/rank-tracker/SLV-PRIORITY-2026-08-12.json",
@@ -1222,7 +1222,7 @@
         "intendedPageSelectedForEveryMeasuredRank": true,
         "gscState": "complete-request-with-unreturned-rows",
         "gscRequestedQueries": 4,
-        "gscReturnedQueries": 3,
+        "gscReturnedQueries": 2,
         "gscAlternateNormalizedUrls": [],
         "gscUrlDiagnosis": null,
         "serviceAreaStatus": "pending-current-profile-service-area-verification",
