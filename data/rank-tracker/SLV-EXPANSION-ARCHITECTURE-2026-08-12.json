@@ -12,7 +12,7 @@
     },
     "priority": {
       "file": "data/rank-tracker/SLV-EXPANSION-PRIORITY-2026-08-12.json",
-      "sha256": "4cecefadecc030a083ad8f7d8aa172880751828dc92b333df9865068313fe9df"
+      "sha256": "ead769a0648e3a71915ef15b3bb0becaf95ac40f061d6e4a21ff27375534a501"
     },
     "integrity": {
       "file": "data/authority/SLV-EXPANSION-INTEGRITY-AUDIT-2026-08-12.json",
@@ -30,8 +30,8 @@
   "summary": {
     "cities": 12,
     "fixedQueries": 48,
-    "routesPinned": 26,
-    "relatedRoutesProtected": 14,
+    "routesPinned": 28,
+    "relatedRoutesProtected": 16,
     "targetedGscQueriesRequested": 48,
     "targetedGscRowsReturned": 12,
     "citiesWithCurrentCannibalizationEvidenced": 0,
@@ -40,7 +40,7 @@
   "globalDecision": [
     "All 48 expansion queries have a fixed mobile baseline; the intended main city page is selected for every measured Frame organic result.",
     "The latest measured GSC snapshot requested all 72 fixed queries; unreturned rows remain withheld or absent row evidence, not zero demand.",
-    "Preserve all 12 city hubs and all 14 related city-service/editorial routes; no current evidence supports redirects, canonical changes, noindex, deletion, or bulk service-page generation.",
+    "Preserve all 12 city hubs and all 16 related city-service/editorial routes; no current evidence supports redirects, canonical changes, noindex, deletion, or bulk service-page generation.",
     "Keep refreshing exact-query attribution in the daily SEO loop; diagnose any normalized alternate URL against routing and timing before a ranking-intent experiment.",
     "Integrity cleanup is a separate owner-approved variable and must precede any title/H1/architecture experiment."
   ],
@@ -262,7 +262,7 @@
       "architecture": {
         "currentCommercialCannibalization": "not-evidenced-all-four-fixed-serps-select-main",
         "confidence": "moderate-exact-query-request-complete",
-        "routeCount": 4,
+        "routeCount": 5,
         "routes": [
           {
             "file": "locations/murray.html",
@@ -282,6 +282,17 @@
               "position": 20.4
             },
             "decision": "Preserve as the intended commercial city hub selected by every fixed query with a measured organic rank."
+          },
+          {
+            "file": "blog/murray/reroof-permit-murray.html",
+            "sha256": "8ea1e32665367771fb3b528b24101eb6071bd4484394365f66774cd7f9fa545b",
+            "title": "Reroof Permit Murray, Utah 2026: The Homeowner Checklist for the Re-Roof Form, 2021 IRC and eProcess 360 | Frame Restoration Utah",
+            "h1": "Reroof Permit Murray, Utah 2026: The Homeowner Checklist for the Re-Roof Form, 2021 IRC and eProcess 360",
+            "canonical": "https://www.framerestorationutah.com/blog/murray/reroof-permit-murray",
+            "inboundInternalLinks": 1,
+            "role": "city-editorial-guide",
+            "aggregateGsc": null,
+            "decision": "Protect this route until exact query-to-URL evidence supports a bounded architecture change."
           },
           {
             "file": "blog/murray/signs-you-need-new-roof.html",
@@ -901,7 +912,7 @@
       "architecture": {
         "currentCommercialCannibalization": "not-evidenced-all-four-fixed-serps-select-main",
         "confidence": "moderate-exact-query-request-complete",
-        "routeCount": 2,
+        "routeCount": 3,
         "routes": [
           {
             "file": "locations/herriman.html",
@@ -939,6 +950,17 @@
               "impressions": 1,
               "position": 6
             },
+            "decision": "Protect this route until exact query-to-URL evidence supports a bounded architecture change."
+          },
+          {
+            "file": "blog/herriman/reroof-permit-herriman.html",
+            "sha256": "ae4db8a6406e5b24be6ebaee8897430975dd3d9178cbf9f960afa02575b04d27",
+            "title": "Reroof Permit Herriman Utah 2026: When You Need One and Who Pulls It | Frame Restoration Utah",
+            "h1": "Reroof Permit Herriman Utah 2026: When You Need One and Who Pulls It",
+            "canonical": "https://www.framerestorationutah.com/blog/herriman/reroof-permit-herriman",
+            "inboundInternalLinks": 1,
+            "role": "city-editorial-guide",
+            "aggregateGsc": null,
             "decision": "Protect this route until exact query-to-URL evidence supports a bounded architecture change."
           }
         ],
