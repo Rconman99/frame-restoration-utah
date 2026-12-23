@@ -51,6 +51,7 @@ const LEAD_FIELD_BYTE_LIMITS: Record<string, number> = {
   utm_content: 1000,
   landing_page: 4000,
   referrer: 4000,
+  idea_id: 1000,
   [LEAD_HONEYPOT_FIELD]: 1000,
 };
 
@@ -87,6 +88,9 @@ function validatePayload(
   for (const [key, fieldValue] of entries) {
     const maxBytes = LEAD_FIELD_BYTE_LIMITS[key];
     if (!maxBytes) return requestError("unknown_lead_field", 400, nativeForm);
+    // idea_id is attribution, never a reason to reject the lead. Invalid,
+    // oversized, or non-string values are accepted here and stored as NULL.
+    if (key === "idea_id") continue;
     if (
       key === "sms_consent" &&
       (typeof fieldValue === "boolean" || fieldValue === 0 || fieldValue === 1)
