@@ -15,6 +15,10 @@ picker feeds the drafter real, sourced material instead:
    quotes, and forbids any local claim that is not in those quotes.
 3. Otherwise nothing: no brief is written and the run skips drafting.
 
+Every run also reports how many sourced topics are still free after this
+pick (--status-out), so the workflow can warn the owner before the queue runs
+dry. On 2026-12-24 it ran dry with no warning and the Thursday draft was lost.
+
 Usage:
   python3 scripts/blog-target-prioritizer.py --json --top 10 > /tmp/target.json
   gh pr list --state open --json title,body,headRefName > /tmp/open-prs.json
@@ -164,12 +168,22 @@ def pick(rows: list, queue: list, pr_text: str, ab, root: pathlib.Path = ROOT):
     return None, notes
 
 
+def topics_left(queue: list, pr_text: str, picked_slug: str = "", root: pathlib.Path = ROOT) -> int:
+    """Valid queue topics a later run could still draft, not counting this run's pick."""
+    return sum(1 for i in queue
+               if not item_issues(i)
+               and i["slug"] != picked_slug
+               and not is_published(i["city_slug"], i["slug"], root)
+               and i["slug"] not in pr_text)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--prioritizer", required=True)
     ap.add_argument("--open-prs")
     ap.add_argument("--queue", default=str(QUEUE_PATH))
     ap.add_argument("--out", required=True)
+    ap.add_argument("--status-out", help="write {picked, topics_left} JSON for the low-topics warning")
     args = ap.parse_args()
 
     try:
@@ -177,9 +191,16 @@ def main() -> None:
     except (OSError, json.JSONDecodeError):
         rows = []
     ab = _autobrief()
-    brief, notes = pick(rows, load_queue(pathlib.Path(args.queue)), open_pr_text(args.open_prs), ab)
+    queue = load_queue(pathlib.Path(args.queue))
+    pr_text = open_pr_text(args.open_prs)
+    brief, notes = pick(rows, queue, pr_text, ab)
     for n in notes:
         print(n)
+    left = topics_left(queue, pr_text, (brief or {}).get("slug", ""))
+    print(f"sourced topics left after this run: {left}")
+    if args.status_out:
+        pathlib.Path(args.status_out).write_text(
+            json.dumps({"picked": (brief or {}).get("slug", ""), "topics_left": left}) + "\n")
     if not brief:
         print("blog-editorial-pick: no NWS alert target and no free sourced topic; nothing to draft")
         return

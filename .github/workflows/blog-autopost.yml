@@ -66,8 +66,29 @@ jobs:
             --exclude-recent-city-days 21 > /tmp/target.json || echo '{"top":[]}' > /tmp/target.json
           rm -f /tmp/brief.json
           python3 scripts/blog-editorial-pick.py --prioritizer /tmp/target.json \
-            --open-prs /tmp/open-prs.json --out /tmp/brief.json
+            --open-prs /tmp/open-prs.json --out /tmp/brief.json --status-out /tmp/pick-status.json
+          echo "topics_left=$(jq -r .topics_left /tmp/pick-status.json)" >> "$GITHUB_OUTPUT"
           if [ -s /tmp/brief.json ]; then echo "count=1" >> "$GITHUB_OUTPUT"; else echo "count=0" >> "$GITHUB_OUTPUT"; fi
+
+      # Two topics is one week of posts. Warn then, while there is still time to
+      # add more, instead of finding out from a failed run. One issue stays open
+      # until someone refills the queue and closes it, so this never repeats.
+      - name: Warn the owner when sourced topics are running low
+        if: ${{ fromJSON(steps.target.outputs.topics_left) <= 2 }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+          LEFT: ${{ steps.target.outputs.topics_left }}
+        run: |
+          echo "::warning title=Utah blog topics running low::${LEFT} sourced topics left in data/blog-editorial-queue.json"
+          TITLE="Blog topics running low (Utah)"
+          BODY="${LEFT} sourced topics are left for the Utah blog, which drafts twice a week. Add more to data/blog-editorial-queue.json, each with quotes copied from the live source page, then close this issue."
+          N=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title $TITLE" \
+            --json number,title --jq "map(select(.title == \"$TITLE\")) | .[0].number // empty")
+          if [ -z "$N" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY" --assignee "$OWNER" \
+              || gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY"
+          fi
 
       - name: Install Claude Code CLI
         if: steps.target.outputs.count != '0'
