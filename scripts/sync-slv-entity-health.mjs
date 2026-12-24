@@ -5,6 +5,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { assertEditorialGapsOnlyShrink, editorialGapDecision } from "./lib/slv-editorial-gaps.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const write = process.argv.includes("--write");
@@ -208,7 +209,7 @@ const health = {
   decisions: [
     "Protect Magna and Kearns organic #1 footholds while cleanup remains gated.",
     "Measure the Salt Lake Valley CID review baseline after this fail-closed targeting safeguard lands and valid provider credentials are available.",
-    "Treat Kearns, Magna, Midvale, South Salt Lake, and Taylorsville as evidence-first editorial gaps; no unsupported local content.",
+    editorialGapDecision(editorialGaps),
     "Apple Maps is intentionally absent from the canonical Heber entity keystone: the only Apple entry was a share link that resolved to a private pin rather than a business listing, and it was removed 2026-12-01. Do not re-add one without a public Apple Business Connect listing URL.",
   ],
   cities,
@@ -229,8 +230,10 @@ assert.equal(reviewArchive.reviews.length, reviewArchive.aggregate.review_count)
 assert.equal(health.nap.phoneMismatchCount, 0);
 assert.equal(health.nap.regionMismatchCount, 0);
 assert.equal(health.editorial.pagesWithAtLeastOneInternalBlogLink, 18);
-assert.equal(health.editorial.citiesWithCitySpecificAssets, 13);
-assert.deepEqual(health.editorial.evidenceFirstGaps, ["Kearns", "Magna", "Midvale", "South Salt Lake", "Taylorsville"]);
+assertEditorialGapsOnlyShrink({
+  gaps: health.editorial.evidenceFirstGaps,
+  citiesWithAssets: health.editorial.citiesWithCitySpecificAssets,
+});
 assert.equal(health.identity.pageProfileCounts["salt-lake-valley-exact-cid"], 1);
 assert.equal(health.identity.pageProfileCounts["heber-keystone-cid"], 17);
 assert.equal(health.identity.heber.appleSharePinAbsentFromKeystone, true);

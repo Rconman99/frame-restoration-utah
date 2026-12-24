@@ -69,6 +69,20 @@ class PickTests(unittest.TestCase):
             brief, _ = pick_mod.pick([], [], "", AB, pathlib.Path(d))
         self.assertIsNone(brief)
 
+    def test_topics_left_ignores_published_waiting_invalid_and_picked(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            (root / "blog" / "draper").mkdir(parents=True)
+            (root / "blog" / "draper" / "first.html").write_text("x")
+            bad = item("bad-topic")
+            bad["editorial"]["local_evidence"] = []
+            q = [item("first"), item("second"), item("third"), item("fourth"), bad]
+            pr = "Approve to publish: second"
+            brief, _ = pick_mod.pick([], q, pr, AB, root)
+            self.assertEqual(brief["slug"], "third")
+            self.assertEqual(pick_mod.topics_left(q, pr, brief["slug"], root), 1)
+            self.assertEqual(pick_mod.topics_left(q[:2], pr, "", root), 0)
+
     def test_statewide_item_gets_statewide_scope(self):
         with tempfile.TemporaryDirectory() as d:
             brief, _ = pick_mod.pick([], [item("statewide-topic", "utah")], "", AB, pathlib.Path(d))

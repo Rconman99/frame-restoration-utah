@@ -631,6 +631,10 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertIn("steps.quarantine.outcome == 'success'", autopost)
         self.assertIn("node scripts/close-to-page-one.mjs --print-queue", autopost)
         self.assertIn('tee "$GATE_LOG"', autopost)
+        # An empty topic queue fails the run; the owner hears about it a week earlier.
+        self.assertIn("--status-out /tmp/pick-status.json", autopost)
+        self.assertIn("fromJSON(steps.target.outputs.topics_left) <= 2", autopost)
+        self.assertIn('TITLE="Blog topics running low (Utah)"', autopost)
         self.assertNotIn("git push", autopost)
         self.assertNotIn("HEAD:main", autopost)
         self.assertNotIn("--push-ref main", autopost)
