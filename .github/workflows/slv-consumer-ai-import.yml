@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: slv-consumer-ai-import
@@ -75,3 +76,27 @@ jobs:
           TODAY=$(date -u +%F)
           git commit -m "chore(aeo): SLV consumer AI readings ${TODAY} [cloud]"
           git push
+
+      # With no new reading this job still passes, which hid a rejected provider
+      # key from August to December 2026. One issue stays open until someone
+      # fixes the source and closes it, so this never repeats.
+      - name: Warn the owner when AI readings stop arriving
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          OVERDUE=$(node scripts/check-slv-consumer-ai-freshness.mjs)
+          if [ -z "$OVERDUE" ]; then
+            echo "Every scheduled city has a recent AI reading."
+            exit 0
+          fi
+          echo "::warning title=AI readings are not arriving::${OVERDUE}"
+          TITLE="AI readings are not arriving (Utah)"
+          BODY="${OVERDUE}. The readings come from the weekly \"Frame Utah SLV consumer AI panel\" workflow in ${OWNER}/geo-aeo-tracker. Check there that the workflow is enabled and that its last run accepted the BRIGHT_DATA_KEY secret, then close this issue."
+          N=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title $TITLE" \
+            --json number,title --jq "map(select(.title == \"$TITLE\")) | .[0].number // empty")
+          if [ -z "$N" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY" --assignee "$OWNER" \
+              || gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY"
+          fi
