@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { validateOwnerEvidenceReceipt } from "./lib/slv-gbp-owner-evidence.mjs";
+import { effectiveOwnerEvidence, latestCoreGooglePanelObservedAt } from "./lib/slv-gbp-owner-evidence.mjs";
 import { isFrameWorkspaceIdentity } from "./lib/frame-workspace-identity.mjs";
 
 const repoRoot = process.cwd();
@@ -21,14 +21,18 @@ const integrityContract = JSON.parse(
 );
 const consumerAi = JSON.parse(fs.readFileSync(path.join(repoRoot, program.authoritativeSources.consumerAiLedger), "utf8"));
 const consumerAiByCity = new Map(consumerAi.cities.map((city) => [city.city, city]));
-const ownerEvidence = JSON.parse(fs.readFileSync(path.join(repoRoot, program.authoritativeSources.ownerViewGbpEvidence), "utf8"));
-validateOwnerEvidenceReceipt(ownerEvidence, {
-  expectedCities: [
-    ...program.cityTracks.map((track) => track.city),
-    "Bluffdale", "Herriman", "Kearns", "Magna", "Midvale", "Murray", "Riverton",
-    "South Jordan", "South Salt Lake", "Taylorsville", "West Jordan", "West Valley City",
-  ],
-});
+// Read the receipt the same way the sync does, so an aged-out receipt is expected as awaiting.
+const ownerEvidence = effectiveOwnerEvidence(
+  JSON.parse(fs.readFileSync(path.join(repoRoot, program.authoritativeSources.ownerViewGbpEvidence), "utf8")),
+  {
+    expectedCities: [
+      ...program.cityTracks.map((track) => track.city),
+      "Bluffdale", "Herriman", "Kearns", "Magna", "Midvale", "Murray", "Riverton",
+      "South Jordan", "South Salt Lake", "Taylorsville", "West Jordan", "West Valley City",
+    ],
+    asOf: latestCoreGooglePanelObservedAt(repoRoot, program.authoritativeSources.googlePanelRegistry),
+  },
+);
 
 assert.equal(program.schemaVersion, 1);
 assert.equal(program.status, "active-not-achieved");

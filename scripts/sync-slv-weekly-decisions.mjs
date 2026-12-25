@@ -66,7 +66,10 @@ function latestReportPerWeek(reports) {
 }
 
 function intendedPageSelected(result, goal) {
-  if (result.organicRank == null) return true;
+  // A null rankingUrl alongside a known rank means the provider returned an
+  // unresolved goto wrapper: the destination origin is known, its path is not.
+  // Unknown is not the same as "a different page was selected".
+  if (result.organicRank == null || result.rankingUrl == null) return true;
   const intendedPath = `/${goal.page.replace(/\.html$/, "")}`;
   try {
     return new URL(result.rankingUrl).pathname.replace(/\/$/, "") === intendedPath;

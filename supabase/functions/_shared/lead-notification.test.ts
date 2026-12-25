@@ -115,7 +115,7 @@ Deno.test("notification senders are Utah-scoped and fail closed without verified
     false,
   );
   const defaults = notificationSettings(() => undefined);
-  assertEquals(defaults.primaryEmail, "landon@framerestorations.com");
+  assertEquals(defaults.primaryEmail, "landon@framerestoration.com");
   assertEquals(defaults.backupEmail, "ryanconwell99@gmail.com");
 });
 

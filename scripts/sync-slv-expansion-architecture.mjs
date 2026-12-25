@@ -5,6 +5,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { resolveCityRouteInventory } from "./lib/slv-expansion-architecture.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const write = process.argv.includes("--write");
@@ -109,9 +110,16 @@ const cities = priority.cities.map((prioritized) => {
   const discoveredRoutes = allHtml.filter((file) =>
     file === mainFile || file.startsWith(`locations/${prioritized.slug}/`) || file.startsWith(`blog/${prioritized.slug}/`),
   );
-  const expectedRoutes = [mainFile, ...prioritized.protectedRelatedRoutes].sort();
-  assert.deepEqual(discoveredRoutes, expectedRoutes, `route inventory drift: ${prioritized.city}`);
-  const orderedRoutes = [mainFile, ...discoveredRoutes.filter((file) => file !== mainFile)];
+  // Baseline inventory stays fail-closed for removals and non-blog drift.
+  // Newly published city blog posts are additive and get pinned on the next write.
+  const pinnedRoutes = resolveCityRouteInventory({
+    city: prioritized.city,
+    slug: prioritized.slug,
+    mainFile,
+    protectedRelatedRoutes: prioritized.protectedRelatedRoutes,
+    discoveredRoutes,
+  });
+  const orderedRoutes = [mainFile, ...pinnedRoutes.filter((file) => file !== mainFile)];
   const routes = orderedRoutes.map((file) => {
     const signals = pageSignals(file);
     const aggregate = signals.canonical ? gscTopPages.get(signals.canonical.replace(/\/$/, "")) || null : null;
@@ -131,7 +139,10 @@ const cities = priority.cities.map((prioritized) => {
   const exactRows = gscRows.filter((row) => fixedQueries.includes(String(row.query).toLowerCase()));
   const measuredOrganic = report.results.filter((row) => row.organicRank !== null);
   const mainCanonical = routes.find((route) => route.file === mainFile).canonical;
-  assert.ok(measuredOrganic.every((row) => row.rankingUrl === mainCanonical), `fixed SERP selected another URL: ${prioritized.city}`);
+  // A rank recovered from an unresolved goto wrapper has no page path, so its
+  // URL is unknown rather than different; only known URLs can prove selection.
+  const selectedUrls = measuredOrganic.filter((row) => row.rankingUrl !== null);
+  assert.ok(selectedUrls.every((row) => row.rankingUrl === mainCanonical), `fixed SERP selected another URL: ${prioritized.city}`);
   const outsideDepth = report.results.filter((row) => row.organicRank === null).map((row) => row.keyword);
   const currentCannibalization = measuredOrganic.length === 4
     ? cityAttribution.state === "url-competition-requires-diagnosis"
@@ -223,7 +234,7 @@ const artifact = {
     gscAttribution.summary.requestedQueries === 72
       ? "The latest measured GSC snapshot requested all 72 fixed queries; unreturned rows remain withheld or absent row evidence, not zero demand."
       : `The latest measured GSC snapshot requested ${gscAttribution.summary.requestedQueries}/72 fixed queries; unrequested expansion query-to-URL attribution remains unmeasured.`,
-    "Preserve all 12 city hubs and all 14 related city-service/editorial routes; no current evidence supports redirects, canonical changes, noindex, deletion, or bulk service-page generation.",
+    `Preserve all 12 city hubs and all ${cities.reduce((sum, city) => sum + city.architecture.routeCount - 1, 0)} related city-service/editorial routes; no current evidence supports redirects, canonical changes, noindex, deletion, or bulk service-page generation.`,
     "Keep refreshing exact-query attribution in the daily SEO loop; diagnose any normalized alternate URL against routing and timing before a ranking-intent experiment.",
     "Integrity cleanup is a separate owner-approved variable and must precede any title/H1/architecture experiment."
   ],
@@ -232,8 +243,9 @@ const artifact = {
 
 assert.equal(artifact.summary.cities, 12);
 assert.equal(artifact.summary.fixedQueries, 48);
-assert.equal(artifact.summary.routesPinned, 26);
-assert.equal(artifact.summary.relatedRoutesProtected, 14);
+assert.equal(artifact.summary.routesPinned, artifact.summary.cities + artifact.summary.relatedRoutesProtected);
+assert.ok(artifact.summary.routesPinned >= 26, "expansion route inventory dropped below the 2026-08-12 baseline");
+assert.ok(artifact.summary.relatedRoutesProtected >= 14, "protected related routes dropped below the 2026-08-12 baseline");
 assert.equal(artifact.summary.citiesWithCurrentCannibalizationEvidenced, 0);
 assert.ok(artifact.cities.every((city) => city.panel.intendedMainSelectedForEveryMeasuredRank));
 assert.equal(artifact.summary.targetedGscQueriesRequested, artifact.cities.reduce((sum, city) => sum + city.targetedGsc.fixedQueriesRequested, 0));

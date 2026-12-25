@@ -3,12 +3,16 @@
  * Verify that every local static asset referenced by sitemap pages and shared
  * stylesheets exists and is included in the deployment. Original brand design
  * sources stay in Git but must not be part of the hosted output.
+ *
+ * Also enforces NO-IMAGE-LOCATION (added 2026-12-01): no tracked image may carry
+ * embedded location metadata. See the block near the bottom of this file.
  */
 
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import { execFileSync, spawnSync } from "node:child_process";
+import { scanImage, SUPPORTED_EXTENSIONS } from "./lib/image-location-metadata.mjs";
 
 const root = process.cwd();
 const productionHost = "www.framerestorationutah.com";
@@ -143,6 +147,56 @@ for (const [file, sources] of referencedAssets) {
   }
 }
 
+// --- NO-IMAGE-LOCATION: no tracked image may carry embedded location metadata ---
+// Vercel serves this repo as files, so every tracked image is a published image,
+// and the repo itself is public. A photo straight off a phone or drone carries the
+// camera's GPS fix in its Exif, which pinpoints the private address it was taken
+// at. Project and city photos shipped with that fix intact (removed 2026-12-01).
+//
+// This blocks the whole class: EXIF GPS, XMP place fields and IPTC place datasets,
+// across JPEG / PNG / WebP / AVIF / HEIF. It runs here rather than in its own
+// workflow because this file is already reached by TWO blocking compliance-gate
+// jobs — "Sitemap static asset integrity" (node scripts/audit-static-assets.mjs)
+// and "Public SEO surface drift" (npm run audit:public-seo → audit:static-assets)
+// — and compliance-gate already triggers on `images/**` and `scripts/**`.
+//
+// It scans every tracked image, not only the deployed ones: metadata in a
+// .vercelignore'd source file is still public in a public repo.
+//
+// Detector, limits and the stripper live in:
+//   scripts/lib/image-location-metadata.mjs
+//   scripts/audit-image-location-metadata.mjs   (same scan, standalone, --json)
+//   scripts/strip-image-location-metadata.mjs   (lossless removal)
+//
+// NEVER make this print a coordinate. Paths and counts only.
+const imageExtensions = new RegExp(`\\.(?:${SUPPORTED_EXTENSIONS.join("|")})$`, "iu");
+const trackedImages = (() => {
+  const ls = spawnSync("git", ["ls-files", "-z"], {
+    cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024,
+  });
+  if (ls.status !== 0) {
+    failures.push(`image location scan could not list tracked files: ${(ls.stderr || "").trim() || `git exit ${ls.status}`}`);
+    return [];
+  }
+  return ls.stdout.split("\0").filter((file) => file && imageExtensions.test(file)).sort();
+})();
+
+let imagesScanned = 0;
+for (const rel of trackedImages) {
+  let buffer;
+  try {
+    buffer = fs.readFileSync(path.join(root, rel));
+  } catch (error) {
+    failures.push(`image location scan could not read /${rel}: ${error.code || "read failed"}`);
+    continue;
+  }
+  imagesScanned += 1;
+  const { locationKinds } = scanImage(buffer);
+  if (locationKinds.length) {
+    failures.push(`/${rel} carries embedded location metadata (${locationKinds.join(", ")}) — a published photo must not reveal where it was taken; strip it with: node scripts/strip-image-location-metadata.mjs --write`);
+  }
+}
+
 if (failures.length) {
   for (const failure of failures) console.error(`::error::${failure}`);
   console.error(`Static asset audit failed: ${failures.length} deployment issue(s)`);
@@ -150,3 +204,4 @@ if (failures.length) {
 }
 
 console.log(`Static asset audit passed: ${sources.length} source files, ${references} unique local references`);
+console.log(`No-image-location passed: ${imagesScanned} tracked image(s) carry no location metadata`);

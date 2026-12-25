@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import { isFrameWorkspaceIdentity } from "./frame-workspace-identity.mjs";
 
 export const SLV_GBP_TARGET = Object.freeze({
@@ -69,11 +71,28 @@ const isoDateOrNull = (value, label) => {
   assert.ok(Number.isFinite(Date.parse(`${value}T00:00:00Z`)), `${label} must be a real date`);
   assert.equal(new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10), value, `${label} must be a real calendar date`);
 };
-const assertCurrentEvidenceTimestamp = (observedAt, now) => {
-  const observedMs = Date.parse(observedAt);
-  const nowMs = now.getTime();
-  assert.ok(observedMs <= nowMs + 5 * 60 * 1000, "owner-view evidence cannot be dated in the future");
-  assert.ok(observedMs >= nowMs - 14 * 24 * 60 * 60 * 1000, "owner-view evidence must be no more than 14 days old");
+// How long an owner-view readout counts as current. It is enforced in two places, and
+// deliberately not by the wall clock on every run:
+//   1. at import, against the wall clock (a readout older than this cannot be imported);
+//   2. at use, against the latest weekly core Google panel (effectiveOwnerEvidence below).
+// A stored receipt that has aged past this window is read as "awaiting" by every consumer. It
+// must never make a weekly run throw: these checks run inside the paid Monday rank tracker,
+// after the measurement has been bought and before its results are committed.
+export const OWNER_EVIDENCE_MAX_AGE_DAYS = 14;
+const OWNER_EVIDENCE_MAX_AGE_MS = OWNER_EVIDENCE_MAX_AGE_DAYS * 24 * 60 * 60 * 1000;
+const CORE_GOOGLE_PANEL_REGISTRY = "data/rank-tracker/panels.json";
+
+const assertNotFutureEvidenceTimestamp = (observedAt, now) => {
+  assert.ok(Date.parse(observedAt) <= now.getTime() + 5 * 60 * 1000, "owner-view evidence cannot be dated in the future");
+};
+const assertImportableEvidenceTimestamp = (observedAt, now) => {
+  // No tolerance at import. The receipt is stamped sanitizedAt = now, and a stored receipt whose
+  // sanitizedAt predates its observedAt fails validation for good, inside the weekly run.
+  assert.ok(Date.parse(observedAt) <= now.getTime(), "owner-view evidence cannot be dated after the import time");
+  assert.ok(
+    Date.parse(observedAt) >= now.getTime() - OWNER_EVIDENCE_MAX_AGE_MS,
+    `owner-view evidence must be no more than ${OWNER_EVIDENCE_MAX_AGE_DAYS} days old`,
+  );
 };
 
 const forbiddenTextPatterns = [
@@ -173,7 +192,7 @@ export function sanitizeOwnerEvidenceInput(input, { expectedCities, now = new Da
   assert.equal(input.attestation.reviewerIdentitiesOmitted, true);
   assert.equal(input.attestation.profileEditsPerformed, false);
 
-  assertCurrentEvidenceTimestamp(input.observedAt, now);
+  assertImportableEvidenceTimestamp(input.observedAt, now);
 
   const knownProfileValues = countKnownProfileFields(input.profile);
   const saved = input.serviceAreas.filter((row) => row.savedState === "saved").length;
@@ -252,7 +271,9 @@ export function validateOwnerEvidenceReceipt(receipt, { expectedCities, now = ne
 
   isoTimestamp(receipt.observedAt, "receipt observedAt");
   isoTimestamp(receipt.sanitizedAt, "receipt sanitizedAt");
-  assertCurrentEvidenceTimestamp(receipt.observedAt, now);
+  // Structure only. A stored receipt is allowed to be old here; whether it may still be relied on
+  // is decided by effectiveOwnerEvidence against the weekly panel, not by this validator.
+  assertNotFutureEvidenceTimestamp(receipt.observedAt, now);
   assert.ok(Date.parse(receipt.sanitizedAt) >= Date.parse(receipt.observedAt), "receipt sanitizedAt cannot predate observedAt");
   assert.ok(Date.parse(receipt.sanitizedAt) <= now.getTime() + 5 * 60 * 1000, "receipt sanitizedAt cannot be dated in the future");
   assert.ok(isFrameWorkspaceIdentity(receipt.observerAccount), "observerAccount must be Ryan's Frame Workspace account");
@@ -267,6 +288,80 @@ export function validateOwnerEvidenceReceipt(receipt, { expectedCities, now = ne
   assert.equal(receipt.summary.unknown, unknown);
   assert.equal(receipt.summary.knownProfileFields, countKnownProfileFields(receipt.profile));
   return receipt;
+}
+
+// The observation time of the newest report in the fixed weekly core Google panel. Every SLV
+// ledger is "as of" this moment, so it is the shared reference for judging whether a stored
+// receipt is still current. Judging age against it instead of the wall clock means a receipt
+// that validates today cannot turn a --check red merely because days have passed. The clock is
+// still consulted for one thing, in validateOwnerEvidenceReceipt: a receipt stamped more than
+// five minutes in the future is rejected until that time arrives.
+// Timestamps must be explicit UTC so the answer does not depend on the machine's time zone, and
+// they are compared as instants, never as strings.
+export function latestCoreGooglePanelObservedAt(root = process.cwd(), registryPath = CORE_GOOGLE_PANEL_REGISTRY) {
+  const registry = JSON.parse(fs.readFileSync(path.join(root, registryPath), "utf8"));
+  assert.ok(Array.isArray(registry.panels) && registry.panels.length > 0, "the core Google panel registry has no panels");
+  let latest = null;
+  for (const panel of registry.panels) {
+    const reportPath = panel.configPath.replace(/config\.json$/u, "latest.json");
+    const report = JSON.parse(fs.readFileSync(path.join(root, reportPath), "utf8"));
+    isoTimestamp(report.observedAt, `${reportPath} observedAt`);
+    if (latest === null || Date.parse(report.observedAt) > Date.parse(latest)) latest = report.observedAt;
+  }
+  return latest;
+}
+
+// True while a measured receipt is no more than OWNER_EVIDENCE_MAX_AGE_DAYS older than the given
+// panel time. A readout taken after that panel is current as well.
+export function ownerEvidenceIsCurrentAt(receipt, asOf) {
+  if (receipt?.status !== MEASURED_STATUS) return false;
+  assert.ok(
+    typeof asOf === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/u.test(asOf) && Number.isFinite(Date.parse(asOf)),
+    "the weekly panel observation time is required, in UTC, to judge owner-view evidence",
+  );
+  return Date.parse(receipt.observedAt) >= Date.parse(asOf) - OWNER_EVIDENCE_MAX_AGE_MS;
+}
+
+function awaitingOwnerEvidence(expectedCities) {
+  return {
+    schemaVersion: 1,
+    evidenceId: "frame-utah-slv-exact-cid-owner-view-v1",
+    market: "utah-salt-lake-valley",
+    status: AWAITING_STATUS,
+    observedAt: null,
+    sanitizedAt: null,
+    targetProfile: { ...SLV_GBP_TARGET },
+    observerAccount: null,
+    profile: null,
+    serviceAreas: [],
+    summary: {
+      citiesExpected: expectedCities.length,
+      citiesMeasured: 0,
+      saved: 0,
+      notSaved: 0,
+      unknown: expectedCities.length,
+      knownProfileFields: 0,
+    },
+    safety: {
+      sourceFileStored: false,
+      rawScreenshotStored: false,
+      privateAddressStored: false,
+      credentialsStored: false,
+      reviewerIdentitiesStored: false,
+    },
+    publicMutationPerformed: false,
+    gbpMutationPerformed: false,
+  };
+}
+
+// What a ledger or gate may rely on. The stored receipt is always checked for structure. A
+// measured receipt is then returned unchanged while it is current for the given panel time; once
+// it has aged out, the awaiting shape is returned in its place. Derived city states fall back to
+// their baseline and the owner-evidence gate reopens, and nothing throws.
+export function effectiveOwnerEvidence(receipt, { expectedCities, asOf, now = new Date() }) {
+  validateOwnerEvidenceReceipt(receipt, { expectedCities, now });
+  if (receipt.status !== MEASURED_STATUS) return receipt;
+  return ownerEvidenceIsCurrentAt(receipt, asOf) ? receipt : awaitingOwnerEvidence(expectedCities);
 }
 
 export function serviceAreaStatusFromReceipt(currentStatus, receiptRow) {

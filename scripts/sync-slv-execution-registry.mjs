@@ -5,7 +5,9 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { assertEditorialGapsOnlyShrink } from "./lib/slv-editorial-gaps.mjs";
 import { isFrameWorkspaceIdentity } from "./lib/frame-workspace-identity.mjs";
+import { effectiveOwnerEvidence, latestCoreGooglePanelObservedAt } from "./lib/slv-gbp-owner-evidence.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const write = process.argv.includes("--write");
@@ -54,7 +56,11 @@ const consumerAi = read(sourceFiles.consumerAi);
 const interventions = read(sourceFiles.interventions);
 const mapsReadiness = read(sourceFiles.mapsReadiness);
 const ownerProfileAuditRequest = read(sourceFiles.ownerProfileAuditRequest);
-const ownerViewGbpEvidence = read(sourceFiles.ownerViewGbpEvidence);
+// Same reading of the receipt as every other SLV ledger: aged-out evidence counts as awaiting.
+const ownerViewGbpEvidence = effectiveOwnerEvidence(read(sourceFiles.ownerViewGbpEvidence), {
+  expectedCities: portfolio.cityGoals.map((goal) => goal.city),
+  asOf: latestCoreGooglePanelObservedAt(root),
+});
 const diagnosisBundleRelease = read(sourceFiles.diagnosisBundleRelease);
 assert.equal(diagnosisBundleRelease.status, "LANDED_MAIN_CI_AND_PRODUCTION_DEPLOYMENTS_VERIFIED");
 assert.equal(diagnosisBundleRelease.pullRequest.number, 247);
@@ -296,7 +302,9 @@ const registry = {
     {
       id: "city-editorial-evidence-gaps",
       class: "evidence-dependent-public-work",
-      state: "five-gaps-pinned-no-thin-content",
+      state: entityHealth.editorial.evidenceFirstGaps.length === 5
+        ? "five-gaps-pinned-no-thin-content"
+        : `${entityHealth.editorial.evidenceFirstGaps.length}-gaps-remaining-no-thin-content`,
       cities: entityHealth.editorial.evidenceFirstGaps,
       decision: "Add city-specific editorial support only when real local evidence exists and the public release and doorway-page gates pass; protect Magna and Kearns ranking footholds.",
     },
@@ -399,7 +407,10 @@ if (heberReviewCount !== 34) {
 if (heberReviewCount < 34) {
   console.warn(`WARN Heber aggregate review count ${heberReviewCount} is below the 2026-08-12 baseline of 34 — Google does remove reviews, but confirm the read is not broken.`);
 }
-assert.equal(entityHealth.editorial.evidenceFirstGaps.length, 5);
+assertEditorialGapsOnlyShrink({
+  gaps: entityHealth.editorial.evidenceFirstGaps,
+  citiesWithAssets: entityHealth.editorial.citiesWithCitySpecificAssets,
+});
 assert.equal(weeklyDecisions.summary.integrityKeep, 1);
 assert.equal(weeklyDecisions.summary.rankingHold, 18);
 assert.equal(weeklyDecisions.summary.rankingKeep, 0);

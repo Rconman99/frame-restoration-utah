@@ -1,0 +1,103 @@
+name: Salt Lake Valley Maps geo-grid tracker
+
+# Weekly geo-grid measurement of ONE verified Google Business Profile across the
+# Salt Lake Valley (scripts/dataforseo-map-grid-tracker.mjs). Separate from
+# rank-tracker.yml on purpose: that panel measures city-named queries from one
+# provider location, while map results depend on the viewport the homeowner is
+# looking at, so the only honest answer is a lattice of viewports.
+#
+# Tuesdays 11:19 UTC (~04:19 Denver) -- deliberately clear of the Monday 09:00
+# panel tracker and of every other scheduled Frame workflow, so two paid
+# DataForSEO runs never share a window.
+#
+# Cost: 49 points x 2 keywords x $0.002 = ~$0.20 per run, ~$0.80 a month. The
+# script carries its own hard cap (data/rank-tracker/map-grid/salt-lake-valley/
+# grid-config.json, spendCapUsd) and fails closed rather than overspending, so
+# an upstream price change stops the run instead of quietly billing the account.
+#
+# Actions are pinned to the same immutable commit SHAs the other Frame workflows
+# use; scripts/audit-repository-security.mjs rejects any floating tag.
+
+on:
+  schedule:
+    - cron: '19 11 * * 2'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Validate the lattice and print the cost estimate without calling the provider'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: slv-maps-geo-grid-tracker
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    runs-on: ${{ fromJSON(vars.FRAME_CI_RUNNER || '["ubuntu-latest"]') }}
+    # 98 sequential live calls at up to 90s each is the worst case; 30 minutes
+    # keeps the script's own fail-closed message as what surfaces.
+    timeout-minutes: 30
+    steps:
+      - name: Refuse paid replay on workflow rerun
+        if: github.run_attempt != 1
+        run: |
+          echo 'A rerun would buy the whole lattice a second time. Dispatch a fresh run instead.'
+          exit 1
+
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+
+      - name: Test grid parsing, cid identity, unmeasured points, and the spend cap
+        run: node scripts/test-dataforseo-map-grid-tracker.mjs
+
+      - name: Validate the lattice and cost without provider spend
+        run: node scripts/dataforseo-map-grid-tracker.mjs --dry-run
+
+      - name: Measure the Salt Lake Valley map grid
+        id: collect
+        if: github.event.inputs.dry_run != 'true'
+        env:
+          DATAFORSEO_LOGIN: ${{ secrets.DATAFORSEO_LOGIN }}
+          DATAFORSEO_PASSWORD: ${{ secrets.DATAFORSEO_PASSWORD }}
+        run: node scripts/dataforseo-map-grid-tracker.mjs
+
+      - name: Add the geo-grid readout to the run summary
+        if: always() && steps.collect.outcome == 'success'
+        run: cat data/rank-tracker/map-grid/salt-lake-valley/latest.md >> "$GITHUB_STEP_SUMMARY"
+
+      # Observations are evidence even when a later step fails. A checked-out
+      # latest.md from a dry run is NOT a fresh measurement -- read observedAt.
+      - name: Preserve the grid observations
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: slv-maps-geo-grid-${{ github.run_id }}-${{ github.run_attempt }}
+          path: data/rank-tracker/map-grid/
+          retention-days: 30
+          if-no-files-found: error
+
+      # Same route to main as the weekly panel tracker: a direct commit from the
+      # job, not a bot PR. The measurement is append-only data under
+      # data/rank-tracker/ and nothing on the public site reads it.
+      - name: Commit the dated grid
+        if: steps.collect.outcome == 'success'
+        run: |
+          git config user.name "Frame Map Grid Tracker"
+          git config user.email "map-grid-tracker@users.noreply.github.com"
+          git add data/rank-tracker/map-grid/
+          if git diff --cached --quiet; then
+            echo "No map-grid change to commit."
+            exit 0
+          fi
+          TODAY=$(date -u +%F)
+          git commit -m "chore(seo): SLV maps geo-grid ${TODAY} [cloud]"
+          git push

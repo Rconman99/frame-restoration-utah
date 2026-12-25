@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { validateOwnerEvidenceReceipt } from "./lib/slv-gbp-owner-evidence.mjs";
+import { effectiveOwnerEvidence, latestCoreGooglePanelObservedAt } from "./lib/slv-gbp-owner-evidence.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (file) => JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
@@ -15,8 +15,11 @@ const expansionRegistry = read(portfolio.sources.expansionGoogleRegistry);
 const expansionIntegrity = read(portfolio.sources.expansionIntegrityAudit);
 const consumerAi = read(portfolio.sources.consumerAiLedger);
 const consumerAiByCity = new Map(consumerAi.cities.map((city) => [city.city, city]));
-const ownerEvidence = read(portfolio.sources.ownerViewGbpEvidence);
-validateOwnerEvidenceReceipt(ownerEvidence, { expectedCities: portfolio.cityGoals.map((goal) => goal.city) });
+// Read the receipt the same way the sync does, so an aged-out receipt is expected as awaiting.
+const ownerEvidence = effectiveOwnerEvidence(read(portfolio.sources.ownerViewGbpEvidence), {
+  expectedCities: portfolio.cityGoals.map((goal) => goal.city),
+  asOf: latestCoreGooglePanelObservedAt(root, portfolio.sources.coreGoogleRegistry),
+});
 
 assert.equal(portfolio.schemaVersion, 1);
 assert.equal(portfolio.status, "active-not-achieved");

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "gridId": "utah-salt-lake-valley-maps-grid-v1",
+  "market": "utah",
+  "service": "roofing",
+  "cadence": "weekly",
+  "provider": "DataForSEO",
+  "mode": "maps-live-advanced",
+  "languageCode": "en",
+  "zoom": "13z",
+  "depth": 100,
+  "costPerCallUsd": 0.002,
+  "spendCapUsd": 0.4,
+  "grid": {
+    "rows": 7,
+    "cols": 7,
+    "latMin": 40.52,
+    "latMax": 40.78,
+    "lngMin": -112.02,
+    "lngMax": -111.8
+  },
+  "keywords": [
+    {
+      "id": "slv-roofing-contractor",
+      "keyword": "roofing contractor"
+    },
+    {
+      "id": "slv-roof-repair",
+      "keyword": "roof repair"
+    }
+  ],
+  "target": {
+    "gbpCid": "5689850818145735734",
+    "businessName": "Frame Restoration Utah LLC"
+  },
+  "excludedProfiles": [
+    {
+      "gbpCid": "8458659884566588108",
+      "note": "Second profile with the same business name (Heber City). Never scored as the Salt Lake Valley target; cid is the only identity used."
+    }
+  ],
+  "scopeGuard": "Read-only Google Maps measurement of one verified profile across a fixed lattice of map viewports. A rank is what the measured viewport returned at the measured depth; it is not a claim about any homeowner's own search, and the lattice is a uniform grid over the valley, not a service address.",
+  "provenance": {
+    "measurementProvenBy": "manual DataForSEO maps/live/advanced calls, 2026-12-01",
+    "observedCostPerCallUsd": 0.002,
+    "baselineObservedAt": "2026-12-01",
+    "baselineNote": "At depth 60 the profile was returned at 4 of 98 points, best rank 18, zero top 10; near its anchor it ranked 66-95 of ~100 and showed 10 reviews. Recorded as context for the first automated run, not as a published panel."
+  }
+}

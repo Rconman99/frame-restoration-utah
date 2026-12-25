@@ -171,7 +171,7 @@ export function notificationSettings(
     from: get("UTAH_LEAD_RESEND_FROM")?.trim() || "",
     smsFrom: get("UTAH_LEAD_RESEND_SMS_FROM")?.trim() || "",
     primaryEmail: (get("LEAD_NOTIFICATION_PRIMARY_EMAIL") ||
-      "landon@framerestorations.com").trim(),
+      "landon@framerestoration.com").trim(),
     backupEmail: (get("LEAD_NOTIFICATION_BACKUP_EMAIL") ||
       "ryanconwell99@gmail.com").trim(),
   };

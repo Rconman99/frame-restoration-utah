@@ -58,8 +58,20 @@ p{font-size:16px;color:#4a6a7a;margin-bottom:24px;max-width:480px;line-height:1.
 </div>
 
 <div class="footer">
-  <p><a href="https://www.framerestorationutah.com">Frame Restoration Utah</a> &bull; (435) 292-8802 &bull; Heber City, UT</p>
+  <p><a href="https://www.framerestorationutah.com">Frame Restoration Utah</a> &bull; (435) 292-8802 &bull; <span id="review-area">Heber City, UT</span></p>
 </div>
+<script>
+// Salt Lake Valley customers arrive with ?loc=slc (set by the review-request
+// function from the job's city) and review the Salt Lake Valley Google profile
+// (cid 5689850818145735734). Everyone else keeps the Heber City profile above.
+(function () {
+  if (new URLSearchParams(location.search).get('loc') !== 'slc') return;
+  var google = document.querySelector('.review-btn.google');
+  if (google) google.href = 'https://search.google.com/local/writereview?placeid=ChIJCT6-aZD1TYcRNtSKSCxp9k4';
+  var area = document.getElementById('review-area');
+  if (area) area.textContent = 'Salt Lake Valley, UT';
+})();
+</script>
 <div class="sticky-call" role="region" aria-label="Contact Frame Restoration Utah">
   <span class="sticky-call-microcopy">Free roof inspection</span>
   <div class="sticky-call-actions">

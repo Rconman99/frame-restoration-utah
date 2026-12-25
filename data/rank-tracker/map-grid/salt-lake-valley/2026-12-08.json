@@ -1,0 +1,1251 @@
+{
+  "schemaVersion": 1,
+  "kind": "frame-slv-google-maps-geo-grid",
+  "gridId": "utah-salt-lake-valley-maps-grid-v1",
+  "observedAt": "2026-12-08T11:35:56.047Z",
+  "date": "2026-12-08",
+  "market": "utah",
+  "service": "roofing",
+  "provider": {
+    "name": "DataForSEO",
+    "mode": "maps-live-advanced",
+    "endpoint": "/serp/google/maps/live/advanced",
+    "languageCode": "en",
+    "zoom": "13z",
+    "depth": 100,
+    "costPerCallUsd": 0.002,
+    "estimatedGridCostUsd": 0.196,
+    "observedGridCostUsd": 0.196,
+    "spendCapUsd": 0.4,
+    "callsPlanned": 98,
+    "callsMade": 98
+  },
+  "grid": {
+    "rows": 7,
+    "cols": 7,
+    "latMin": 40.52,
+    "latMax": 40.78,
+    "lngMin": -112.02,
+    "lngMax": -111.8,
+    "points": 49
+  },
+  "target": {
+    "gbpCid": "5689850818145735734",
+    "businessName": "Frame Restoration Utah LLC",
+    "reviewsCount": 11,
+    "reviewsCountSeen": [
+      {
+        "value": 11,
+        "points": 11
+      }
+    ],
+    "rating": 5,
+    "ratingSeen": [
+      {
+        "value": 5,
+        "points": 11
+      }
+    ]
+  },
+  "excludedProfiles": [
+    {
+      "gbpCid": "8458659884566588108",
+      "note": "Second profile with the same business name (Heber City). Never scored as the Salt Lake Valley target; cid is the only identity used."
+    }
+  ],
+  "scopeGuard": "Read-only Google Maps measurement of one verified profile across a fixed lattice of map viewports. A rank is what the measured viewport returned at the measured depth; it is not a claim about any homeowner's own search, and the lattice is a uniform grid over the valley, not a service address.",
+  "summary": {
+    "points": 98,
+    "measured": 98,
+    "unmeasured": 0,
+    "found": 11,
+    "top3": 0,
+    "top10": 0,
+    "top20": 1,
+    "averageRankWhereFound": 61.7,
+    "bestRank": 19,
+    "worstRank": 91
+  },
+  "keywords": [
+    {
+      "id": "slv-roofing-contractor",
+      "keyword": "roofing contractor",
+      "summary": {
+        "points": 49,
+        "measured": 49,
+        "unmeasured": 0,
+        "found": 4,
+        "top3": 0,
+        "top10": 0,
+        "top20": 0,
+        "averageRankWhereFound": 64.5,
+        "bestRank": 27,
+        "worstRank": 80
+      },
+      "cells": [
+        {
+          "pointId": "r1c1",
+          "row": 1,
+          "col": 1,
+          "lat": 40.78,
+          "lng": -112.02,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 62,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r1c2",
+          "row": 1,
+          "col": 2,
+          "lat": 40.78,
+          "lng": -111.983333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 71,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r1c3",
+          "row": 1,
+          "col": 3,
+          "lat": 40.78,
+          "lng": -111.946667,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 84,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r1c4",
+          "row": 1,
+          "col": 4,
+          "lat": 40.78,
+          "lng": -111.91,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 82,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r1c5",
+          "row": 1,
+          "col": 5,
+          "lat": 40.78,
+          "lng": -111.873333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 72,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r1c6",
+          "row": 1,
+          "col": 6,
+          "lat": 40.78,
+          "lng": -111.836667,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 44,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r1c7",
+          "row": 1,
+          "col": 7,
+          "lat": 40.78,
+          "lng": -111.8,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 8,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r2c1",
+          "row": 2,
+          "col": 1,
+          "lat": 40.736667,
+          "lng": -112.02,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r2c2",
+          "row": 2,
+          "col": 2,
+          "lat": 40.736667,
+          "lng": -111.983333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r2c3",
+          "row": 2,
+          "col": 3,
+          "lat": 40.736667,
+          "lng": -111.946667,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r2c4",
+          "row": 2,
+          "col": 4,
+          "lat": 40.736667,
+          "lng": -111.91,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r2c5",
+          "row": 2,
+          "col": 5,
+          "lat": 40.736667,
+          "lng": -111.873333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r2c6",
+          "row": 2,
+          "col": 6,
+          "lat": 40.736667,
+          "lng": -111.836667,
+          "status": "measured",
+          "rank": 75,
+          "resultsSeen": 92,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r2c7",
+          "row": 2,
+          "col": 7,
+          "lat": 40.736667,
+          "lng": -111.8,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 19,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r3c1",
+          "row": 3,
+          "col": 1,
+          "lat": 40.693333,
+          "lng": -112.02,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r3c2",
+          "row": 3,
+          "col": 2,
+          "lat": 40.693333,
+          "lng": -111.983333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r3c3",
+          "row": 3,
+          "col": 3,
+          "lat": 40.693333,
+          "lng": -111.946667,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r3c4",
+          "row": 3,
+          "col": 4,
+          "lat": 40.693333,
+          "lng": -111.91,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r3c5",
+          "row": 3,
+          "col": 5,
+          "lat": 40.693333,
+          "lng": -111.873333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r3c6",
+          "row": 3,
+          "col": 6,
+          "lat": 40.693333,
+          "lng": -111.836667,
+          "status": "measured",
+          "rank": 76,
+          "resultsSeen": 92,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r3c7",
+          "row": 3,
+          "col": 7,
+          "lat": 40.693333,
+          "lng": -111.8,
+          "status": "measured",
+          "rank": 27,
+          "resultsSeen": 32,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r4c1",
+          "row": 4,
+          "col": 1,
+          "lat": 40.65,
+          "lng": -112.02,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r4c2",
+          "row": 4,
+          "col": 2,
+          "lat": 40.65,
+          "lng": -111.983333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r4c3",
+          "row": 4,
+          "col": 3,
+          "lat": 40.65,
+          "lng": -111.946667,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r4c4",
+          "row": 4,
+          "col": 4,
+          "lat": 40.65,
+          "lng": -111.91,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r4c5",
+          "row": 4,
+          "col": 5,
+          "lat": 40.65,
+          "lng": -111.873333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r4c6",
+          "row": 4,
+          "col": 6,
+          "lat": 40.65,
+          "lng": -111.836667,
+          "status": "measured",
+          "rank": 80,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r4c7",
+          "row": 4,
+          "col": 7,
+          "lat": 40.65,
+          "lng": -111.8,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 35,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r5c1",
+          "row": 5,
+          "col": 1,
+          "lat": 40.606667,
+          "lng": -112.02,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r5c2",
+          "row": 5,
+          "col": 2,
+          "lat": 40.606667,
+          "lng": -111.983333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r5c3",
+          "row": 5,
+          "col": 3,
+          "lat": 40.606667,
+          "lng": -111.946667,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r5c4",
+          "row": 5,
+          "col": 4,
+          "lat": 40.606667,
+          "lng": -111.91,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r5c5",
+          "row": 5,
+          "col": 5,
+          "lat": 40.606667,
+          "lng": -111.873333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r5c6",
+          "row": 5,
+          "col": 6,
+          "lat": 40.606667,
+          "lng": -111.836667,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 90,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r5c7",
+          "row": 5,
+          "col": 7,
+          "lat": 40.606667,
+          "lng": -111.8,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 38,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r6c1",
+          "row": 6,
+          "col": 1,
+          "lat": 40.563333,
+          "lng": -112.02,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r6c2",
+          "row": 6,
+          "col": 2,
+          "lat": 40.563333,
+          "lng": -111.983333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r6c3",
+          "row": 6,
+          "col": 3,
+          "lat": 40.563333,
+          "lng": -111.946667,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r6c4",
+          "row": 6,
+          "col": 4,
+          "lat": 40.563333,
+          "lng": -111.91,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r6c5",
+          "row": 6,
+          "col": 5,
+          "lat": 40.563333,
+          "lng": -111.873333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r6c6",
+          "row": 6,
+          "col": 6,
+          "lat": 40.563333,
+          "lng": -111.836667,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 76,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r6c7",
+          "row": 6,
+          "col": 7,
+          "lat": 40.563333,
+          "lng": -111.8,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 28,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r7c1",
+          "row": 7,
+          "col": 1,
+          "lat": 40.52,
+          "lng": -112.02,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 85,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r7c2",
+          "row": 7,
+          "col": 2,
+          "lat": 40.52,
+          "lng": -111.983333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 93,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r7c3",
+          "row": 7,
+          "col": 3,
+          "lat": 40.52,
+          "lng": -111.946667,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 93,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r7c4",
+          "row": 7,
+          "col": 4,
+          "lat": 40.52,
+          "lng": -111.91,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 82,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r7c5",
+          "row": 7,
+          "col": 5,
+          "lat": 40.52,
+          "lng": -111.873333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 72,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r7c6",
+          "row": 7,
+          "col": 6,
+          "lat": 40.52,
+          "lng": -111.836667,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 45,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r7c7",
+          "row": 7,
+          "col": 7,
+          "lat": 40.52,
+          "lng": -111.8,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 19,
+          "unmeasuredReason": null
+        }
+      ]
+    },
+    {
+      "id": "slv-roof-repair",
+      "keyword": "roof repair",
+      "summary": {
+        "points": 49,
+        "measured": 49,
+        "unmeasured": 0,
+        "found": 7,
+        "top3": 0,
+        "top10": 0,
+        "top20": 1,
+        "averageRankWhereFound": 60.1,
+        "bestRank": 19,
+        "worstRank": 91
+      },
+      "cells": [
+        {
+          "pointId": "r1c1",
+          "row": 1,
+          "col": 1,
+          "lat": 40.78,
+          "lng": -112.02,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 87,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r1c2",
+          "row": 1,
+          "col": 2,
+          "lat": 40.78,
+          "lng": -111.983333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 94,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r1c3",
+          "row": 1,
+          "col": 3,
+          "lat": 40.78,
+          "lng": -111.946667,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r1c4",
+          "row": 1,
+          "col": 4,
+          "lat": 40.78,
+          "lng": -111.91,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r1c5",
+          "row": 1,
+          "col": 5,
+          "lat": 40.78,
+          "lng": -111.873333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r1c6",
+          "row": 1,
+          "col": 6,
+          "lat": 40.78,
+          "lng": -111.836667,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 67,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r1c7",
+          "row": 1,
+          "col": 7,
+          "lat": 40.78,
+          "lng": -111.8,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 9,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r2c1",
+          "row": 2,
+          "col": 1,
+          "lat": 40.736667,
+          "lng": -112.02,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r2c2",
+          "row": 2,
+          "col": 2,
+          "lat": 40.736667,
+          "lng": -111.983333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r2c3",
+          "row": 2,
+          "col": 3,
+          "lat": 40.736667,
+          "lng": -111.946667,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r2c4",
+          "row": 2,
+          "col": 4,
+          "lat": 40.736667,
+          "lng": -111.91,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r2c5",
+          "row": 2,
+          "col": 5,
+          "lat": 40.736667,
+          "lng": -111.873333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r2c6",
+          "row": 2,
+          "col": 6,
+          "lat": 40.736667,
+          "lng": -111.836667,
+          "status": "measured",
+          "rank": 75,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r2c7",
+          "row": 2,
+          "col": 7,
+          "lat": 40.736667,
+          "lng": -111.8,
+          "status": "measured",
+          "rank": 19,
+          "resultsSeen": 32,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r3c1",
+          "row": 3,
+          "col": 1,
+          "lat": 40.693333,
+          "lng": -112.02,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r3c2",
+          "row": 3,
+          "col": 2,
+          "lat": 40.693333,
+          "lng": -111.983333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r3c3",
+          "row": 3,
+          "col": 3,
+          "lat": 40.693333,
+          "lng": -111.946667,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r3c4",
+          "row": 3,
+          "col": 4,
+          "lat": 40.693333,
+          "lng": -111.91,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r3c5",
+          "row": 3,
+          "col": 5,
+          "lat": 40.693333,
+          "lng": -111.873333,
+          "status": "measured",
+          "rank": 91,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r3c6",
+          "row": 3,
+          "col": 6,
+          "lat": 40.693333,
+          "lng": -111.836667,
+          "status": "measured",
+          "rank": 78,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r3c7",
+          "row": 3,
+          "col": 7,
+          "lat": 40.693333,
+          "lng": -111.8,
+          "status": "measured",
+          "rank": 29,
+          "resultsSeen": 53,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r4c1",
+          "row": 4,
+          "col": 1,
+          "lat": 40.65,
+          "lng": -112.02,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r4c2",
+          "row": 4,
+          "col": 2,
+          "lat": 40.65,
+          "lng": -111.983333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r4c3",
+          "row": 4,
+          "col": 3,
+          "lat": 40.65,
+          "lng": -111.946667,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r4c4",
+          "row": 4,
+          "col": 4,
+          "lat": 40.65,
+          "lng": -111.91,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r4c5",
+          "row": 4,
+          "col": 5,
+          "lat": 40.65,
+          "lng": -111.873333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r4c6",
+          "row": 4,
+          "col": 6,
+          "lat": 40.65,
+          "lng": -111.836667,
+          "status": "measured",
+          "rank": 86,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r4c7",
+          "row": 4,
+          "col": 7,
+          "lat": 40.65,
+          "lng": -111.8,
+          "status": "measured",
+          "rank": 43,
+          "resultsSeen": 68,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r5c1",
+          "row": 5,
+          "col": 1,
+          "lat": 40.606667,
+          "lng": -112.02,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r5c2",
+          "row": 5,
+          "col": 2,
+          "lat": 40.606667,
+          "lng": -111.983333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r5c3",
+          "row": 5,
+          "col": 3,
+          "lat": 40.606667,
+          "lng": -111.946667,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r5c4",
+          "row": 5,
+          "col": 4,
+          "lat": 40.606667,
+          "lng": -111.91,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r5c5",
+          "row": 5,
+          "col": 5,
+          "lat": 40.606667,
+          "lng": -111.873333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r5c6",
+          "row": 5,
+          "col": 6,
+          "lat": 40.606667,
+          "lng": -111.836667,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r5c7",
+          "row": 5,
+          "col": 7,
+          "lat": 40.606667,
+          "lng": -111.8,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 71,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r6c1",
+          "row": 6,
+          "col": 1,
+          "lat": 40.563333,
+          "lng": -112.02,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r6c2",
+          "row": 6,
+          "col": 2,
+          "lat": 40.563333,
+          "lng": -111.983333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r6c3",
+          "row": 6,
+          "col": 3,
+          "lat": 40.563333,
+          "lng": -111.946667,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r6c4",
+          "row": 6,
+          "col": 4,
+          "lat": 40.563333,
+          "lng": -111.91,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r6c5",
+          "row": 6,
+          "col": 5,
+          "lat": 40.563333,
+          "lng": -111.873333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r6c6",
+          "row": 6,
+          "col": 6,
+          "lat": 40.563333,
+          "lng": -111.836667,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r6c7",
+          "row": 6,
+          "col": 7,
+          "lat": 40.563333,
+          "lng": -111.8,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 55,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r7c1",
+          "row": 7,
+          "col": 1,
+          "lat": 40.52,
+          "lng": -112.02,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r7c2",
+          "row": 7,
+          "col": 2,
+          "lat": 40.52,
+          "lng": -111.983333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r7c3",
+          "row": 7,
+          "col": 3,
+          "lat": 40.52,
+          "lng": -111.946667,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r7c4",
+          "row": 7,
+          "col": 4,
+          "lat": 40.52,
+          "lng": -111.91,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r7c5",
+          "row": 7,
+          "col": 5,
+          "lat": 40.52,
+          "lng": -111.873333,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 100,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r7c6",
+          "row": 7,
+          "col": 6,
+          "lat": 40.52,
+          "lng": -111.836667,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 74,
+          "unmeasuredReason": null
+        },
+        {
+          "pointId": "r7c7",
+          "row": 7,
+          "col": 7,
+          "lat": 40.52,
+          "lng": -111.8,
+          "status": "measured",
+          "rank": null,
+          "resultsSeen": 30,
+          "unmeasuredReason": null
+        }
+      ]
+    }
+  ],
+  "frequentTopThree": [
+    {
+      "cid": "16329927680093228178",
+      "title": "The Roof Doctor",
+      "appearances": 15,
+      "reviewsCount": 354,
+      "rating": 4.9,
+      "isTarget": false
+    },
+    {
+      "cid": "4118570990011609504",
+      "title": "Utah Roofing Pros",
+      "appearances": 10,
+      "reviewsCount": 108,
+      "rating": 4.9,
+      "isTarget": false
+    },
+    {
+      "cid": "10315170581426755444",
+      "title": "Classic Roofing and Exteriors",
+      "appearances": 10,
+      "reviewsCount": 97,
+      "rating": 5,
+      "isTarget": false
+    },
+    {
+      "cid": "14272000460006345191",
+      "title": "JLB Roofing Utah",
+      "appearances": 10,
+      "reviewsCount": 62,
+      "rating": 4.8,
+      "isTarget": false
+    },
+    {
+      "cid": "15206834657984643450",
+      "title": "Pride Roofing & Contracting, LLC",
+      "appearances": 10,
+      "reviewsCount": 62,
+      "rating": 4.9,
+      "isTarget": false
+    },
+    {
+      "cid": "6589720378980894074",
+      "title": "Bighorn Roofing",
+      "appearances": 9,
+      "reviewsCount": 451,
+      "rating": 4.8,
+      "isTarget": false
+    },
+    {
+      "cid": "3073507677867725755",
+      "title": "ASAP Roofing & Exteriors",
+      "appearances": 9,
+      "reviewsCount": 33,
+      "rating": 5,
+      "isTarget": false
+    },
+    {
+      "cid": "5327886489350788974",
+      "title": "Sky Bridge Roofing",
+      "appearances": 9,
+      "reviewsCount": 25,
+      "rating": 5,
+      "isTarget": false
+    }
+  ]
+}
