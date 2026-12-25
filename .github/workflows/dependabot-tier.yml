@@ -1,6 +1,6 @@
 name: Dependabot tier
 
-# Tier 1 Dependabot pilot (window 2026-11-30 to 2026-12-13, Pacific time).
+# Tier 1 Dependabot pilot (window 2026-12-28 to 2027-01-10, Pacific time).
 # Merges Dependabot patch and minor bumps on its own ONLY when every condition below
 # holds, and otherwise leaves the PR to a human. It never approves, never merges with
 # admin rights, and never touches repo settings, secrets or variables.
@@ -39,17 +39,17 @@ on:
   pull_request:
     types: [opened, reopened, synchronize, ready_for_review]
   schedule:
-    # Pilot days only (UTC cron): Nov 30, then Dec 1-15. Each run is a few seconds.
-    - cron: '17 */4 30 11 *'
-    - cron: '17 */4 1-15 12 *'
+    # Pilot days only (UTC cron): Dec 28-31, then Jan 1-12 (covers through Jan 10 PT plus the old 2-day UTC tail). Each run is a few seconds.
+    - cron: '17 */4 28-31 12 *'
+    - cron: '17 */4 1-12 1 *'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 env:
-  WINDOW_START: '2026-11-30'
-  WINDOW_END: '2026-12-13'
+  WINDOW_START: '2026-12-28'
+  WINDOW_END: '2027-01-10'
 
 jobs:
   tier-gate:
