@@ -5,6 +5,7 @@ import {
   leadLocationColumns,
   withoutPendingLeadColumns,
 } from "./lead-location-columns.ts";
+import { normalizeIdeaId } from "./idea-id.ts";
 
 const handler = await Deno.readTextFile(
   new URL("../handle-lead/index.ts", import.meta.url),
@@ -176,6 +177,7 @@ Deno.test("text that is not a US ZIP is not stored as one", () => {
 Deno.test("only a missing pending column counts as a pending-column error", () => {
   assertEquals(isPendingLeadColumnError(missing("zip")), true);
   assertEquals(isPendingLeadColumnError(missing("city_source")), true);
+  assertEquals(isPendingLeadColumnError(missing("idea_id")), true);
   assertEquals(isPendingLeadColumnError(missing("city")), false);
   assertEquals(
     isPendingLeadColumnError({ code: "23505", message: "'zip'" }),
@@ -241,6 +243,70 @@ Deno.test("handle-lead writes the form's city and ZIP through the tolerant inser
   assertEquals(spread > insert, true, "location columns are not on the row");
   // The lead row is written in exactly one place.
   assertEquals(handler.split(".insert({").length - 1, 1);
+});
+
+Deno.test("valid idea_id values are kept and invalid or reserved values become null", () => {
+  assertEquals(normalizeIdeaId("ut-2026q4-hail-inspection-01"), "ut-2026q4-hail-inspection-01");
+  assertEquals(normalizeIdeaId("ut-2027q1-roof-leak-02"), "ut-2027q1-roof-leak-02");
+  assertEquals(normalizeIdeaId("UT-2026Q4-hail-inspection-01"), null);
+  assertEquals(normalizeIdeaId("<script>"), null);
+  assertEquals(normalizeIdeaId("x".repeat(200)), null);
+  assertEquals(normalizeIdeaId("ut-2026q4-google-ads-01"), null);
+  assertEquals(normalizeIdeaId("tx-2026q4-hail-inspection-01"), null);
+  assertEquals(normalizeIdeaId(""), null);
+  assertEquals(normalizeIdeaId(null), null);
+});
+
+Deno.test("handle-lead re-validates idea_id and writes it without changing UTM inserts", () => {
+  assert(
+    handler.includes('import { normalizeIdeaId } from "../_shared/idea-id.ts"'),
+    "handle-lead does not import the idea_id validator",
+  );
+  assert(
+    handler.includes('const idea_id = normalizeIdeaId(textField("idea_id", 1000));'),
+    "handle-lead does not read idea_id through textField before validation",
+  );
+  assert(
+    handler.includes("idea_id: idea_id,"),
+    "handle-lead does not write idea_id onto the lead row",
+  );
+  for (
+    const field of [
+      'utm_source: utm_source || null',
+      'utm_medium: utm_medium || null',
+      'utm_campaign: utm_campaign || null',
+      'utm_term: utm_term || null',
+      'utm_content: utm_content || null',
+    ]
+  ) {
+    assert(handler.includes(field), `existing UTM write changed: ${field}`);
+  }
+});
+
+Deno.test("a missing idea_id column retries once and still saves the lead", async () => {
+  const seen: Record<string, unknown>[] = [];
+  const result = await insertLeadRow(
+    {
+      name: "A",
+      city: "Midway",
+      zip: "84049",
+      city_source: "form",
+      idea_id: "ut-2026q4-hail-inspection-01",
+    },
+    (row) => {
+      seen.push(row);
+      return Promise.resolve(
+        seen.length === 1
+          ? { data: null, error: missing("idea_id") }
+          : { data: { id: 3 }, error: null },
+      );
+    },
+  );
+  assertEquals(seen.length, 2);
+  assertEquals(seen[1], { name: "A", city: "Midway" });
+  assertEquals(result.retriedWithout, ["zip", "city_source", "idea_id"]);
+  assertEquals(result.data, { id: 3 });
+  assertEquals(result.error, null);
 });
 
 Deno.test("any other insert error is returned untouched, with no retry", async () => {
