@@ -1,0 +1,42 @@
+name: Blog integrity
+
+# blog/index.html and sitemap.xml are edited by every blog approval PR at the
+# same anchor (top of the blog grid, just before </urlset>), so two open approval
+# PRs conflict as soon as one merges. A hand "keep both sides" resolution drops
+# the shared context lines and leaves a half card (no read-more span, no
+# </div></a>) or two <loc> in one <url> (PRs #436, #434, #419, 2026-12-11).
+#
+# scripts/check-blog-integrity.mjs fails on exactly that: any .blog-card that is
+# not fully closed or lacks its read-more span, conflict markers, a sitemap that
+# is not well-formed, or a <url> that does not hold exactly one <loc>. The
+# self-test and unit tests prove each rule still fires. Fix a failing PR with
+# scripts/resolve-blog-merge.mjs (see AGENTS.md), never by splicing by hand.
+#
+# Standalone and BLOCKING. No path filter: blog approval PRs get almost no other
+# repo checks, and the scan is static and takes well under a second.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  blog-integrity:
+    name: Blog index + sitemap integrity (blocking)
+    runs-on: ${{ fromJSON(vars.FRAME_CI_RUNNER || '["ubuntu-latest"]') }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - name: Self-test (every rule must fire on a mutation)
+        run: node scripts/check-blog-integrity.mjs --selftest
+      - name: Unit tests (checker + merge resolver)
+        run: node --test scripts/blog-integrity.test.mjs
+      - name: Check blog/index.html and sitemap.xml
+        run: node scripts/check-blog-integrity.mjs

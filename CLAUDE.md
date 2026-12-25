@@ -26,3 +26,13 @@ AGENTS.md is canonical for commands, lanes and protected paths. The full prior C
 ## Git
 - Draft PRs only; push to `main` auto-deploys to Vercel, so never push to main directly.
 - Use a fresh worktree; the local primary clone may be dirty/stale, don't pull over it.
+
+## Blog approval PRs: never hand-merge blog/index.html or sitemap.xml
+
+Every blog approval PR adds its card at the top of the `.blog-list` grid in `blog/index.html` and its `<url>` just before `</urlset>` in `sitemap.xml`, so two open approval PRs conflict on those two files as soon as one merges. Do not resolve that by keeping both sides and deleting markers: git leaves the card's read-more span and `</div></a>` (and the first `<url>`'s tail) outside the markers, and a hand splice drops them. That is what broke PRs #436, #434 and #419 on 2026-12-11.
+
+When "Merge main into <approval branch>" conflicts on those files:
+
+1. Run `node scripts/resolve-blog-merge.mjs` inside the conflicted merge. It takes main's version of each file whole and re-adds only this branch's own card and `<url>`, whole.
+2. If it exits 2 (the branch changed more than its own entry), stop. Abort the merge, label the PR `needs-human`, and leave it. Do not splice.
+3. Run `node scripts/check-blog-integrity.mjs` before committing the merge. The **Blog integrity** CI check runs the same script on every PR and on main.
