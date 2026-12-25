@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "ledgerId": "frame-utah-slv-18-city-gsc-url-attribution-v1",
   "market": "utah-salt-lake-valley",
-  "asOfSnapshotDate": "2026-12-20",
-  "latestSeoSnapshotDate": "2026-12-20",
+  "asOfSnapshotDate": "2026-12-25",
+  "latestSeoSnapshotDate": "2026-12-25",
   "measurementFreshness": "latest-snapshot-measured",
   "status": "complete-targeted-request-evidence",
   "publicMutationPerformed": false,
   "evidenceWindow": {
-    "startDate": "2026-11-20",
-    "endDate": "2026-12-17"
+    "startDate": "2026-11-25",
+    "endDate": "2026-12-22"
   },
   "measurementContract": {
     "workflowTargetQueries": 72,
@@ -32,12 +32,12 @@
       "sha256": "272b73505c7100ba3002fbc2f47bd04463f37759966ad689d76e334871576195"
     },
     "gscSnapshot": {
-      "file": "data/seo/snapshots/2026-12-20.json",
-      "sha256": "0f47d95fce76eda8c8a5776cde783bf59f170eae7af00edcb74edbc008e2c258"
+      "file": "data/seo/snapshots/2026-12-25.json",
+      "sha256": "903bde2dee5461d140782128fbbe3bad13dc4238d3bb2f925f19d769e94d3f7a"
     },
     "latestSeoSnapshot": {
-      "file": "data/seo/snapshots/2026-12-20.json",
-      "sha256": "0f47d95fce76eda8c8a5776cde783bf59f170eae7af00edcb74edbc008e2c258"
+      "file": "data/seo/snapshots/2026-12-25.json",
+      "sha256": "903bde2dee5461d140782128fbbe3bad13dc4238d3bb2f925f19d769e94d3f7a"
     }
   },
   "policy": {
@@ -52,12 +52,12 @@
     "requestedQueries": 72,
     "queriesWithRows": 31,
     "exactRows": 40,
-    "intendedUrlOnlyQueries": 22,
-    "multiUrlIncludingIntendedQueries": 6,
-    "alternateUrlOnlyQueries": 3,
+    "intendedUrlOnlyQueries": 21,
+    "multiUrlIncludingIntendedQueries": 8,
+    "alternateUrlOnlyQueries": 2,
     "requestedNoRowQueries": 41,
     "unrequestedQueries": 0,
-    "citiesWithUrlCompetitionEvidence": 3,
+    "citiesWithUrlCompetitionEvidence": 4,
     "citiesWithAllFourQueriesRequested": 18,
     "publicMutations": 0
   },
@@ -75,6 +75,16 @@
     {
       "priority": 1,
       "city": "Cottonwood Heights",
+      "state": "url-competition-requires-diagnosis",
+      "protectedFootholds": {
+        "organicNumberOneQueries": [],
+        "googleAiOverviewCitedQueries": []
+      },
+      "action": "Inspect the alternate URLs against redirect dates, canonicals, current live routing, and query intent. Treat this blended 28-day evidence as a diagnosis trigger, not proof of current cannibalization or permission to redirect."
+    },
+    {
+      "priority": 1,
+      "city": "Draper",
       "state": "url-competition-requires-diagnosis",
       "protectedFootholds": {
         "organicNumberOneQueries": [],
@@ -121,16 +131,6 @@
     {
       "priority": 4,
       "city": "Bluffdale",
-      "state": "complete-request-with-unreturned-rows",
-      "protectedFootholds": {
-        "organicNumberOneQueries": [],
-        "googleAiOverviewCitedQueries": []
-      },
-      "action": "Preserve the intended city hub and all related routes; use the next complete targeted GSC read before selecting an architecture or intent experiment."
-    },
-    {
-      "priority": 4,
-      "city": "Draper",
       "state": "complete-request-with-unreturned-rows",
       "protectedFootholds": {
         "organicNumberOneQueries": [],
@@ -230,7 +230,7 @@
     },
     {
       "priority": 4,
-      "city": "West Valley City",
+      "city": "West Jordan",
       "state": "complete-request-with-unreturned-rows",
       "protectedFootholds": {
         "organicNumberOneQueries": [],
@@ -239,9 +239,9 @@
       "action": "Preserve the intended city hub and all related routes; use the next complete targeted GSC read before selecting an architecture or intent experiment."
     },
     {
-      "priority": 5,
-      "city": "West Jordan",
-      "state": "intended-url-only-for-all-returned-rows",
+      "priority": 4,
+      "city": "West Valley City",
+      "state": "complete-request-with-unreturned-rows",
       "protectedFootholds": {
         "organicNumberOneQueries": [],
         "googleAiOverviewCitedQueries": []
@@ -269,14 +269,13 @@
         "fixedQueries": 4,
         "requestedQueries": 4,
         "returnedQueries": 4,
-        "exactRows": 8
+        "exactRows": 6
       },
       "protectedFootholds": {
         "organicNumberOneQueries": [],
         "googleAiOverviewCitedQueries": []
       },
       "alternateNormalizedUrls": [
-        "framerestorationutah.com/locations/salt-lake-city/roof-repair",
         "framerestorationutah.com/locations/salt-lake-city/roof-replacement"
       ],
       "nextEvidenceAction": "Inspect the alternate URLs against redirect dates, canonicals, current live routing, and query intent. Treat this blended 28-day evidence as a diagnosis trigger, not proof of current cannibalization or permission to redirect.",
@@ -297,8 +296,8 @@
                 "https://www.framerestorationutah.com/locations/salt-lake-city"
               ],
               "clicks": 0,
-              "impressions": 9,
-              "position": 57,
+              "impressions": 12,
+              "position": 58.2,
               "intended": true
             }
           ],
@@ -320,8 +319,8 @@
                 "https://www.framerestorationutah.com/locations/salt-lake-city"
               ],
               "clicks": 0,
-              "impressions": 1067,
-              "position": 25.6,
+              "impressions": 1030,
+              "position": 26.1,
               "intended": true
             },
             {
@@ -330,18 +329,8 @@
                 "https://www.framerestorationutah.com/locations/salt-lake-city/roof-replacement"
               ],
               "clicks": 0,
-              "impressions": 48,
-              "position": 19.6,
-              "intended": false
-            },
-            {
-              "normalizedUrl": "framerestorationutah.com/locations/salt-lake-city/roof-repair",
-              "urlVariants": [
-                "https://www.framerestorationutah.com/locations/salt-lake-city/roof-repair"
-              ],
-              "clicks": 0,
-              "impressions": 13,
-              "position": 22.4,
+              "impressions": 17,
+              "position": 23.2,
               "intended": false
             }
           ],
@@ -363,8 +352,8 @@
                 "https://www.framerestorationutah.com/locations/salt-lake-city"
               ],
               "clicks": 0,
-              "impressions": 281,
-              "position": 25.5,
+              "impressions": 298,
+              "position": 27.9,
               "intended": true
             },
             {
@@ -374,17 +363,7 @@
               ],
               "clicks": 0,
               "impressions": 22,
-              "position": 43.7,
-              "intended": false
-            },
-            {
-              "normalizedUrl": "framerestorationutah.com/locations/salt-lake-city/roof-repair",
-              "urlVariants": [
-                "https://www.framerestorationutah.com/locations/salt-lake-city/roof-repair"
-              ],
-              "clicks": 0,
-              "impressions": 9,
-              "position": 20.9,
+              "position": 50.4,
               "intended": false
             }
           ],
@@ -406,8 +385,8 @@
                 "https://www.framerestorationutah.com/locations/salt-lake-city"
               ],
               "clicks": 0,
-              "impressions": 16,
-              "position": 48.1,
+              "impressions": 12,
+              "position": 49,
               "intended": true
             }
           ],
@@ -549,8 +528,8 @@
                 "https://www.framerestorationutah.com/locations/sandy"
               ],
               "clicks": 0,
-              "impressions": 6,
-              "position": 16.5,
+              "impressions": 4,
+              "position": 16.8,
               "intended": true
             }
           ],
@@ -572,8 +551,8 @@
                 "https://www.framerestorationutah.com/locations/sandy"
               ],
               "clicks": 0,
-              "impressions": 29,
-              "position": 31.9,
+              "impressions": 17,
+              "position": 31.4,
               "intended": true
             }
           ],
@@ -595,8 +574,8 @@
                 "https://www.framerestorationutah.com/locations/sandy"
               ],
               "clicks": 0,
-              "impressions": 58,
-              "position": 24.2,
+              "impressions": 53,
+              "position": 25.5,
               "intended": true
             }
           ],
@@ -630,7 +609,7 @@
         "fixedQueries": 4,
         "requestedQueries": 4,
         "returnedQueries": 4,
-        "exactRows": 7
+        "exactRows": 8
       },
       "protectedFootholds": {
         "organicNumberOneQueries": [],
@@ -658,8 +637,8 @@
                 "https://www.framerestorationutah.com/blog/holladay/roof-replacement-holladay-utah"
               ],
               "clicks": 0,
-              "impressions": 8,
-              "position": 16.1,
+              "impressions": 10,
+              "position": 14.9,
               "intended": false
             },
             {
@@ -691,8 +670,8 @@
                 "https://www.framerestorationutah.com/blog/holladay/roof-replacement-holladay-utah"
               ],
               "clicks": 0,
-              "impressions": 16,
-              "position": 14.1,
+              "impressions": 18,
+              "position": 13.6,
               "intended": false
             }
           ],
@@ -714,8 +693,8 @@
                 "https://www.framerestorationutah.com/blog/holladay/roof-replacement-holladay-utah"
               ],
               "clicks": 0,
-              "impressions": 17,
-              "position": 11.9,
+              "impressions": 21,
+              "position": 11.8,
               "intended": false
             },
             {
@@ -745,9 +724,9 @@
           "queryId": "holladay-roofer",
           "keyword": "roofer holladay",
           "requested": true,
-          "state": "alternate-url-only",
+          "state": "multi-url-including-intended",
           "intendedCanonical": "https://www.framerestorationutah.com/locations/holladay",
-          "intendedPageObserved": false,
+          "intendedPageObserved": true,
           "highestImpressionUrl": "framerestorationutah.com/blog/holladay/roof-replacement-holladay-utah",
           "highestImpressionUrlIsIntended": false,
           "rows": [
@@ -757,12 +736,22 @@
                 "https://www.framerestorationutah.com/blog/holladay/roof-replacement-holladay-utah"
               ],
               "clicks": 0,
-              "impressions": 7,
-              "position": 6.7,
+              "impressions": 9,
+              "position": 6.3,
               "intended": false
+            },
+            {
+              "normalizedUrl": "framerestorationutah.com/locations/holladay",
+              "urlVariants": [
+                "https://www.framerestorationutah.com/locations/holladay"
+              ],
+              "clicks": 0,
+              "impressions": 1,
+              "position": 29,
+              "intended": true
             }
           ],
-          "interpretation": "Only another Frame URL appears in the exact query-to-page rows; verify current routing and intent before changing or redirecting any page."
+          "interpretation": "The intended hub and at least one other Frame URL appear in the 28-day window; diagnose timing, redirects, canonicals, and intent before any architecture change."
         }
       ]
     },
@@ -810,28 +799,28 @@
           "state": "multi-url-including-intended",
           "intendedCanonical": "https://www.framerestorationutah.com/locations/cottonwood-heights",
           "intendedPageObserved": true,
-          "highestImpressionUrl": "framerestorationutah.com/blog/cottonwood-heights/roof-replacement-cottonwood-heights-utah",
-          "highestImpressionUrlIsIntended": false,
+          "highestImpressionUrl": "framerestorationutah.com/locations/cottonwood-heights",
+          "highestImpressionUrlIsIntended": true,
           "rows": [
-            {
-              "normalizedUrl": "framerestorationutah.com/blog/cottonwood-heights/roof-replacement-cottonwood-heights-utah",
-              "urlVariants": [
-                "https://www.framerestorationutah.com/blog/cottonwood-heights/roof-replacement-cottonwood-heights-utah"
-              ],
-              "clicks": 0,
-              "impressions": 6,
-              "position": 21.2,
-              "intended": false
-            },
             {
               "normalizedUrl": "framerestorationutah.com/locations/cottonwood-heights",
               "urlVariants": [
                 "https://www.framerestorationutah.com/locations/cottonwood-heights"
               ],
               "clicks": 0,
-              "impressions": 3,
-              "position": 14.3,
+              "impressions": 5,
+              "position": 15.4,
               "intended": true
+            },
+            {
+              "normalizedUrl": "framerestorationutah.com/blog/cottonwood-heights/roof-replacement-cottonwood-heights-utah",
+              "urlVariants": [
+                "https://www.framerestorationutah.com/blog/cottonwood-heights/roof-replacement-cottonwood-heights-utah"
+              ],
+              "clicks": 0,
+              "impressions": 4,
+              "position": 22.3,
+              "intended": false
             }
           ],
           "interpretation": "The intended hub and at least one other Frame URL appear in the 28-day window; diagnose timing, redirects, canonicals, and intent before any architecture change."
@@ -852,8 +841,8 @@
                 "https://www.framerestorationutah.com/blog/cottonwood-heights/roof-replacement-cottonwood-heights-utah"
               ],
               "clicks": 0,
-              "impressions": 2,
-              "position": 25.5,
+              "impressions": 1,
+              "position": 21,
               "intended": false
             }
           ],
@@ -903,19 +892,21 @@
       "page": "locations/draper.html",
       "intendedCanonical": "https://www.framerestorationutah.com/locations/draper",
       "intendedPageSha256": "13e7e093af55f1450035739bd5dd57cafa6f2928cb2e9a0f3ece953659f6c608",
-      "state": "complete-request-with-unreturned-rows",
+      "state": "url-competition-requires-diagnosis",
       "coverage": {
         "fixedQueries": 4,
         "requestedQueries": 4,
         "returnedQueries": 3,
-        "exactRows": 3
+        "exactRows": 4
       },
       "protectedFootholds": {
         "organicNumberOneQueries": [],
         "googleAiOverviewCitedQueries": []
       },
-      "alternateNormalizedUrls": [],
-      "nextEvidenceAction": "Preserve the intended city hub and all related routes; use the next complete targeted GSC read before selecting an architecture or intent experiment.",
+      "alternateNormalizedUrls": [
+        "framerestorationutah.com/blog/draper/roof-replacement-permit-draper"
+      ],
+      "nextEvidenceAction": "Inspect the alternate URLs against redirect dates, canonicals, current live routing, and query intent. Treat this blended 28-day evidence as a diagnosis trigger, not proof of current cannibalization or permission to redirect.",
       "queries": [
         {
           "queryId": "draper-roofing-contractor",
@@ -933,8 +924,8 @@
                 "https://www.framerestorationutah.com/locations/draper"
               ],
               "clicks": 0,
-              "impressions": 3,
-              "position": 24.3,
+              "impressions": 5,
+              "position": 30.8,
               "intended": true
             }
           ],
@@ -944,7 +935,7 @@
           "queryId": "draper-roof-repair",
           "keyword": "roof repair draper",
           "requested": true,
-          "state": "intended-url-only",
+          "state": "multi-url-including-intended",
           "intendedCanonical": "https://www.framerestorationutah.com/locations/draper",
           "intendedPageObserved": true,
           "highestImpressionUrl": "framerestorationutah.com/locations/draper",
@@ -956,12 +947,22 @@
                 "https://www.framerestorationutah.com/locations/draper"
               ],
               "clicks": 0,
-              "impressions": 60,
-              "position": 17.1,
+              "impressions": 52,
+              "position": 17.3,
               "intended": true
+            },
+            {
+              "normalizedUrl": "framerestorationutah.com/blog/draper/roof-replacement-permit-draper",
+              "urlVariants": [
+                "https://www.framerestorationutah.com/blog/draper/roof-replacement-permit-draper"
+              ],
+              "clicks": 0,
+              "impressions": 1,
+              "position": 13,
+              "intended": false
             }
           ],
-          "interpretation": "Only the intended city hub appears in the exact query-to-page rows; preserve that route and canonical."
+          "interpretation": "The intended hub and at least one other Frame URL appear in the 28-day window; diagnose timing, redirects, canonicals, and intent before any architecture change."
         },
         {
           "queryId": "draper-roof-replacement",
@@ -979,8 +980,8 @@
                 "https://www.framerestorationutah.com/locations/draper"
               ],
               "clicks": 0,
-              "impressions": 64,
-              "position": 16.2,
+              "impressions": 67,
+              "position": 16.3,
               "intended": true
             }
           ],
@@ -1135,8 +1136,8 @@
                 "https://www.framerestorationutah.com/locations/herriman"
               ],
               "clicks": 0,
-              "impressions": 48,
-              "position": 24.1,
+              "impressions": 46,
+              "position": 24.8,
               "intended": true
             }
           ],
@@ -1158,8 +1159,8 @@
                 "https://www.framerestorationutah.com/locations/herriman"
               ],
               "clicks": 0,
-              "impressions": 45,
-              "position": 17.7,
+              "impressions": 43,
+              "position": 17.3,
               "intended": true
             }
           ],
@@ -1466,8 +1467,8 @@
                 "https://www.framerestorationutah.com/locations/murray"
               ],
               "clicks": 0,
-              "impressions": 37,
-              "position": 20.7,
+              "impressions": 32,
+              "position": 17.3,
               "intended": true
             }
           ],
@@ -1489,8 +1490,8 @@
                 "https://www.framerestorationutah.com/locations/murray"
               ],
               "clicks": 0,
-              "impressions": 21,
-              "position": 14.2,
+              "impressions": 22,
+              "position": 13.2,
               "intended": true
             }
           ],
@@ -1657,8 +1658,8 @@
                 "https://www.framerestorationutah.com/locations/south-jordan"
               ],
               "clicks": 0,
-              "impressions": 4,
-              "position": 25.5,
+              "impressions": 5,
+              "position": 24.2,
               "intended": true
             }
           ],
@@ -1833,12 +1834,12 @@
       "page": "locations/west-jordan.html",
       "intendedCanonical": "https://www.framerestorationutah.com/locations/west-jordan",
       "intendedPageSha256": "6668581c45a2d2e7cdeb5db022e449ac66a8b49be14a0981239a6ff73623d283",
-      "state": "intended-url-only-for-all-returned-rows",
+      "state": "complete-request-with-unreturned-rows",
       "coverage": {
         "fixedQueries": 4,
         "requestedQueries": 4,
-        "returnedQueries": 4,
-        "exactRows": 4
+        "returnedQueries": 3,
+        "exactRows": 3
       },
       "protectedFootholds": {
         "organicNumberOneQueries": [],
@@ -1863,8 +1864,8 @@
                 "https://www.framerestorationutah.com/locations/west-jordan"
               ],
               "clicks": 0,
-              "impressions": 62,
-              "position": 27.8,
+              "impressions": 45,
+              "position": 27.2,
               "intended": true
             }
           ],
@@ -1886,8 +1887,8 @@
                 "https://www.framerestorationutah.com/locations/west-jordan"
               ],
               "clicks": 0,
-              "impressions": 53,
-              "position": 18.4,
+              "impressions": 42,
+              "position": 18.1,
               "intended": true
             }
           ],
@@ -1909,7 +1910,7 @@
                 "https://www.framerestorationutah.com/locations/west-jordan"
               ],
               "clicks": 0,
-              "impressions": 61,
+              "impressions": 50,
               "position": 16.4,
               "intended": true
             }
@@ -1920,24 +1921,13 @@
           "queryId": "west-jordan-roofer",
           "keyword": "roofer west jordan",
           "requested": true,
-          "state": "intended-url-only",
+          "state": "requested-no-row-returned",
           "intendedCanonical": "https://www.framerestorationutah.com/locations/west-jordan",
-          "intendedPageObserved": true,
-          "highestImpressionUrl": "framerestorationutah.com/locations/west-jordan",
-          "highestImpressionUrlIsIntended": true,
-          "rows": [
-            {
-              "normalizedUrl": "framerestorationutah.com/locations/west-jordan",
-              "urlVariants": [
-                "https://www.framerestorationutah.com/locations/west-jordan"
-              ],
-              "clicks": 0,
-              "impressions": 1,
-              "position": 20,
-              "intended": true
-            }
-          ],
-          "interpretation": "Only the intended city hub appears in the exact query-to-page rows; preserve that route and canonical."
+          "intendedPageObserved": false,
+          "highestImpressionUrl": null,
+          "highestImpressionUrlIsIntended": null,
+          "rows": [],
+          "interpretation": "The exact query was requested but GSC returned no row; this is withheld or absent row evidence, not zero demand or proof that no Frame URL ranks."
         }
       ]
     },
@@ -1954,8 +1944,8 @@
       "coverage": {
         "fixedQueries": 4,
         "requestedQueries": 4,
-        "returnedQueries": 0,
-        "exactRows": 0
+        "returnedQueries": 1,
+        "exactRows": 1
       },
       "protectedFootholds": {
         "organicNumberOneQueries": [],
@@ -1980,13 +1970,24 @@
           "queryId": "west-valley-city-roof-repair",
           "keyword": "roof repair west valley city",
           "requested": true,
-          "state": "requested-no-row-returned",
+          "state": "intended-url-only",
           "intendedCanonical": "https://www.framerestorationutah.com/locations/west-valley-city",
-          "intendedPageObserved": false,
-          "highestImpressionUrl": null,
-          "highestImpressionUrlIsIntended": null,
-          "rows": [],
-          "interpretation": "The exact query was requested but GSC returned no row; this is withheld or absent row evidence, not zero demand or proof that no Frame URL ranks."
+          "intendedPageObserved": true,
+          "highestImpressionUrl": "framerestorationutah.com/locations/west-valley-city",
+          "highestImpressionUrlIsIntended": true,
+          "rows": [
+            {
+              "normalizedUrl": "framerestorationutah.com/locations/west-valley-city",
+              "urlVariants": [
+                "https://www.framerestorationutah.com/locations/west-valley-city"
+              ],
+              "clicks": 0,
+              "impressions": 3,
+              "position": 19,
+              "intended": true
+            }
+          ],
+          "interpretation": "Only the intended city hub appears in the exact query-to-page rows; preserve that route and canonical."
         },
         {
           "queryId": "west-valley-city-roof-replacement",

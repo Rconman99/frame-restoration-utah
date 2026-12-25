@@ -13,7 +13,7 @@
         "Holladay",
         "Herriman"
       ],
-      "activeSnapshotSha256": "0f47d95fce76eda8c8a5776cde783bf59f170eae7af00edcb74edbc008e2c258",
+      "activeSnapshotSha256": "903bde2dee5461d140782128fbbe3bad13dc4238d3bb2f925f19d769e94d3f7a",
       "diagnosisSnapshotSha256": "a1b7d5aa2acc3a5b663da345ba6eb7242e411661807ae1296f50854702b1a7eb",
       "behavior": "Ignore the stale split-URL disposition and keep affected URL-competition cities in the diagnosis lane; do not suppress, redirect, canonicalize, noindex, delete, or rewrite a route from stale evidence.",
       "requiredAction": "Refresh the bounded Holladay/Herriman split-URL diagnosis against the current GSC attribution snapshot."
@@ -88,7 +88,7 @@
     },
     "gscAttribution": {
       "file": "data/rank-tracker/SLV-GSC-URL-ATTRIBUTION-LATEST.json",
-      "sha256": "4e807fe7e75583a0b9c48b958363ec533c1bc971edf34b4478b83a720d6b770d"
+      "sha256": "779d3df71d1cb852c856031a34eeb18796d67696bf40a2bde49d4299df6d2aa0"
     },
     "gscSplitUrlDiagnosis": {
       "file": "data/rank-tracker/SLV-GSC-SPLIT-URL-DIAGNOSIS-2026-08-12.json",
@@ -108,7 +108,7 @@
     },
     "expansionArchitecture": {
       "file": "data/rank-tracker/SLV-EXPANSION-ARCHITECTURE-2026-08-12.json",
-      "sha256": "786b58fd3d14b215934d93ef12cfd560e0661716af1142e259fb229105fbe1ea"
+      "sha256": "f9d6ca2a2bc55b18a2c4233b620ca6821ea7c773aa3af03191a59f2fe968e78b"
     },
     "corePriority": {
       "file": "data/rank-tracker/SLV-PRIORITY-2026-08-12.json",
@@ -163,17 +163,17 @@
   },
   "summary": {
     "cities": 18,
-    "monitor": 4,
-    "requestInput": 14,
+    "monitor": 5,
+    "requestInput": 13,
     "protectedOrganicNumberOneQueries": 2,
     "protectedGoogleAiOverviewCitations": 1,
     "citiesPendingServiceAreaEvidence": 16,
     "citiesWithAllFourTargetedGscQueriesRequested": 18,
     "citiesAtSustainedGoal": 0,
     "laneCounts": {
-      "diagnose-url-consolidation-before-intent-change": 3,
+      "diagnose-url-consolidation-before-intent-change": 4,
       "observe-time-gated-slc-experiment": 1,
-      "owner-gated-core-integrity-then-single-variable-intent-test": 2,
+      "owner-gated-core-integrity-then-single-variable-intent-test": 1,
       "owner-gated-verified-identity-and-integrity-cleanup": 1,
       "protect-foothold-before-cleanup-or-intent-change": 2,
       "service-area-proof-and-targeted-gsc-before-intent-change": 9
@@ -275,7 +275,6 @@
         "gscRequestedQueries": 4,
         "gscReturnedQueries": 4,
         "gscAlternateNormalizedUrls": [
-          "framerestorationutah.com/locations/salt-lake-city/roof-repair",
           "framerestorationutah.com/locations/salt-lake-city/roof-replacement"
         ],
         "gscUrlDiagnosis": null,
@@ -1743,7 +1742,7 @@
         "intendedPageSelectedForEveryMeasuredRank": true,
         "gscState": "complete-request-with-unreturned-rows",
         "gscRequestedQueries": 4,
-        "gscReturnedQueries": 0,
+        "gscReturnedQueries": 1,
         "gscAlternateNormalizedUrls": [],
         "gscUrlDiagnosis": null,
         "serviceAreaStatus": "pending-current-profile-service-area-verification",
@@ -1811,8 +1810,8 @@
       "cohort": "core-measured",
       "page": "locations/draper.html",
       "panelId": "utah-draper-google-v1",
-      "lane": "owner-gated-core-integrity-then-single-variable-intent-test",
-      "decision": "Request input",
+      "lane": "diagnose-url-consolidation-before-intent-change",
+      "decision": "Monitor",
       "evidenceFeatures": {
         "observedAt": "2026-12-14T09:17:46.449Z",
         "organicRanks": [
@@ -1845,10 +1844,12 @@
         "googleAiOverviewOwnedQueries": [],
         "protectedOrganicNumberOneQueries": [],
         "intendedPageSelectedForEveryMeasuredRank": true,
-        "gscState": "complete-request-with-unreturned-rows",
+        "gscState": "url-competition-requires-diagnosis",
         "gscRequestedQueries": 4,
         "gscReturnedQueries": 3,
-        "gscAlternateNormalizedUrls": [],
+        "gscAlternateNormalizedUrls": [
+          "framerestorationutah.com/blog/draper/roof-replacement-permit-draper"
+        ],
         "gscUrlDiagnosis": null,
         "serviceAreaStatus": "pending-current-profile-service-area-verification",
         "identityProfile": "heber-keystone-cid",
@@ -1865,17 +1866,17 @@
         "leadValue": 2,
         "authorityValue": 7,
         "learningValue": 6,
-        "implementationCost": 5,
-        "complianceRisk": 8,
+        "implementationCost": 3,
+        "complianceRisk": 1,
         "customerBlockerRisk": 8,
         "maintenanceCost": 2,
         "sourceBiasRisk": 2,
         "recencyBiasRisk": 1
       },
-      "selectedAction": "Obtain current Salt Lake Valley service-area evidence for Draper's separate Maps lane and request the exact core cleanup approval; after a green production receipt and fresh baseline, activate at most the already-pinned single-title experiment with every other intent surface held constant.",
-      "gate": "service-area-evidence-plus-explicit-owner-cleanup-approval-then-separate-ranking-experiment-approval",
-      "ownerApprovalPhrase": "I explicitly approve editing and publishing the five-page integrity cleanup defined in PR #242 and the Millcreek storm-child identity correction defined in the pinned Millcreek scope amendment.",
-      "acceptanceCheck": "Keep only if at least two of the four fixed commercial queries return exact organic ranks within the top 30 in each of the final two weekly panels, with no integrity regression. A current receipt separately classifies Draper for CID 5689850818145735734.",
+      "selectedAction": "Keep Draper's intended page, redirects, canonicals, related routes, and visible intent unchanged while the named stale-slv-gsc-split-url-diagnosis warning is open; refresh the bounded split-URL diagnosis against the current GSC attribution snapshot before suppressing or opening a URL intervention.",
+      "gate": "current-split-url-diagnosis-required",
+      "ownerApprovalPhrase": null,
+      "acceptanceCheck": "A refreshed diagnosis names the current GSC snapshot hash and classifies Draper's alternate URL evidence before any redirect, canonical, noindex, deletion, title, H1, copy, schema, or internal-link change is considered.",
       "feedback": {
         "cadence": "weekly",
         "requiredComparablePanels": 4,
@@ -2049,9 +2050,9 @@
         "googleAiOverviewOwnedQueries": [],
         "protectedOrganicNumberOneQueries": [],
         "intendedPageSelectedForEveryMeasuredRank": true,
-        "gscState": "intended-url-only-for-all-returned-rows",
+        "gscState": "complete-request-with-unreturned-rows",
         "gscRequestedQueries": 4,
-        "gscReturnedQueries": 4,
+        "gscReturnedQueries": 3,
         "gscAlternateNormalizedUrls": [],
         "gscUrlDiagnosis": null,
         "serviceAreaStatus": "pending-current-profile-service-area-verification",
