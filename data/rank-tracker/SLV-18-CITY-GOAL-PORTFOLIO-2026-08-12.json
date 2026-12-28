@@ -64,7 +64,7 @@
     "exactCidMapsTargetsMeasured": 72,
     "exactCidMapsNumberOne": 0,
     "googleAiOverviewCitations": 1,
-    "googleAiOverviewsPresent": 18,
+    "googleAiOverviewsPresent": 14,
     "consumerAiCompleteCityPanels": 0,
     "citiesAtSustainedGoal": 0
   },
@@ -129,7 +129,48 @@
       "identityEvidence": "verified-profile-identity-city",
       "serviceAreaStatus": "verified-profile-identity-city",
       "current": {
-        "observedAt": "2026-12-14T09:17:46.449Z",
+        "observedAt": "2026-12-28T09:14:03.771Z",
+        "organicRanks": [
+          null,
+          25,
+          22,
+          null
+        ],
+        "selectedOrganicUrls": [
+          null,
+          "https://www.framerestorationutah.com/locations/salt-lake-city",
+          "https://www.framerestorationutah.com/locations/salt-lake-city",
+          null
+        ],
+        "exactCidMapsRanks": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "googleAiOverview": {
+          "present": 1,
+          "ownedCitations": 0
+        },
+        "consumerAi": "configured-scheduled-unmeasured-invalid-provider-credential"
+      },
+      "phase": "observe-existing-experiment",
+      "nextPermittedAction": "Run the fixed weekly Google panel and, after credential replacement, the fixed consumer-AI panel; do not change the page before 2026-09-09T04:40:58Z.",
+      "rankSource": "data/rank-tracker/latest.json"
+    },
+    {
+      "priority": 1,
+      "goalId": "slv-millcreek-number-one-v1",
+      "city": "Millcreek",
+      "slug": "millcreek",
+      "page": "locations/millcreek.html",
+      "panelId": "utah-millcreek-google-v1",
+      "cohort": "core-measured",
+      "measurementStatus": "measured",
+      "identityEvidence": "verified-profile-saved-service-area",
+      "serviceAreaStatus": "saved-service-area-observed",
+      "current": {
+        "observedAt": "2026-12-28T09:14:03.771Z",
         "organicRanks": [
           null,
           null,
@@ -154,47 +195,6 @@
         },
         "consumerAi": "configured-scheduled-unmeasured-invalid-provider-credential"
       },
-      "phase": "observe-existing-experiment",
-      "nextPermittedAction": "Run the fixed weekly Google panel and, after credential replacement, the fixed consumer-AI panel; do not change the page before 2026-09-09T04:40:58Z.",
-      "rankSource": "data/rank-tracker/latest.json"
-    },
-    {
-      "priority": 1,
-      "goalId": "slv-millcreek-number-one-v1",
-      "city": "Millcreek",
-      "slug": "millcreek",
-      "page": "locations/millcreek.html",
-      "panelId": "utah-millcreek-google-v1",
-      "cohort": "core-measured",
-      "measurementStatus": "measured",
-      "identityEvidence": "verified-profile-saved-service-area",
-      "serviceAreaStatus": "saved-service-area-observed",
-      "current": {
-        "observedAt": "2026-12-14T09:17:46.449Z",
-        "organicRanks": [
-          null,
-          null,
-          17,
-          null
-        ],
-        "selectedOrganicUrls": [
-          null,
-          null,
-          "https://www.framerestorationutah.com/locations/millcreek",
-          null
-        ],
-        "exactCidMapsRanks": [
-          null,
-          null,
-          null,
-          null
-        ],
-        "googleAiOverview": {
-          "present": 3,
-          "ownedCitations": 0
-        },
-        "consumerAi": "configured-scheduled-unmeasured-invalid-provider-credential"
-      },
       "phase": "first-after-public-integrity-cleanup",
       "nextPermittedAction": "Preserve the first AIO foothold, replace the consumer-AI key, and prepare the claim/identity cleanup; publish only after explicit approval and the full release gate.",
       "rankSource": "data/rank-tracker/panels/millcreek/latest.json"
@@ -211,11 +211,11 @@
       "identityEvidence": "documented-slv-target-measurement-only",
       "serviceAreaStatus": "pending-current-profile-service-area-verification",
       "current": {
-        "observedAt": "2026-12-14T09:17:46.449Z",
+        "observedAt": "2026-12-28T09:14:03.771Z",
         "organicRanks": [
           null,
           null,
-          7,
+          13,
           null
         ],
         "selectedOrganicUrls": [
@@ -252,17 +252,17 @@
       "identityEvidence": "documented-slv-target-measurement-only",
       "serviceAreaStatus": "pending-current-profile-service-area-verification",
       "current": {
-        "observedAt": "2026-12-14T09:17:46.449Z",
+        "observedAt": "2026-12-28T09:14:03.771Z",
         "organicRanks": [
-          8,
           null,
           null,
+          7,
           null
         ],
         "selectedOrganicUrls": [
+          null,
+          null,
           "https://www.framerestorationutah.com/blog/holladay/roof-replacement-holladay-utah",
-          null,
-          null,
           null
         ],
         "exactCidMapsRanks": [
@@ -272,7 +272,7 @@
           null
         ],
         "googleAiOverview": {
-          "present": 2,
+          "present": 1,
           "ownedCitations": 0
         },
         "consumerAi": "configured-manual-unmeasured-invalid-provider-credential"
@@ -293,18 +293,18 @@
       "identityEvidence": "documented-slv-target-measurement-only",
       "serviceAreaStatus": "pending-current-profile-service-area-verification",
       "current": {
-        "observedAt": "2026-12-14T09:17:46.449Z",
+        "observedAt": "2026-12-28T09:14:03.771Z",
         "organicRanks": [
-          5,
-          10,
-          14,
-          3
+          17,
+          20,
+          4,
+          22
         ],
         "selectedOrganicUrls": [
-          "https://www.framerestorationutah.com/blog/cottonwood-heights/roof-replacement-cottonwood-heights-utah",
+          "https://www.framerestorationutah.com/locations/cottonwood-heights",
           "https://www.framerestorationutah.com/locations/cottonwood-heights",
           "https://www.framerestorationutah.com/blog/cottonwood-heights/roof-replacement-cottonwood-heights-utah",
-          "https://www.framerestorationutah.com/blog/cottonwood-heights/roof-replacement-cottonwood-heights-utah"
+          "https://www.framerestorationutah.com/locations/cottonwood-heights"
         ],
         "exactCidMapsRanks": [
           null,
@@ -334,17 +334,17 @@
       "identityEvidence": "documented-slv-target-measurement-only",
       "serviceAreaStatus": "pending-current-profile-service-area-verification",
       "current": {
-        "observedAt": "2026-12-14T09:17:46.449Z",
+        "observedAt": "2026-12-28T09:14:03.771Z",
         "organicRanks": [
           null,
-          null,
-          null,
+          25,
+          20,
           null
         ],
         "selectedOrganicUrls": [
           null,
-          null,
-          null,
+          "https://www.framerestorationutah.com/locations/draper",
+          "https://www.framerestorationutah.com/locations/draper",
           null
         ],
         "exactCidMapsRanks": [
@@ -354,7 +354,7 @@
           null
         ],
         "googleAiOverview": {
-          "present": 3,
+          "present": 2,
           "ownedCitations": 0
         },
         "consumerAi": "configured-manual-unmeasured-invalid-provider-credential"

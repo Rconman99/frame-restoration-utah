@@ -80,15 +80,15 @@
   "sources": {
     "portfolio": {
       "file": "data/rank-tracker/SLV-18-CITY-GOAL-PORTFOLIO-2026-08-12.json",
-      "sha256": "3282e668608089ffcfeb59dfbac3248b8f491725eed7b2ab19741766bfba2da8"
+      "sha256": "5598769d45fc01abe20be50e3c506bf9a2214c96e5eaabb611bb36c431041876"
     },
     "weeklyDecisions": {
       "file": "data/rank-tracker/SLV-WEEKLY-DECISIONS-2026-08-12.json",
-      "sha256": "76d56a2bed9df04b6f7f25cad9d172a7bf03c90f2a1eed320bdd8e1bf7962e66"
+      "sha256": "d705dec62b4976c257b152f22a76c0176c2d7448aa392d5c1cb03a18ca41f557"
     },
     "gscAttribution": {
       "file": "data/rank-tracker/SLV-GSC-URL-ATTRIBUTION-LATEST.json",
-      "sha256": "71682a1ff92e8bc6dc95ede65a6d0ba8d16a19b5ad21f2de63428554c9855622"
+      "sha256": "4b93cff87e9d26ef0589b6b557aed95398b952209a0782a13f28d836f97aa9d6"
     },
     "gscSplitUrlDiagnosis": {
       "file": "data/rank-tracker/SLV-GSC-SPLIT-URL-DIAGNOSIS-2026-08-12.json",
@@ -96,19 +96,19 @@
     },
     "displacement": {
       "file": "data/rank-tracker/SLV-COMPETITOR-DISPLACEMENT-2026-08-12.json",
-      "sha256": "8385226bfbfe5810372a140d990bda254ba7d6a454bfae27ef959940992d3bb5"
+      "sha256": "b2376673fcd4cf33c041fc3958b7f1f3abb9eb92fa6014e77b19f150c34854c1"
     },
     "entityHealth": {
       "file": "data/rank-tracker/SLV-ENTITY-HEALTH-2026-08-12.json",
-      "sha256": "fe5b23eff3ef30ee83943fae0d10b5bbfcdb865c18397afff71b6ab51186fab9"
+      "sha256": "cbfec50b57a6ef7b00cdfc7d334349386a08765342b8717b336162b521ed770c"
     },
     "mapsReadiness": {
       "file": "data/rank-tracker/SLV-MAPS-READINESS-2026-08-12.json",
-      "sha256": "cb352618bbc1e6034c0cba578c2a4d659c5b528d81e77e77546dbae2bd6908ec"
+      "sha256": "8c40308d91b2fccd87a6e1e5ecef34304766e05db2d08d6ec6adc2571458d0f9"
     },
     "expansionArchitecture": {
       "file": "data/rank-tracker/SLV-EXPANSION-ARCHITECTURE-2026-08-12.json",
-      "sha256": "6e3b87df2c22cc2b2007d5b53047dd0f896bc32371a27239628ca07632a3f701"
+      "sha256": "e382fdfd30817de38084d28886d6ecf81cef7aacb8dd8e8a8171edc341119bd6"
     },
     "corePriority": {
       "file": "data/rank-tracker/SLV-PRIORITY-2026-08-12.json",
@@ -240,25 +240,25 @@
       "lane": "observe-time-gated-slc-experiment",
       "decision": "Monitor",
       "evidenceFeatures": {
-        "observedAt": "2026-12-14T09:17:46.449Z",
+        "observedAt": "2026-12-28T09:14:03.771Z",
         "organicRanks": [
           null,
-          null,
-          null,
+          25,
+          22,
           null
         ],
-        "bestMeasuredOrganicRank": null,
-        "measuredMeanOrganicRank": null,
+        "bestMeasuredOrganicRank": 22,
+        "measuredMeanOrganicRank": 23.5,
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
         "mapsReadinessLane": "exact-cid-review-and-owner-profile-audit",
         "dominantMapsDisplacer": {
-          "name": "Shingle Pro Roofing",
-          "cid": "9926634112120129216",
-          "domain": "shingleproroofing.com",
+          "name": "Whitaker Roofing Services",
+          "cid": "11316815627233980109",
+          "domain": "whitakerroofing.com",
           "appearances": 4,
-          "numberOneQueries": 3,
+          "numberOneQueries": 2,
           "bestRank": 1,
           "keywords": [
             "roofing contractor salt lake city",
@@ -267,7 +267,7 @@
             "roofer salt lake city"
           ]
         },
-        "googleAiOverviewsPresent": 4,
+        "googleAiOverviewsPresent": 1,
         "googleAiOverviewOwnedQueries": [],
         "protectedOrganicNumberOneQueries": [],
         "intendedPageSelectedForEveryMeasuredRank": true,
@@ -284,13 +284,13 @@
         "architectureState": "not-separately-diagnosed",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-scheduled-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 19,
+        "comparableWeeklyGooglePanels": 20,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
         "businessValue": 10,
         "confidence": 8,
-        "leadValue": 2,
+        "leadValue": 3,
         "authorityValue": 7,
         "learningValue": 6,
         "implementationCost": 1,
@@ -344,15 +344,15 @@
       "lane": "owner-gated-verified-identity-and-integrity-cleanup",
       "decision": "Request input",
       "evidenceFeatures": {
-        "observedAt": "2026-12-14T09:17:46.449Z",
+        "observedAt": "2026-12-28T09:14:03.771Z",
         "organicRanks": [
           null,
           null,
-          17,
+          null,
           null
         ],
-        "bestMeasuredOrganicRank": 17,
-        "measuredMeanOrganicRank": 17,
+        "bestMeasuredOrganicRank": null,
+        "measuredMeanOrganicRank": null,
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
@@ -371,7 +371,7 @@
             "roofer millcreek"
           ]
         },
-        "googleAiOverviewsPresent": 3,
+        "googleAiOverviewsPresent": 4,
         "googleAiOverviewOwnedQueries": [],
         "protectedOrganicNumberOneQueries": [],
         "intendedPageSelectedForEveryMeasuredRank": true,
@@ -386,13 +386,13 @@
         "architectureState": "not-evidenced",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-scheduled-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 19,
+        "comparableWeeklyGooglePanels": 20,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
         "businessValue": 10,
         "confidence": 8,
-        "leadValue": 3,
+        "leadValue": 2,
         "authorityValue": 7,
         "learningValue": 6,
         "implementationCost": 5,
@@ -658,15 +658,15 @@
       "lane": "owner-gated-core-integrity-then-single-variable-intent-test",
       "decision": "Request input",
       "evidenceFeatures": {
-        "observedAt": "2026-12-14T09:17:46.449Z",
+        "observedAt": "2026-12-28T09:14:03.771Z",
         "organicRanks": [
           null,
           null,
-          7,
+          13,
           null
         ],
-        "bestMeasuredOrganicRank": 7,
-        "measuredMeanOrganicRank": 7,
+        "bestMeasuredOrganicRank": 13,
+        "measuredMeanOrganicRank": 13,
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
@@ -700,13 +700,13 @@
         "architectureState": "not-evidenced",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 19,
+        "comparableWeeklyGooglePanels": 20,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
         "businessValue": 10,
         "confidence": 6,
-        "leadValue": 7,
+        "leadValue": 5,
         "authorityValue": 7,
         "learningValue": 6,
         "implementationCost": 5,
@@ -763,23 +763,23 @@
       "lane": "diagnose-url-consolidation-before-intent-change",
       "decision": "Monitor",
       "evidenceFeatures": {
-        "observedAt": "2026-12-14T09:17:46.449Z",
+        "observedAt": "2026-12-28T09:14:03.771Z",
         "organicRanks": [
-          8,
           null,
           null,
+          7,
           null
         ],
-        "bestMeasuredOrganicRank": 8,
-        "measuredMeanOrganicRank": 8,
+        "bestMeasuredOrganicRank": 7,
+        "measuredMeanOrganicRank": 7,
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
         "mapsReadinessLane": "service-area-proof-before-exact-cid-planning",
         "dominantMapsDisplacer": {
-          "name": "True North Roofing",
-          "cid": "5387650211366766810",
-          "domain": "truenorthroof.com",
+          "name": "Utah Roofing Pros",
+          "cid": "4118570990011609504",
+          "domain": "utahroofingpros.com",
           "appearances": 4,
           "numberOneQueries": 2,
           "bestRank": 1,
@@ -790,7 +790,7 @@
             "roofer holladay"
           ]
         },
-        "googleAiOverviewsPresent": 2,
+        "googleAiOverviewsPresent": 1,
         "googleAiOverviewOwnedQueries": [],
         "protectedOrganicNumberOneQueries": [],
         "intendedPageSelectedForEveryMeasuredRank": false,
@@ -808,7 +808,7 @@
         "architectureState": "not-evidenced",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 19,
+        "comparableWeeklyGooglePanels": 20,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
@@ -871,15 +871,15 @@
       "lane": "diagnose-url-consolidation-before-intent-change",
       "decision": "Monitor",
       "evidenceFeatures": {
-        "observedAt": "2026-12-14T09:17:46.449Z",
+        "observedAt": "2026-12-28T09:14:03.771Z",
         "organicRanks": [
-          5,
-          10,
-          14,
-          3
+          17,
+          20,
+          4,
+          22
         ],
-        "bestMeasuredOrganicRank": 3,
-        "measuredMeanOrganicRank": 8,
+        "bestMeasuredOrganicRank": 4,
+        "measuredMeanOrganicRank": 15.75,
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
@@ -915,13 +915,13 @@
         "architectureState": "not-evidenced",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 19,
+        "comparableWeeklyGooglePanels": 20,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
         "businessValue": 10,
         "confidence": 6,
-        "leadValue": 9,
+        "leadValue": 8,
         "authorityValue": 7,
         "learningValue": 6,
         "implementationCost": 3,
@@ -1813,15 +1813,15 @@
       "lane": "diagnose-url-consolidation-before-intent-change",
       "decision": "Monitor",
       "evidenceFeatures": {
-        "observedAt": "2026-12-14T09:17:46.449Z",
+        "observedAt": "2026-12-28T09:14:03.771Z",
         "organicRanks": [
           null,
-          null,
-          null,
+          25,
+          20,
           null
         ],
-        "bestMeasuredOrganicRank": null,
-        "measuredMeanOrganicRank": null,
+        "bestMeasuredOrganicRank": 20,
+        "measuredMeanOrganicRank": 22.5,
         "exactCidMapsNumberOne": 0,
         "exactCidMapsReturned": 0,
         "mapsPacksPresent": 4,
@@ -1840,7 +1840,7 @@
             "roofer draper"
           ]
         },
-        "googleAiOverviewsPresent": 3,
+        "googleAiOverviewsPresent": 2,
         "googleAiOverviewOwnedQueries": [],
         "protectedOrganicNumberOneQueries": [],
         "intendedPageSelectedForEveryMeasuredRank": true,
@@ -1857,13 +1857,13 @@
         "architectureState": "not-evidenced",
         "protectedRelatedRoutes": [],
         "consumerAiState": "configured-manual-unmeasured-invalid-provider-credential",
-        "comparableWeeklyGooglePanels": 19,
+        "comparableWeeklyGooglePanels": 20,
         "comparableWeeklyConsumerAiPanels": 0
       },
       "scoreVector": {
         "businessValue": 10,
         "confidence": 6,
-        "leadValue": 2,
+        "leadValue": 3,
         "authorityValue": 7,
         "learningValue": 6,
         "implementationCost": 3,

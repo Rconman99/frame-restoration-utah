@@ -19,48 +19,48 @@
         "city": "Salt Lake City",
         "panelId": "utah-salt-lake-city-google-v1",
         "file": "data/rank-tracker/latest.json",
-        "sha256": "21b4b38ccfeffcadb16fa859c167f75a6ba55858702a2b9a40fe0c95192c6e2d",
-        "observedAt": "2026-12-14T09:17:46.449Z"
+        "sha256": "fcace0af41d43a862ec6c7cb247a28e2933093110d5c460ed5f0be3e99d56f79",
+        "observedAt": "2026-12-28T09:14:03.771Z"
       },
       {
         "cohort": "core-weekly",
         "city": "Cottonwood Heights",
         "panelId": "utah-cottonwood-heights-google-v1",
         "file": "data/rank-tracker/panels/cottonwood-heights/latest.json",
-        "sha256": "3790bc107cc75957cbda90630dbd4f5aba13b919981420a6ba735cd35bde7f16",
-        "observedAt": "2026-12-14T09:17:46.449Z"
+        "sha256": "63b5052266dd39c585badba6c84185b8a7b302987ee579c757c220a61e4d334e",
+        "observedAt": "2026-12-28T09:14:03.771Z"
       },
       {
         "cohort": "core-weekly",
         "city": "Holladay",
         "panelId": "utah-holladay-google-v1",
         "file": "data/rank-tracker/panels/holladay/latest.json",
-        "sha256": "a0b0ee46c4f9bab2ddc895c3355ffd64d0673b6ebbc18320144f2b4b8488fe13",
-        "observedAt": "2026-12-14T09:17:46.449Z"
+        "sha256": "76606a2827b344501dadd21be6280aabd3b99087cecea309df22069dd6216735",
+        "observedAt": "2026-12-28T09:14:03.771Z"
       },
       {
         "cohort": "core-weekly",
         "city": "Millcreek",
         "panelId": "utah-millcreek-google-v1",
         "file": "data/rank-tracker/panels/millcreek/latest.json",
-        "sha256": "f897cf87c925d8da8f42fbb4cff3cd110c190434e478258ba37040e00a910c3e",
-        "observedAt": "2026-12-14T09:17:46.449Z"
+        "sha256": "aef06864928601c55769f0c768cea3956d5818040bc1f8f6a89d719ad38b48f3",
+        "observedAt": "2026-12-28T09:14:03.771Z"
       },
       {
         "cohort": "core-weekly",
         "city": "Sandy",
         "panelId": "utah-sandy-google-v1",
         "file": "data/rank-tracker/panels/sandy/latest.json",
-        "sha256": "770a92ca34581e214d600a667c4ab92f0df348ee452acbcc05adb5cd075950d3",
-        "observedAt": "2026-12-14T09:17:46.449Z"
+        "sha256": "6e3dc3291b239aa1cf1b359cfe63fcfa8901a1d1b74ad361d9bfac7ce5aa9efe",
+        "observedAt": "2026-12-28T09:14:03.771Z"
       },
       {
         "cohort": "core-weekly",
         "city": "Draper",
         "panelId": "utah-draper-google-v1",
         "file": "data/rank-tracker/panels/draper/latest.json",
-        "sha256": "f88966be37fa2d605a03a4117315543253fa4c20217f1fa80c484c12a765c617",
-        "observedAt": "2026-12-14T09:17:46.449Z"
+        "sha256": "35d8369236779a7826426af7c032531e3619ed91d0bd31577ee169cdf7f074be",
+        "observedAt": "2026-12-28T09:14:03.771Z"
       },
       {
         "cohort": "expansion-manual-baseline",
@@ -163,27 +163,45 @@
   "score": {
     "organicNumberOne": 2,
     "organicDisplacedOrOutsideDepth": 70,
-    "organicOutsideMeasuredDepth": 22,
+    "organicOutsideMeasuredDepth": 19,
     "mapsPacksPresent": 71,
     "mapsPacksAbsent": 1,
     "exactCidMapsNumberOne": 0,
     "exactCidNotNumberOne": 72,
-    "googleAiOverviewsPresent": 18,
+    "googleAiOverviewsPresent": 14,
     "googleAiOverviewCitations": 1,
-    "googleAiOverviewsWithoutFrameCitation": 17
+    "googleAiOverviewsWithoutFrameCitation": 13
   },
   "recurringDisplacers": {
     "organicNumberOneDomains": [
       {
         "domain": "xperienceroofing.com",
-        "sampleUrl": "https://xperienceroofing.com/locations/sandy-ut",
-        "sampleTitle": "Roofing in Sandy, UT — Roof Repair & Replacement",
+        "sampleUrl": "https://xperienceroofing.com/locations/holladay-ut",
+        "sampleTitle": "Roofing in Holladay, UT — Roof Repair & Replacement",
+        "numberOneQueries": 9
+      },
+      {
+        "domain": "gaf.com",
+        "sampleUrl": "https://www.gaf.com/en-us/roofing-contractors/residential/usa/ut/salt-lake-city?srsltid=AY6E9613lZmcOuq-3SCthenyojvzSNxY5PbpHrs4K79urvkdGrcQ3Y4e",
+        "sampleTitle": "Best Roofers in Salt Lake City, UT | GAF Roofing Contractors",
         "numberOneQueries": 8
       },
       {
         "domain": "m.yelp.com",
-        "sampleUrl": "https://m.yelp.com/biz/the-roof-builders-salt-lake-city",
-        "sampleTitle": "THE ROOF BUILDERS - Updated November 2026",
+        "sampleUrl": "https://m.yelp.com/search?cflt=roofing&find_loc=Salt+Lake+City%2C+UT",
+        "sampleTitle": "THE BEST 10 ROOFING IN SALT LAKE CITY, UT - (2026 GUIDE)",
+        "numberOneQueries": 8
+      },
+      {
+        "domain": "yelp.com",
+        "sampleUrl": "https://www.yelp.com/search?cflt=roofing&find_loc=Millcreek%2C+UT",
+        "sampleTitle": "THE BEST 10 ROOFING IN MILLCREEK, UT - (2026 GUIDE)",
+        "numberOneQueries": 7
+      },
+      {
+        "domain": "roofingutah.com",
+        "sampleUrl": "https://roofingutah.com/cottonwood-heights-roofing/",
+        "sampleTitle": "Roofing Contractor in Cottonwood Heights, UT",
         "numberOneQueries": 6
       },
       {
@@ -193,12 +211,6 @@
         "numberOneQueries": 6
       },
       {
-        "domain": "gaf.com",
-        "sampleUrl": "https://www.gaf.com/en-us/roofing-contractors/residential/usa/ut/midvale",
-        "sampleTitle": "Best Roofers in Midvale, UT | GAF Roofing Contractors",
-        "numberOneQueries": 5
-      },
-      {
         "domain": "infinityroofer.com",
         "sampleUrl": "https://www.infinityroofer.com/west-valley-city-ut/",
         "sampleTitle": "West Valley City Roofing Company",
@@ -211,9 +223,9 @@
         "numberOneQueries": 4
       },
       {
-        "domain": "bbb.org",
-        "sampleUrl": "https://www.bbb.org/us/ut/valley-city/category/roofing-contractors",
-        "sampleTitle": "Roofing Contractors in UT",
+        "domain": "builtbynorthridge.com",
+        "sampleUrl": "https://builtbynorthridge.com/roofing-utah/holladay",
+        "sampleTitle": "Roofing Contractor Holladay, UT | Northridge",
         "numberOneQueries": 3
       },
       {
@@ -229,40 +241,10 @@
         "numberOneQueries": 3
       },
       {
-        "domain": "roofingutah.com",
-        "sampleUrl": "https://roofingutah.com/cottonwood-heights-roofing/",
-        "sampleTitle": "Roofing Contractor in Cottonwood Heights, UT",
-        "numberOneQueries": 3
-      },
-      {
         "domain": "spmroofing.com",
         "sampleUrl": "https://spmroofing.com/roofing-company-in-magna-ut",
         "sampleTitle": "Roofing Company in Magna, UT",
         "numberOneQueries": 3
-      },
-      {
-        "domain": "facebook.com",
-        "sampleUrl": "https://www.facebook.com/marketplace/item/1208846635042241/",
-        "sampleTitle": "Roofing Installation & Repair Services|Roof Leak Fix • New Roof Setup",
-        "numberOneQueries": 2
-      },
-      {
-        "domain": "mapquest.com",
-        "sampleUrl": "https://www.mapquest.com/us/utah/roof-rite-471738545",
-        "sampleTitle": "Roof Rite - Salt Lake City",
-        "numberOneQueries": 2
-      },
-      {
-        "domain": "modernize.com",
-        "sampleUrl": "https://modernize.com/near-me?find=local-roofing-repair&location=Draper,UT",
-        "sampleTitle": "Top Local Roofing Repair Pros In Draper, UT",
-        "numberOneQueries": 2
-      },
-      {
-        "domain": "todayshomeowner.com",
-        "sampleUrl": "https://todayshomeowner.com/near-me/utah/millcreek/roofing/",
-        "sampleTitle": "10 Best Roofers in Millcreek, UT",
-        "numberOneQueries": 2
       },
       {
         "domain": "amcoroof.com",
@@ -277,45 +259,9 @@
         "numberOneQueries": 1
       },
       {
-        "domain": "bartlettroofs.com",
-        "sampleUrl": "https://bartlettroofs.com/blog/the-10-best-roofing-companies-in-salt-lake-city/",
-        "sampleTitle": "The 10 Best Roofing Companies in Salt Lake City",
-        "numberOneQueries": 1
-      },
-      {
-        "domain": "draperroofers.com",
-        "sampleUrl": "https://draperroofers.com/commercial-roof-installation-american-fork-ut",
-        "sampleTitle": "Get Commercial Roof Installation in American Fork, UT",
-        "numberOneQueries": 1
-      },
-      {
-        "domain": "g.co",
-        "sampleUrl": "https://g.co/kgs/KaM5A32",
-        "sampleTitle": "https://g.co/kgs/KaM5A32",
-        "numberOneQueries": 1
-      },
-      {
-        "domain": "nextlevelroofingllc.org",
-        "sampleUrl": "https://nextlevelroofingllc.org/locations/holladay",
-        "sampleTitle": "Roofing in Holladay, UT",
-        "numberOneQueries": 1
-      },
-      {
-        "domain": "northsaltlakeroofing.com",
-        "sampleUrl": "https://northsaltlakeroofing.com/roof-service-sandy-ut",
-        "sampleTitle": "Reliable Roof Service in Sandy, UT for Repairs & Maintenance",
-        "numberOneQueries": 1
-      },
-      {
-        "domain": "reimagineroofing.com",
-        "sampleUrl": "https://www.reimagineroofing.com/locations/millcreek-utah/",
-        "sampleTitle": "Millcreek, Utah",
-        "numberOneQueries": 1
-      },
-      {
-        "domain": "roofclaim.com",
-        "sampleUrl": "https://roofclaim.com/cn/utah/salt-lake-city-ut/",
-        "sampleTitle": "Best Roofing Contractor Salt Lake City, UT",
+        "domain": "facebook.com",
+        "sampleUrl": "https://www.facebook.com/theroofingcontractorllc/",
+        "sampleTitle": "The Roofing Contractor | Bluffdale UT",
         "numberOneQueries": 1
       },
       {
@@ -325,15 +271,9 @@
         "numberOneQueries": 1
       },
       {
-        "domain": "royaldaneroofing.com",
-        "sampleUrl": "https://royaldaneroofing.com/siding-repair-in-holladay/",
-        "sampleTitle": "Siding Repair | Holladay, UT - Royal Dane Roofing",
-        "numberOneQueries": 1
-      },
-      {
-        "domain": "utahroofing.com",
-        "sampleUrl": "https://utahroofing.com/locations/sandy/",
-        "sampleTitle": "Roofing Sandy, UT",
+        "domain": "threebrothersllc.com",
+        "sampleUrl": "https://www.threebrothersllc.com/millcreek-ut",
+        "sampleTitle": "Millcreek, UT - Roofing, Siding & Window Services - Three Brothers",
         "numberOneQueries": 1
       },
       {
@@ -341,44 +281,44 @@
         "sampleUrl": "https://whitakerroofing.com/",
         "sampleTitle": "Whitaker Roofing — Utah's Trust-First Roofer | 4.9",
         "numberOneQueries": 1
-      },
-      {
-        "domain": "yelp.com",
-        "sampleUrl": "https://www.yelp.com/search?cflt=roofing&find_loc=Millcreek%2C+UT",
-        "sampleTitle": "THE BEST 10 ROOFING IN MILLCREEK, UT - (2026 GUIDE)",
-        "numberOneQueries": 1
       }
     ],
     "organicTopThreeDomains": [
       {
         "domain": "m.yelp.com",
-        "sampleUrl": "https://m.yelp.com/search?find_desc=Roof+Repair&find_loc=City+of+South+Salt+Lake%2C+Salt+Lake+City%2C+UT",
-        "sampleTitle": "Best Roof Repair near City of South Salt Lake, Salt Lake City, UT",
-        "topThreeAppearances": 20
+        "sampleUrl": "https://m.yelp.com/search?cflt=roofing&find_loc=Salt+Lake+City%2C+UT",
+        "sampleTitle": "THE BEST 10 ROOFING IN SALT LAKE CITY, UT - (2026 GUIDE)",
+        "topThreeAppearances": 23
       },
       {
         "domain": "gaf.com",
-        "sampleUrl": "https://www.gaf.com/en-us/roofing-contractors/residential/usa/ut/sandy?srsltid=AY6E962rAZDhO1yTgHPsNTHTsiQeibGkF9HNwtnqlwOW1EuSW_tdIq29",
-        "sampleTitle": "Best Roofers in Sandy, UT | GAF Roofing Contractors",
-        "topThreeAppearances": 13
+        "sampleUrl": "https://www.gaf.com/en-us/roofing-contractors/residential/usa/ut/salt-lake-city?srsltid=AY6E9613lZmcOuq-3SCthenyojvzSNxY5PbpHrs4K79urvkdGrcQ3Y4e",
+        "sampleTitle": "Best Roofers in Salt Lake City, UT | GAF Roofing Contractors",
+        "topThreeAppearances": 19
+      },
+      {
+        "domain": "yelp.com",
+        "sampleUrl": "https://www.yelp.com/search?cflt=roofing&find_loc=Cottonwood+Heights%2C+UT+84047",
+        "sampleTitle": "THE BEST 10 ROOFING NEAR COTTONWOOD HEIGHTS, UT 84047",
+        "topThreeAppearances": 18
+      },
+      {
+        "domain": "xperienceroofing.com",
+        "sampleUrl": "https://xperienceroofing.com/locations/cottonwood-heights-ut",
+        "sampleTitle": "Roofing in Cottonwood Heights, UT — Roof Repair & Replacement",
+        "topThreeAppearances": 16
       },
       {
         "domain": "shingleproroofing.com",
         "sampleUrl": "https://www.shingleproroofing.com/areas-we-serve/roofing-in-cottonwood-heights-utah/",
         "sampleTitle": "Roofing in Cottonwood Heights, Utah -",
-        "topThreeAppearances": 13
+        "topThreeAppearances": 15
       },
       {
-        "domain": "xperienceroofing.com",
-        "sampleUrl": "https://xperienceroofing.com/locations/sandy-ut",
-        "sampleTitle": "Roofing in Sandy, UT — Roof Repair & Replacement",
-        "topThreeAppearances": 10
-      },
-      {
-        "domain": "yelp.com",
-        "sampleUrl": "https://www.yelp.com/questions/loc/salt-lake-city-ut/roof-installation-services",
-        "sampleTitle": "Best Roof Installation Services in Salt Lake City, UT",
-        "topThreeAppearances": 10
+        "domain": "roofingutah.com",
+        "sampleUrl": "https://roofingutah.com/cottonwood-heights-roofing/",
+        "sampleTitle": "Roofing Contractor in Cottonwood Heights, UT",
+        "topThreeAppearances": 12
       },
       {
         "domain": "reroofit.com",
@@ -387,51 +327,63 @@
         "topThreeAppearances": 9
       },
       {
-        "domain": "roofingutah.com",
-        "sampleUrl": "https://roofingutah.com/cottonwood-heights-roofing/",
-        "sampleTitle": "Roofing Contractor in Cottonwood Heights, UT",
-        "topThreeAppearances": 9
-      },
-      {
-        "domain": "bbb.org",
-        "sampleUrl": "https://www.bbb.org/us/ut/valley-city/category/roofing-contractors",
-        "sampleTitle": "Roofing Contractors in UT",
-        "topThreeAppearances": 8
-      },
-      {
-        "domain": "homeadvisor.com",
-        "sampleUrl": "https://www.homeadvisor.com/rated.DoneRightExteriors.150481954.html",
-        "sampleTitle": "Done Right Exteriors Reviews - Holladay, UT",
-        "topThreeAppearances": 7
-      },
-      {
-        "domain": "rooval-roofing.com",
-        "sampleUrl": "https://rooval-roofing.com/roofing-holladay-utah/",
-        "sampleTitle": "Licensed Roofing Contractor in Holladay, UT",
+        "domain": "builtbynorthridge.com",
+        "sampleUrl": "https://builtbynorthridge.com/roofing-utah/cottonwood-heights",
+        "sampleTitle": "Roofing Contractor Cottonwood Heights, UT | Northridge",
         "topThreeAppearances": 6
       },
       {
-        "domain": "bartlettroofs.com",
-        "sampleUrl": "https://bartlettroofs.com/blog/the-10-best-roofing-companies-in-salt-lake-city/",
-        "sampleTitle": "The 10 Best Roofing Companies in Salt Lake City",
+        "domain": "spmroofing.com",
+        "sampleUrl": "https://spmroofing.com/millcreek-ut-roofing-company",
+        "sampleTitle": "Roofing Company in Millcreek, UT",
+        "topThreeAppearances": 6
+      },
+      {
+        "domain": "threebrothersllc.com",
+        "sampleUrl": "https://www.threebrothersllc.com/millcreek-ut",
+        "sampleTitle": "Millcreek, UT - Roofing, Siding & Window Services - Three Brothers",
+        "topThreeAppearances": 6
+      },
+      {
+        "domain": "homeadvisor.com",
+        "sampleUrl": "https://www.homeadvisor.com/c.Roofing.Sandy.UT.-12061.html",
+        "sampleTitle": "Top-Rated Roofing Services Experts in Sandy, UT",
         "topThreeAppearances": 5
       },
       {
-        "domain": "facebook.com",
-        "sampleUrl": "https://www.facebook.com/roofersaltlakecity/",
-        "sampleTitle": "Roofing Salt Lake City",
-        "topThreeAppearances": 5
-      },
-      {
-        "domain": "rooftek.com",
-        "sampleUrl": "https://rooftek.com/location-home/northern-utah/millcreek-ut/roof-repair/",
-        "sampleTitle": "Roof Repair Millcreek, UT | Free Estimates",
+        "domain": "legacyroofingutah.com",
+        "sampleUrl": "https://www.legacyroofingutah.com/draper",
+        "sampleTitle": "Draper Roofer & Roofing Contractor",
         "topThreeAppearances": 5
       },
       {
         "domain": "amcoroof.com",
         "sampleUrl": "https://www.amcoroof.com/",
         "sampleTitle": "Best Roofing Company in Utah | Salt Lake City Roofers & Roofing ...",
+        "topThreeAppearances": 4
+      },
+      {
+        "domain": "bartlettroofs.com",
+        "sampleUrl": "https://bartlettroofs.com/service-areas/herriman-ut/",
+        "sampleTitle": "Top Roofers in Herriman, UT",
+        "topThreeAppearances": 4
+      },
+      {
+        "domain": "dryinside.com",
+        "sampleUrl": "https://dryinside.com/locations/millcreek-ut/",
+        "sampleTitle": "Roofing Millcreek UT | Roof Repair & Replacement | DryInside",
+        "topThreeAppearances": 4
+      },
+      {
+        "domain": "facebook.com",
+        "sampleUrl": "https://www.facebook.com/fb-answers/cottonwood-heights-roofers/",
+        "sampleTitle": "Cottonwood Heights Roofers",
+        "topThreeAppearances": 4
+      },
+      {
+        "domain": "fbcroofing.com",
+        "sampleUrl": "https://www.fbcroofing.com/holladay-utah",
+        "sampleTitle": "Roofing Services in Holladay Utah",
         "topThreeAppearances": 4
       },
       {
@@ -453,51 +405,27 @@
         "topThreeAppearances": 4
       },
       {
-        "domain": "spmroofing.com",
-        "sampleUrl": "https://spmroofing.com/roofing-company-in-magna-ut",
-        "sampleTitle": "Roofing Company in Magna, UT",
+        "domain": "rooftek.com",
+        "sampleUrl": "https://rooftek.com/location-home/northern-utah/south-jordan-ut/",
+        "sampleTitle": "Roofing Contractor in South Jordan, UT | Roofing Services",
         "topThreeAppearances": 4
       },
       {
-        "domain": "threebrothersllc.com",
-        "sampleUrl": "https://www.threebrothersllc.com/kearns-ut",
-        "sampleTitle": "Kearns, UT - Roofing, Siding & Window Services - Three Brothers",
+        "domain": "rooval-roofing.com",
+        "sampleUrl": "https://rooval-roofing.com/roofing-bluffdale-utah/",
+        "sampleTitle": "Bluffdale UT Roofing | Repair & Replacement",
         "topThreeAppearances": 4
       },
       {
-        "domain": "utahroofing.com",
-        "sampleUrl": "https://utahroofing.com/locations/holladay/",
-        "sampleTitle": "Roofing Holladay, UT",
+        "domain": "thumbtack.com",
+        "sampleUrl": "https://www.thumbtack.com/ut/holladay/roofing",
+        "sampleTitle": "The 10 Best Roofing Contractors in Holladay, UT (with Free Estimates)",
         "topThreeAppearances": 4
       },
       {
-        "domain": "draperroofers.com",
-        "sampleUrl": "https://draperroofers.com/commercial-roof-installation-american-fork-ut",
-        "sampleTitle": "Get Commercial Roof Installation in American Fork, UT",
-        "topThreeAppearances": 3
-      },
-      {
-        "domain": "fbcroofing.com",
-        "sampleUrl": "https://www.fbcroofing.com/bluffdale-utah",
-        "sampleTitle": "Roofing Services in Bluffdale Utah",
-        "topThreeAppearances": 3
-      },
-      {
-        "domain": "legacyroofingutah.com",
-        "sampleUrl": "https://www.legacyroofingutah.com/service-areas/kearns",
-        "sampleTitle": "Roofing Contractor Kearns UT | GAF-Certified - Legacy Roofing",
-        "topThreeAppearances": 3
-      },
-      {
-        "domain": "mapquest.com",
-        "sampleUrl": "https://www.mapquest.com/us/utah/roof-rite-471738545",
-        "sampleTitle": "Roof Rite - Salt Lake City",
-        "topThreeAppearances": 3
-      },
-      {
-        "domain": "reimagineroofing.com",
-        "sampleUrl": "https://www.reimagineroofing.com/locations/millcreek-utah/",
-        "sampleTitle": "Millcreek, Utah",
+        "domain": "angi.com",
+        "sampleUrl": "https://www.angi.com/companylist/us/ut/sandy/roofing.htm",
+        "sampleTitle": "Top 10 Best Roofers in Sandy, UT",
         "topThreeAppearances": 3
       },
       {
@@ -507,33 +435,9 @@
         "topThreeAppearances": 3
       },
       {
-        "domain": "thumbtack.com",
-        "sampleUrl": "https://www.thumbtack.com/ut/west-valley-city/roofing",
-        "sampleTitle": "Roofing professionals near West Valley City, UT",
-        "topThreeAppearances": 3
-      },
-      {
-        "domain": "todayshomeowner.com",
-        "sampleUrl": "https://todayshomeowner.com/near-me/utah/millcreek/roofing/",
-        "sampleTitle": "10 Best Roofers in Millcreek, UT",
-        "topThreeAppearances": 3
-      },
-      {
-        "domain": "angi.com",
-        "sampleUrl": "https://www.angi.com/companylist/us/ut/south-jordan/roofing.htm",
-        "sampleTitle": "Top 10 Best Roofers in South Jordan, UT",
-        "topThreeAppearances": 2
-      },
-      {
-        "domain": "atticsandmore.com",
-        "sampleUrl": "https://atticsandmore.com/salt-lake-city-roofing-companies/",
-        "sampleTitle": "5 Best Roofing Companies in Salt Lake City [Updated for 2023]",
-        "topThreeAppearances": 2
-      },
-      {
-        "domain": "g.co",
-        "sampleUrl": "https://g.co/kgs/KaM5A32",
-        "sampleTitle": "https://g.co/kgs/KaM5A32",
+        "domain": "bbb.org",
+        "sampleUrl": "https://www.bbb.org/us/ut/salt-lake-city/category/roofing-contractors",
+        "sampleTitle": "Roofing Contractors near Salt Lake City, UT",
         "topThreeAppearances": 2
       },
       {
@@ -543,15 +447,9 @@
         "topThreeAppearances": 2
       },
       {
-        "domain": "modernize.com",
-        "sampleUrl": "https://modernize.com/near-me?find=local-roofing-repair&location=Draper,UT",
-        "sampleTitle": "Top Local Roofing Repair Pros In Draper, UT",
-        "topThreeAppearances": 2
-      },
-      {
-        "domain": "northsaltlakeroofing.com",
-        "sampleUrl": "https://northsaltlakeroofing.com/roof-service-sandy-ut",
-        "sampleTitle": "Reliable Roof Service in Sandy, UT for Repairs & Maintenance",
+        "domain": "reddit.com",
+        "sampleUrl": "https://www.reddit.com/r/SaltLakeCity/comments/14ejppp/roofer_recommendation/",
+        "sampleTitle": "Roofer recommendation. : r/SaltLakeCity",
         "topThreeAppearances": 2
       },
       {
@@ -561,15 +459,21 @@
         "topThreeAppearances": 2
       },
       {
+        "domain": "saltlakecityroofs.com",
+        "sampleUrl": "https://saltlakecityroofs.com/",
+        "sampleTitle": "Roofing Contractors | Roof-It, Inc. | Salt Lake City, Utah",
+        "topThreeAppearances": 2
+      },
+      {
         "domain": "shelley-construction.com",
         "sampleUrl": "https://shelley-construction.com/service-area/midvale",
         "sampleTitle": "Midvale Roofer | Roof Repair & Replacement | Free Estimate",
         "topThreeAppearances": 2
       },
       {
-        "domain": "tht.pfz.mybluehost.me",
-        "sampleUrl": "https://tht.pfz.mybluehost.me/Utah/top-3-Millcreek/",
-        "sampleTitle": "Top 3 Best Roofing Companies in Millcreek | Local & Trusted",
+        "domain": "squaredash.com",
+        "sampleUrl": "https://www.squaredash.com/cities/millcreek-ut/",
+        "sampleTitle": "Roof Replacement in Millcreek, UT",
         "topThreeAppearances": 2
       },
       {
@@ -579,27 +483,9 @@
         "topThreeAppearances": 2
       },
       {
-        "domain": "alex-payne1.gitlab.io",
-        "sampleUrl": "https://alex-payne1.gitlab.io/roofingcontractors/",
-        "sampleTitle": "Best Roofing Contractors in Salt Lake City, Utah: Your Guide to Quality ...",
-        "topThreeAppearances": 1
-      },
-      {
         "domain": "archesroofingutah.com",
         "sampleUrl": "https://archesroofingutah.com/",
         "sampleTitle": "Arches Roofing LLC: Roofing Contractor in South Jordan, UT",
-        "topThreeAppearances": 1
-      },
-      {
-        "domain": "builtbynorthridge.com",
-        "sampleUrl": "https://builtbynorthridge.com/roofing-utah/cottonwood-heights",
-        "sampleTitle": "Roofing Contractor Cottonwood Heights, UT | Northridge",
-        "topThreeAppearances": 1
-      },
-      {
-        "domain": "cbuxtonexteriors.com",
-        "sampleUrl": "https://www.cbuxtonexteriors.com/draper-utah-home-exterior-contractor/",
-        "sampleTitle": "Draper, Utah Home Exterior Contractor",
         "topThreeAppearances": 1
       },
       {
@@ -609,57 +495,15 @@
         "topThreeAppearances": 1
       },
       {
-        "domain": "directorii.com",
-        "sampleUrl": "https://directorii.com/us/ut/draper/stone-coated-steel/",
-        "sampleTitle": "Best Stone coated steel Contractors in Draper, UT | Full Coverage up to $30K",
+        "domain": "garnteeroofing.com",
+        "sampleUrl": "https://garnteeroofing.com/roofing-contractors-millcreek/",
+        "sampleTitle": "Residential Roofing Contractors in Millcreek, UT",
         "topThreeAppearances": 1
       },
       {
-        "domain": "houzz.com",
-        "sampleUrl": "https://www.houzz.com/professionals/general-contractor/cottonwood-heights-ut-us-project-type-soffit-repair-probr1-bo~t_11786~r_5773304~sv_29475",
-        "sampleTitle": "Best 15 Soffit Repair Companies in Cottonwood Heights, UT",
-        "topThreeAppearances": 1
-      },
-      {
-        "domain": "m.youtube.com",
-        "sampleUrl": "https://m.youtube.com/watch?v=eq6ggTgNPNQ",
-        "sampleTitle": "Roofing Services in Holladay UT | Roof Repair, Replacement & Inspections",
-        "topThreeAppearances": 1
-      },
-      {
-        "domain": "manta.com",
-        "sampleUrl": "https://www.manta.com/top-10/salt-lake-city_ut/roofers",
-        "sampleTitle": "Top Roofers near Salt Lake City, UT",
-        "topThreeAppearances": 1
-      },
-      {
-        "domain": "millcreekroofrepair.one",
-        "sampleUrl": "https://millcreekroofrepair.one/service-area/",
-        "sampleTitle": "Service Area | Millcreek Roof Repair",
-        "topThreeAppearances": 1
-      },
-      {
-        "domain": "nationalroofingdirectory.com",
-        "sampleUrl": "https://www.nationalroofingdirectory.com/roofing-contractors/utah/sandy",
-        "sampleTitle": "Roofing Contractors in Sandy, UT",
-        "topThreeAppearances": 1
-      },
-      {
-        "domain": "nextlevelroofingllc.org",
-        "sampleUrl": "https://nextlevelroofingllc.org/locations/holladay",
-        "sampleTitle": "Roofing in Holladay, UT",
-        "topThreeAppearances": 1
-      },
-      {
-        "domain": "owenscorning.com",
-        "sampleUrl": "https://www.owenscorning.com/en-us/roofing/contractors/locations/ut/roy",
-        "sampleTitle": "Independent Roofing Contractors Near Me",
-        "topThreeAppearances": 1
-      },
-      {
-        "domain": "roofclaim.com",
-        "sampleUrl": "https://roofclaim.com/cn/utah/salt-lake-city-ut/",
-        "sampleTitle": "Best Roofing Contractor Salt Lake City, UT",
+        "domain": "masterroofingutah.com",
+        "sampleUrl": "https://www.masterroofingutah.com/roofing-draper-ut/",
+        "sampleTitle": "Expert Roofing Contractor in Draper, UT - Master Roofing",
         "topThreeAppearances": 1
       },
       {
@@ -669,27 +513,9 @@
         "topThreeAppearances": 1
       },
       {
-        "domain": "royaldaneroofing.com",
-        "sampleUrl": "https://royaldaneroofing.com/siding-repair-in-holladay/",
-        "sampleTitle": "Siding Repair | Holladay, UT - Royal Dane Roofing",
-        "topThreeAppearances": 1
-      },
-      {
-        "domain": "signatureroofingut.com",
-        "sampleUrl": "https://www.signatureroofingut.com/draper/",
-        "sampleTitle": "Roof Repair & Replacement in Draper, UT | Signature Roofing",
-        "topThreeAppearances": 1
-      },
-      {
-        "domain": "westpeakroofing.com",
-        "sampleUrl": "https://westpeakroofing.com/locations/sandy",
-        "sampleTitle": "Roofing in Sandy, Utah",
-        "topThreeAppearances": 1
-      },
-      {
-        "domain": "whiteridgeroofing.com",
-        "sampleUrl": "https://whiteridgeroofing.com/millcreek-ut-roofing",
-        "sampleTitle": "Roofing in Millcreek, UT",
+        "domain": "shawroofing.com",
+        "sampleUrl": "https://www.shawroofing.com/",
+        "sampleTitle": "WELCOME TO SHAW ROOFING",
         "topThreeAppearances": 1
       }
     ],
@@ -707,15 +533,15 @@
         "numberOnePacks": 6
       },
       {
-        "name": "The Roof Doctor",
-        "cid": "16329927680093228178",
-        "domain": "google.com",
-        "numberOnePacks": 5
-      },
-      {
         "name": "Whitaker Roofing Services",
         "cid": "11316815627233980109",
         "domain": "whitakerroofing.com",
+        "numberOnePacks": 6
+      },
+      {
+        "name": "The Roof Doctor",
+        "cid": "16329927680093228178",
+        "domain": "google.com",
         "numberOnePacks": 5
       },
       {
@@ -740,12 +566,6 @@
         "name": "Mountain Valley Roofing",
         "cid": "1336901996070958999",
         "domain": "google.com",
-        "numberOnePacks": 3
-      },
-      {
-        "name": "Shingle Pro Roofing",
-        "cid": "9926634112120129216",
-        "domain": "shingleproroofing.com",
         "numberOnePacks": 3
       },
       {
@@ -785,9 +605,9 @@
         "numberOnePacks": 2
       },
       {
-        "name": "True North Roofing",
-        "cid": "5387650211366766810",
-        "domain": "truenorthroof.com",
+        "name": "Shingle Pro Roofing",
+        "cid": "9926634112120129216",
+        "domain": "shingleproroofing.com",
         "numberOnePacks": 2
       },
       {
@@ -833,6 +653,12 @@
         "numberOnePacks": 1
       },
       {
+        "name": "Holladay Roofing",
+        "cid": "4608145956816988456",
+        "domain": "holladayroofing.xyz",
+        "numberOnePacks": 1
+      },
+      {
         "name": "Jordan River Roofing",
         "cid": "1120484001727382236",
         "domain": "google.com",
@@ -860,6 +686,12 @@
         "name": "Top Line Roofing Kearns",
         "cid": "7139442759297582051",
         "domain": "google.com",
+        "numberOnePacks": 1
+      },
+      {
+        "name": "True North Roofing",
+        "cid": "5387650211366766810",
+        "domain": "truenorthroof.com",
         "numberOnePacks": 1
       }
     ],
@@ -955,12 +787,6 @@
         "topThreeAppearances": 4
       },
       {
-        "name": "Patriot Roofing & Construction",
-        "cid": "103033090419837437",
-        "domain": "prcroofingpro.com",
-        "topThreeAppearances": 4
-      },
-      {
         "name": "Pioneer Roofing Co",
         "cid": "8874014093901703868",
         "domain": "pioneerroofingutah.com",
@@ -1006,12 +832,6 @@
         "name": "RoofTek",
         "cid": "2008385778269964311",
         "domain": null,
-        "topThreeAppearances": 4
-      },
-      {
-        "name": "Shingle Pro Roofing",
-        "cid": "9926634112120129216",
-        "domain": "shingleproroofing.com",
         "topThreeAppearances": 4
       },
       {
@@ -1081,6 +901,12 @@
         "topThreeAppearances": 3
       },
       {
+        "name": "Patriot Roofing & Construction",
+        "cid": "103033090419837437",
+        "domain": "prcroofingpro.com",
+        "topThreeAppearances": 3
+      },
+      {
         "name": "ReRoofIt",
         "cid": "3305979678440818523",
         "domain": "google.com",
@@ -1090,6 +916,12 @@
         "name": "Roof-It, Inc.",
         "cid": "14355335798757301774",
         "domain": "google.com",
+        "topThreeAppearances": 3
+      },
+      {
+        "name": "Shingle Pro Roofing",
+        "cid": "9926634112120129216",
+        "domain": "shingleproroofing.com",
         "topThreeAppearances": 3
       },
       {
@@ -1177,6 +1009,12 @@
         "topThreeAppearances": 1
       },
       {
+        "name": "Gurr Brothers of Salt Lake City",
+        "cid": "359857041922118298",
+        "domain": null,
+        "topThreeAppearances": 1
+      },
+      {
         "name": "Hanco Construction & Roofing",
         "cid": "12970610907083341966",
         "domain": "google.com",
@@ -1192,6 +1030,12 @@
         "name": "Lasting Impressions Roofing & Improvements",
         "cid": "7010940470280768952",
         "domain": "google.com",
+        "topThreeAppearances": 1
+      },
+      {
+        "name": "Legacy Roofing",
+        "cid": "2263621246550931916",
+        "domain": "legacyroofingutah.com",
         "topThreeAppearances": 1
       },
       {
@@ -1234,15 +1078,9 @@
     "googleAiOverviewRivalSourceDomains": [
       {
         "domain": "google.com",
-        "sampleUrl": "https://www.google.com/searchviewer/10?svid=CCYSDyoNCgsvZy8xdG5ncXM2NhgK",
-        "sampleTitle": "Shingle Pro Roofing",
-        "sourceAppearances": 55
-      },
-      {
-        "domain": "m.yelp.com",
-        "sampleUrl": "https://m.yelp.com/search?cflt=roofing&find_loc=Salt+Lake+City%2C+UT",
-        "sampleTitle": "THE BEST 10 ROOFING IN SALT LAKE CITY, UT - (2026 GUIDE) - VERIFIED LISTINGS ONLY - HOURS - YELP",
-        "sourceAppearances": 3
+        "sampleUrl": "https://www.google.com/searchviewer/10?svid=CCYSDyoNCgsvZy8xdGR3ZmRreBgK",
+        "sampleTitle": "Whitaker Roofing Services",
+        "sourceAppearances": 27
       },
       {
         "domain": "serviceagent.ai",
@@ -1251,63 +1089,15 @@
         "sourceAppearances": 3
       },
       {
-        "domain": "shingleproroofing.com",
-        "sampleUrl": "https://www.shingleproroofing.com/",
-        "sampleTitle": "Roof Installation in Salt Lake City, UT | Shingle Pro Roofing",
-        "sourceAppearances": 3
-      },
-      {
-        "domain": "whitakerroofing.com",
-        "sampleUrl": "https://whitakerroofing.com/",
-        "sampleTitle": "Roofing Company in Salt Lake City, Utah | Whitaker Roofing",
-        "sourceAppearances": 3
-      },
-      {
-        "domain": "bbb.org",
-        "sampleUrl": "https://www.bbb.org/us/ut/cottonwood-heights/category/gutters",
-        "sampleTitle": "Gutters near Cottonwood Heights, UT | Better Business Bureau",
-        "sourceAppearances": 2
-      },
-      {
-        "domain": "fortressroofingutah.com",
-        "sampleUrl": "https://fortressroofingutah.com/",
-        "sampleTitle": "Roofing Contractor in Salt Lake City, UT | Fortress Roofing",
-        "sourceAppearances": 2
-      },
-      {
-        "domain": "gaf.com",
-        "sampleUrl": "https://www.gaf.com/en-us/roofing-contractors/residential/usa/ut/salt-lake-city",
-        "sampleTitle": "Best Roofers in Salt Lake City, UT | GAF Roofing Contractors",
-        "sourceAppearances": 2
-      },
-      {
-        "domain": "reddit.com",
-        "sampleUrl": "https://www.reddit.com/r/SaltLakeCity/comments/14ejppp/roofer_recommendation/",
-        "sampleTitle": "Roofer recommendation. : r/SaltLakeCity - Reddit",
-        "sourceAppearances": 2
-      },
-      {
-        "domain": "saltlakecityroofs.com",
-        "sampleUrl": "https://saltlakecityroofs.com/",
-        "sampleTitle": "Roofing Contractors | Roof-It, Inc. | Salt Lake City, Utah",
-        "sourceAppearances": 2
-      },
-      {
-        "domain": "alignable.com",
-        "sampleUrl": "https://www.alignable.com/cottonwood-heights-ut/pioneer-roofing-co-2/commercial-roofing",
-        "sampleTitle": "Commercial Roofing - Pioneer Roofing Co - Alignable",
-        "sourceAppearances": 1
-      },
-      {
-        "domain": "angi.com",
-        "sampleUrl": "https://www.angi.com/companylist/us/ut/salt-lake-city/roofing.htm",
-        "sampleTitle": "10 Best Roofers in Salt Lake City, UT - Nov 2026 (Verified Reviews) | Angi",
-        "sourceAppearances": 1
-      },
-      {
         "domain": "centimark.com",
         "sampleUrl": "https://www.centimark.com/locations/salt-lake-city-utah",
         "sampleTitle": "Commercial Roofing Contractors Salt Lake City, UT - CentiMark",
+        "sourceAppearances": 1
+      },
+      {
+        "domain": "gaf.com",
+        "sampleUrl": "https://www.gaf.com/en-us/plan-design/roofing-insurance-claims",
+        "sampleTitle": "Guide to Roof Damage Insurance Claims",
         "sourceAppearances": 1
       },
       {
@@ -1317,51 +1107,9 @@
         "sourceAppearances": 1
       },
       {
-        "domain": "homeadvisor.com",
-        "sampleUrl": "https://www.homeadvisor.com/rated.RoofTekLLC.61959626.html",
-        "sampleTitle": "RoofTek, LLC Reviews - Millcreek, UT | HomeAdvisor",
-        "sourceAppearances": 1
-      },
-      {
         "domain": "magnaroofers.com",
         "sampleUrl": "https://magnaroofers.com/magna-ut-roof-replacement-costs",
         "sampleTitle": "Roof Replacement Price Guide in Magna, UT | 05/2026",
-        "sourceAppearances": 1
-      },
-      {
-        "domain": "modernize.com",
-        "sampleUrl": "https://modernize.com/near-me?find=local-roofing-repair&location=Draper,UT",
-        "sampleTitle": "Top Local Roofing Repair Pros In Draper, UT - Modernize",
-        "sourceAppearances": 1
-      },
-      {
-        "domain": "olympusroofing.com",
-        "sampleUrl": "https://olympusroofing.com/top-roof-repair-contractors-sandy-ut/",
-        "sampleTitle": "Top Roof Repair Contractors in Sandy, UT (2026) - Olympus Roofing",
-        "sourceAppearances": 1
-      },
-      {
-        "domain": "reimagineroofing.com",
-        "sampleUrl": "https://www.reimagineroofing.com/locations/millcreek-utah/",
-        "sampleTitle": "Millcreek, Utah - Reimagine Roofing",
-        "sourceAppearances": 1
-      },
-      {
-        "domain": "restoremastersllc.com",
-        "sampleUrl": "https://www.restoremastersllc.com/locations/utah-salt-lake-city/roof-repair/",
-        "sampleTitle": "Roof Repair Salt Lake City, UT (Roof Leak Repair) | RestoreMasters",
-        "sourceAppearances": 1
-      },
-      {
-        "domain": "royaldaneroofing.com",
-        "sampleUrl": "https://royaldaneroofing.com/siding-repair-in-holladay/",
-        "sampleTitle": "Siding Repair | Holladay, UT - Royal Dane Roofing",
-        "sourceAppearances": 1
-      },
-      {
-        "domain": "shawroofing.com",
-        "sampleUrl": "https://www.shawroofing.com/",
-        "sampleTitle": "WELCOME TO SHAW ROOFING",
         "sourceAppearances": 1
       },
       {
@@ -1377,6 +1125,12 @@
         "sourceAppearances": 1
       },
       {
+        "domain": "thesaltlakevalley.com",
+        "sampleUrl": "https://thesaltlakevalley.com/services/best-roofing-sandy/",
+        "sampleTitle": "Best Roofing Companies in Sandy, UT: 9 We Checked",
+        "sourceAppearances": 1
+      },
+      {
         "domain": "threebestrated.com",
         "sampleUrl": "https://threebestrated.com/roofing-contractors-in-salt-lake-city-ut",
         "sampleTitle": "3 Best Roofing Contractors in Salt Lake City, UT - ThreeBestRated.com",
@@ -1386,18 +1140,6 @@
         "domain": "usasuperior.com",
         "sampleUrl": "https://usasuperior.com/cost-for-metal-roof/",
         "sampleTitle": "A Complete Guide to the Cost for Metal Roof in 2026",
-        "sourceAppearances": 1
-      },
-      {
-        "domain": "utahroofing.com",
-        "sampleUrl": "https://utahroofing.com/locations/sandy/",
-        "sampleTitle": "Roofing Sandy, UT - Utah Roofing Experts",
-        "sourceAppearances": 1
-      },
-      {
-        "domain": "westpeakroofing.com",
-        "sampleUrl": "https://westpeakroofing.com/locations/sandy",
-        "sampleTitle": "Roofing in Sandy, Utah",
         "sourceAppearances": 1
       },
       {
@@ -1450,31 +1192,31 @@
           "state": "target-outside-measured-depth",
           "top": {
             "rank": 1,
-            "domain": "g.co",
-            "url": "https://g.co/kgs/KaM5A32",
-            "title": "https://g.co/kgs/KaM5A32",
+            "domain": "gaf.com",
+            "url": "https://www.gaf.com/en-us/roofing-contractors/residential/usa/ut/salt-lake-city?srsltid=AY6E9613lZmcOuq-3SCthenyojvzSNxY5PbpHrs4K79urvkdGrcQ3Y4e",
+            "title": "Best Roofers in Salt Lake City, UT | GAF Roofing Contractors",
             "isTarget": false
           },
           "leaders": [
             {
               "rank": 1,
-              "domain": "g.co",
-              "url": "https://g.co/kgs/KaM5A32",
-              "title": "https://g.co/kgs/KaM5A32",
+              "domain": "gaf.com",
+              "url": "https://www.gaf.com/en-us/roofing-contractors/residential/usa/ut/salt-lake-city?srsltid=AY6E9613lZmcOuq-3SCthenyojvzSNxY5PbpHrs4K79urvkdGrcQ3Y4e",
+              "title": "Best Roofers in Salt Lake City, UT | GAF Roofing Contractors",
               "isTarget": false
             },
             {
               "rank": 2,
-              "domain": "alex-payne1.gitlab.io",
-              "url": "https://alex-payne1.gitlab.io/roofingcontractors/",
-              "title": "Best Roofing Contractors in Salt Lake City, Utah: Your Guide to Quality ...",
+              "domain": "bbb.org",
+              "url": "https://www.bbb.org/us/ut/salt-lake-city/category/roofing-contractors",
+              "title": "Roofing Contractors near Salt Lake City, UT",
               "isTarget": false
             },
             {
               "rank": 3,
-              "domain": "yelp.com",
-              "url": "https://www.yelp.com/questions/loc/salt-lake-city-ut/roof-installation-services",
-              "title": "Best Roof Installation Services in Salt Lake City, UT",
+              "domain": "shawroofing.com",
+              "url": "https://www.shawroofing.com/",
+              "title": "WELCOME TO SHAW ROOFING",
               "isTarget": false
             }
           ]
@@ -1501,80 +1243,25 @@
             },
             {
               "rank": 2,
-              "name": "Nelson Roofing Salt Lake City",
-              "cid": "8441891659230110129",
-              "domain": "nelsonroofingslc.com",
-              "url": "https://nelsonroofingslc.com/",
-              "isTarget": false
-            },
-            {
-              "rank": 3,
               "name": "Whitaker Roofing Services",
               "cid": "11316815627233980109",
               "domain": "whitakerroofing.com",
               "url": "http://whitakerroofing.com/",
               "isTarget": false
+            },
+            {
+              "rank": 3,
+              "name": "Nelson Roofing Salt Lake City",
+              "cid": "8441891659230110129",
+              "domain": "nelsonroofingslc.com",
+              "url": "https://nelsonroofingslc.com/",
+              "isTarget": false
             }
           ]
         },
         "googleAiOverview": {
-          "state": "present-without-frame-citation",
-          "rivalSources": [
-            {
-              "domain": "fortressroofingutah.com",
-              "url": "https://fortressroofingutah.com/",
-              "title": "Roofing Contractor in Salt Lake City, UT | Fortress Roofing",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSDyoNCgsvZy8xdG5ncXM2NhgK",
-              "title": "Shingle Pro Roofing",
-              "isTarget": false
-            },
-            {
-              "domain": "shingleproroofing.com",
-              "url": "https://www.shingleproroofing.com/",
-              "title": "Roof Installation in Salt Lake City, UT | Shingle Pro Roofing",
-              "isTarget": false
-            },
-            {
-              "domain": "whitakerroofing.com",
-              "url": "https://whitakerroofing.com/",
-              "title": "Roofing Company in Salt Lake City, Utah | Whitaker Roofing",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSDyoNCgsvZy8xdGR3ZmRreBgK",
-              "title": "Whitaker Roofing Services",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXh0bDM4emRyGAo",
-              "title": "Nelson Roofing Salt Lake City",
-              "isTarget": false
-            },
-            {
-              "domain": "reddit.com",
-              "url": "https://www.reddit.com/r/SaltLakeCity/comments/14ejppp/roofer_recommendation/",
-              "title": "Roofer recommendation. : r/SaltLakeCity - Reddit",
-              "isTarget": false
-            },
-            {
-              "domain": "m.yelp.com",
-              "url": "https://m.yelp.com/search?cflt=roofing&find_loc=Salt+Lake+City%2C+UT",
-              "title": "THE BEST 10 ROOFING IN SALT LAKE CITY, UT - (2026 GUIDE) - VERIFIED LISTINGS ONLY - HOURS - YELP",
-              "isTarget": false
-            },
-            {
-              "domain": "gaf.com",
-              "url": "https://www.gaf.com/en-us/roofing-contractors/residential/usa/ut/salt-lake-city",
-              "title": "Best Roofers in Salt Lake City, UT | GAF Roofing Contractors",
-              "isTarget": false
-            }
-          ]
+          "state": "not-present",
+          "rivalSources": []
         }
       }
     },
@@ -1585,41 +1272,150 @@
       "queryId": "slc-roof-repair",
       "keyword": "roof repair salt lake city",
       "target": {
-        "organicRank": null,
-        "rankingUrl": null,
+        "organicRank": 25,
+        "rankingUrl": "https://www.framerestorationutah.com/locations/salt-lake-city",
         "exactCidMapRank": null,
         "aiOverviewCited": false
       },
       "surfaces": {
         "organic": {
-          "state": "target-outside-measured-depth",
+          "state": "target-displaced",
           "top": {
             "rank": 1,
-            "domain": "mapquest.com",
-            "url": "https://www.mapquest.com/us/utah/roof-rite-471738545",
-            "title": "Roof Rite - Salt Lake City",
+            "domain": "m.yelp.com",
+            "url": "https://m.yelp.com/search?cflt=roofing&find_loc=Salt+Lake+City%2C+UT",
+            "title": "THE BEST 10 ROOFING IN SALT LAKE CITY, UT - (2026 GUIDE)",
             "isTarget": false
           },
           "leaders": [
             {
               "rank": 1,
-              "domain": "mapquest.com",
-              "url": "https://www.mapquest.com/us/utah/roof-rite-471738545",
-              "title": "Roof Rite - Salt Lake City",
+              "domain": "m.yelp.com",
+              "url": "https://m.yelp.com/search?cflt=roofing&find_loc=Salt+Lake+City%2C+UT",
+              "title": "THE BEST 10 ROOFING IN SALT LAKE CITY, UT - (2026 GUIDE)",
               "isTarget": false
             },
             {
               "rank": 2,
-              "domain": "atticsandmore.com",
-              "url": "https://atticsandmore.com/salt-lake-city-roofing-companies/",
-              "title": "5 Best Roofing Companies in Salt Lake City [Updated for 2023]",
+              "domain": "saltlakecityroofs.com",
+              "url": "https://saltlakecityroofs.com/",
+              "title": "Roofing Contractors | Roof-It, Inc. | Salt Lake City, Utah",
               "isTarget": false
             },
             {
               "rank": 3,
-              "domain": "manta.com",
-              "url": "https://www.manta.com/top-10/salt-lake-city_ut/roofers",
-              "title": "Top Roofers near Salt Lake City, UT",
+              "domain": "reddit.com",
+              "url": "https://www.reddit.com/r/SaltLakeCity/comments/14ejppp/roofer_recommendation/",
+              "title": "Roofer recommendation. : r/SaltLakeCity",
+              "isTarget": false
+            }
+          ]
+        },
+        "maps": {
+          "state": "exact-cid-not-returned-in-pack",
+          "packPresent": true,
+          "top": {
+            "rank": 1,
+            "name": "Whitaker Roofing Services",
+            "cid": "11316815627233980109",
+            "domain": "whitakerroofing.com",
+            "url": "http://whitakerroofing.com/",
+            "isTarget": false
+          },
+          "leaders": [
+            {
+              "rank": 1,
+              "name": "Whitaker Roofing Services",
+              "cid": "11316815627233980109",
+              "domain": "whitakerroofing.com",
+              "url": "http://whitakerroofing.com/",
+              "isTarget": false
+            },
+            {
+              "rank": 2,
+              "name": "The Roof Doctor",
+              "cid": "16329927680093228178",
+              "domain": null,
+              "url": null,
+              "isTarget": false
+            },
+            {
+              "rank": 3,
+              "name": "Gurr Brothers of Salt Lake City",
+              "cid": "359857041922118298",
+              "domain": null,
+              "url": null,
+              "isTarget": false
+            }
+          ]
+        },
+        "googleAiOverview": {
+          "state": "present-without-frame-citation",
+          "rivalSources": [
+            {
+              "domain": "google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSDyoNCgsvZy8xdGR3ZmRreBgK",
+              "title": "Whitaker Roofing Services",
+              "isTarget": false
+            },
+            {
+              "domain": "google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSECoOCgwvZy8xMmxrOV93ejMYCg",
+              "title": "The Roof Doctor",
+              "isTarget": false
+            },
+            {
+              "domain": "google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZkZm53eHlfGAo",
+              "title": "Gurr Brothers of Salt Lake City",
+              "isTarget": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cohort": "core-weekly",
+      "city": "Salt Lake City",
+      "panelId": "utah-salt-lake-city-google-v1",
+      "queryId": "slc-roof-replacement",
+      "keyword": "roof replacement salt lake city",
+      "target": {
+        "organicRank": 22,
+        "rankingUrl": "https://www.framerestorationutah.com/locations/salt-lake-city",
+        "exactCidMapRank": null,
+        "aiOverviewCited": false
+      },
+      "surfaces": {
+        "organic": {
+          "state": "target-displaced",
+          "top": {
+            "rank": 1,
+            "domain": "m.yelp.com",
+            "url": "https://m.yelp.com/search?cflt=roofing&find_loc=Salt+Lake+City%2C+UT",
+            "title": "THE BEST 10 ROOFING IN SALT LAKE CITY, UT - (2026 GUIDE)",
+            "isTarget": false
+          },
+          "leaders": [
+            {
+              "rank": 1,
+              "domain": "m.yelp.com",
+              "url": "https://m.yelp.com/search?cflt=roofing&find_loc=Salt+Lake+City%2C+UT",
+              "title": "THE BEST 10 ROOFING IN SALT LAKE CITY, UT - (2026 GUIDE)",
+              "isTarget": false
+            },
+            {
+              "rank": 2,
+              "domain": "saltlakecityroofs.com",
+              "url": "https://saltlakecityroofs.com/",
+              "title": "Roofing Contractors | Roof-It, Inc. | Salt Lake City, Utah",
+              "isTarget": false
+            },
+            {
+              "rank": 3,
+              "domain": "gaf.com",
+              "url": "https://www.gaf.com/en-us/roofing-contractors/residential/usa/ut/salt-lake-city?srsltid=AY6E962IgnEPnQ8l-l618I2IrQTV-lOHGA29-ixEYYEkXVwCTVdoF1yT",
+              "title": "Best Roofers in Salt Lake City, UT | GAF Roofing Contractors",
               "isTarget": false
             }
           ]
@@ -1663,220 +1459,8 @@
           ]
         },
         "googleAiOverview": {
-          "state": "present-without-frame-citation",
-          "rivalSources": [
-            {
-              "domain": "saltlakecityroofs.com",
-              "url": "https://saltlakecityroofs.com/",
-              "title": "Roofing Contractors | Roof-It, Inc. | Salt Lake City, Utah",
-              "isTarget": false
-            },
-            {
-              "domain": "whitakerroofing.com",
-              "url": "https://whitakerroofing.com/",
-              "title": "Roofing Company in Salt Lake City, Utah | Whitaker Roofing",
-              "isTarget": false
-            },
-            {
-              "domain": "m.yelp.com",
-              "url": "https://m.yelp.com/search?cflt=roofing&find_loc=Salt+Lake+City%2C+UT",
-              "title": "THE BEST 10 ROOFING IN SALT LAKE CITY, UT - (2026 GUIDE)",
-              "isTarget": false
-            },
-            {
-              "domain": "shingleproroofing.com",
-              "url": "https://www.shingleproroofing.com/",
-              "title": "Roof Installation in Salt Lake City, UT | Shingle Pro Roofing",
-              "isTarget": false
-            },
-            {
-              "domain": "restoremastersllc.com",
-              "url": "https://www.restoremastersllc.com/locations/utah-salt-lake-city/roof-repair/",
-              "title": "Roof Repair Salt Lake City, UT (Roof Leak Repair) | RestoreMasters",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSECoOCgwvZy8xMmxrOV93ejMYCg",
-              "title": "The Roof Doctor",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSDyoNCgsvZy8xdGR3ZmRreBgK",
-              "title": "Whitaker Roofing Services",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSDyoNCgsvZy8xdG5ncXM2NhgK",
-              "title": "Shingle Pro Roofing",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWZuaDZzbnlnGAo",
-              "title": "Utah Roofing Pros",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWZ5MGs3OXhnGAo",
-              "title": "On Top Roofing",
-              "isTarget": false
-            }
-          ]
-        }
-      }
-    },
-    {
-      "cohort": "core-weekly",
-      "city": "Salt Lake City",
-      "panelId": "utah-salt-lake-city-google-v1",
-      "queryId": "slc-roof-replacement",
-      "keyword": "roof replacement salt lake city",
-      "target": {
-        "organicRank": null,
-        "rankingUrl": null,
-        "exactCidMapRank": null,
-        "aiOverviewCited": false
-      },
-      "surfaces": {
-        "organic": {
-          "state": "target-outside-measured-depth",
-          "top": {
-            "rank": 1,
-            "domain": "bartlettroofs.com",
-            "url": "https://bartlettroofs.com/blog/the-10-best-roofing-companies-in-salt-lake-city/",
-            "title": "The 10 Best Roofing Companies in Salt Lake City",
-            "isTarget": false
-          },
-          "leaders": [
-            {
-              "rank": 1,
-              "domain": "bartlettroofs.com",
-              "url": "https://bartlettroofs.com/blog/the-10-best-roofing-companies-in-salt-lake-city/",
-              "title": "The 10 Best Roofing Companies in Salt Lake City",
-              "isTarget": false
-            },
-            {
-              "rank": 2,
-              "domain": "atticsandmore.com",
-              "url": "https://atticsandmore.com/salt-lake-city-roofing-companies/",
-              "title": "5 Best Roofing Companies in Salt Lake City [Updated for 2023]",
-              "isTarget": false
-            },
-            {
-              "rank": 3,
-              "domain": "g.co",
-              "url": "https://g.co/kgs/KaM5A32",
-              "title": "https://g.co/kgs/KaM5A32",
-              "isTarget": false
-            }
-          ]
-        },
-        "maps": {
-          "state": "exact-cid-not-returned-in-pack",
-          "packPresent": true,
-          "top": {
-            "rank": 1,
-            "name": "Shingle Pro Roofing",
-            "cid": "9926634112120129216",
-            "domain": "shingleproroofing.com",
-            "url": "https://www.shingleproroofing.com/",
-            "isTarget": false
-          },
-          "leaders": [
-            {
-              "rank": 1,
-              "name": "Shingle Pro Roofing",
-              "cid": "9926634112120129216",
-              "domain": "shingleproroofing.com",
-              "url": "https://www.shingleproroofing.com/",
-              "isTarget": false
-            },
-            {
-              "rank": 2,
-              "name": "Whitaker Roofing Services",
-              "cid": "11316815627233980109",
-              "domain": "whitakerroofing.com",
-              "url": "http://whitakerroofing.com/",
-              "isTarget": false
-            },
-            {
-              "rank": 3,
-              "name": "The Roof Doctor",
-              "cid": "16329927680093228178",
-              "domain": null,
-              "url": null,
-              "isTarget": false
-            }
-          ]
-        },
-        "googleAiOverview": {
-          "state": "present-without-frame-citation",
-          "rivalSources": [
-            {
-              "domain": "reddit.com",
-              "url": "https://www.reddit.com/r/SaltLakeCity/comments/14ejppp/roofer_recommendation/",
-              "title": "Roofer recommendation. : r/SaltLakeCity - Reddit",
-              "isTarget": false
-            },
-            {
-              "domain": "whitakerroofing.com",
-              "url": "https://whitakerroofing.com/",
-              "title": "Roofing Company in Salt Lake City, Utah | Whitaker Roofing",
-              "isTarget": false
-            },
-            {
-              "domain": "saltlakecityroofs.com",
-              "url": "https://saltlakecityroofs.com/",
-              "title": "Roofing Contractors | Roof-It, Inc. | Salt Lake City, Utah",
-              "isTarget": false
-            },
-            {
-              "domain": "shingleproroofing.com",
-              "url": "https://www.shingleproroofing.com/",
-              "title": "Roof Installation in Salt Lake City, UT | Shingle Pro Roofing",
-              "isTarget": false
-            },
-            {
-              "domain": "fortressroofingutah.com",
-              "url": "https://fortressroofingutah.com/",
-              "title": "Roofing Contractor in Salt Lake City, UT | Fortress Roofing",
-              "isTarget": false
-            },
-            {
-              "domain": "angi.com",
-              "url": "https://www.angi.com/companylist/us/ut/salt-lake-city/roofing.htm",
-              "title": "10 Best Roofers in Salt Lake City, UT - Nov 2026 (Verified Reviews) | Angi",
-              "isTarget": false
-            },
-            {
-              "domain": "shawroofing.com",
-              "url": "https://www.shawroofing.com/",
-              "title": "WELCOME TO SHAW ROOFING",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSECoOCgwvZy8xMjYybWNicjYYCg",
-              "title": "Roof-It, Inc.",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXh0bDM4emRyGAo",
-              "title": "Nelson Roofing Salt Lake City",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSDyoNCgsvZy8xdG5ncXM2NhgK",
-              "title": "Shingle Pro Roofing",
-              "isTarget": false
-            }
-          ]
+          "state": "not-present",
+          "rivalSources": []
         }
       }
     },
@@ -1897,31 +1481,31 @@
           "state": "target-outside-measured-depth",
           "top": {
             "rank": 1,
-            "domain": "roofclaim.com",
-            "url": "https://roofclaim.com/cn/utah/salt-lake-city-ut/",
-            "title": "Best Roofing Contractor Salt Lake City, UT",
+            "domain": "gaf.com",
+            "url": "https://www.gaf.com/en-us/roofing-contractors/residential/usa/ut/salt-lake-city?srsltid=AY6E9626wH-7FcPsUMAc7bZpN40M0W6KLV2RwApSjaOi_rP15yMqIHrO",
+            "title": "Best Roofers in Salt Lake City, UT | GAF Roofing Contractors",
             "isTarget": false
           },
           "leaders": [
             {
               "rank": 1,
-              "domain": "roofclaim.com",
-              "url": "https://roofclaim.com/cn/utah/salt-lake-city-ut/",
-              "title": "Best Roofing Contractor Salt Lake City, UT",
+              "domain": "gaf.com",
+              "url": "https://www.gaf.com/en-us/roofing-contractors/residential/usa/ut/salt-lake-city?srsltid=AY6E9626wH-7FcPsUMAc7bZpN40M0W6KLV2RwApSjaOi_rP15yMqIHrO",
+              "title": "Best Roofers in Salt Lake City, UT | GAF Roofing Contractors",
               "isTarget": false
             },
             {
               "rank": 2,
-              "domain": "m.yelp.com",
-              "url": "https://m.yelp.com/search?find_desc=Roof+Repair&find_loc=City+of+South+Salt+Lake%2C+Salt+Lake+City%2C+UT",
-              "title": "Best Roof Repair near City of South Salt Lake, Salt Lake City, UT",
+              "domain": "reddit.com",
+              "url": "https://www.reddit.com/r/SaltLakeCity/comments/14ejppp/roofer_recommendation/",
+              "title": "Roofer recommendation. : r/SaltLakeCity",
               "isTarget": false
             },
             {
               "rank": 3,
-              "domain": "facebook.com",
-              "url": "https://www.facebook.com/roofersaltlakecity/",
-              "title": "Roofing Salt Lake City",
+              "domain": "m.yelp.com",
+              "url": "https://m.yelp.com/search?cflt=roofing&find_loc=Salt+Lake+City%2C+UT",
+              "title": "THE BEST 10 ROOFING IN SALT LAKE CITY, UT - (2026 GUIDE)",
               "isTarget": false
             }
           ]
@@ -1965,27 +1549,8 @@
           ]
         },
         "googleAiOverview": {
-          "state": "present-without-frame-citation",
-          "rivalSources": [
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSDyoNCgsvZy8xdG5ncXM2NhgK",
-              "title": "Shingle Pro Roofing",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSDyoNCgsvZy8xdGR3ZmRreBgK",
-              "title": "Whitaker Roofing Services",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSECoOCgwvZy8xMmxrOV93ejMYCg",
-              "title": "The Roof Doctor",
-              "isTarget": false
-            }
-          ]
+          "state": "not-present",
+          "rivalSources": []
         }
       }
     },
@@ -1996,8 +1561,8 @@
       "queryId": "cottonwood-heights-roofing-contractor",
       "keyword": "roofing contractor cottonwood heights",
       "target": {
-        "organicRank": 5,
-        "rankingUrl": "https://www.framerestorationutah.com/blog/cottonwood-heights/roof-replacement-cottonwood-heights-utah",
+        "organicRank": 17,
+        "rankingUrl": "https://www.framerestorationutah.com/locations/cottonwood-heights",
         "exactCidMapRank": null,
         "aiOverviewCited": false
       },
@@ -2006,31 +1571,31 @@
           "state": "target-displaced",
           "top": {
             "rank": 1,
-            "domain": "bbb.org",
-            "url": "https://www.bbb.org/us/ut/valley-city/category/roofing-contractors",
-            "title": "Roofing Contractors in UT",
+            "domain": "roofingutah.com",
+            "url": "https://roofingutah.com/cottonwood-heights-roofing/",
+            "title": "Roofing Contractor in Cottonwood Heights, UT",
             "isTarget": false
           },
           "leaders": [
             {
               "rank": 1,
-              "domain": "bbb.org",
-              "url": "https://www.bbb.org/us/ut/valley-city/category/roofing-contractors",
-              "title": "Roofing Contractors in UT",
+              "domain": "roofingutah.com",
+              "url": "https://roofingutah.com/cottonwood-heights-roofing/",
+              "title": "Roofing Contractor in Cottonwood Heights, UT",
               "isTarget": false
             },
             {
               "rank": 2,
-              "domain": "owenscorning.com",
-              "url": "https://www.owenscorning.com/en-us/roofing/contractors/locations/ut/roy",
-              "title": "Independent Roofing Contractors Near Me",
+              "domain": "shingleproroofing.com",
+              "url": "https://www.shingleproroofing.com/areas-we-serve/roofing-in-cottonwood-heights-utah/",
+              "title": "Roofing in Cottonwood Heights, Utah -",
               "isTarget": false
             },
             {
               "rank": 3,
-              "domain": "bbb.org",
-              "url": "https://www.bbb.org/us/ut/woodland-hills/category/residential-roofing",
-              "title": "Residential Roofing near Woodland Hills, UT",
+              "domain": "yelp.com",
+              "url": "https://www.yelp.com/search?cflt=roofing&find_loc=Cottonwood+Heights%2C+UT+84047",
+              "title": "THE BEST 10 ROOFING NEAR COTTONWOOD HEIGHTS, UT 84047",
               "isTarget": false
             }
           ]
@@ -2086,7 +1651,7 @@
       "queryId": "cottonwood-heights-roof-repair",
       "keyword": "roof repair cottonwood heights",
       "target": {
-        "organicRank": 10,
+        "organicRank": 20,
         "rankingUrl": "https://www.framerestorationutah.com/locations/cottonwood-heights",
         "exactCidMapRank": null,
         "aiOverviewCited": false
@@ -2111,9 +1676,99 @@
             },
             {
               "rank": 2,
-              "domain": "shingleproroofing.com",
-              "url": "https://www.shingleproroofing.com/areas-we-serve/roofing-in-cottonwood-heights-utah/",
-              "title": "Roofing in Cottonwood Heights, Utah -",
+              "domain": "facebook.com",
+              "url": "https://www.facebook.com/fb-answers/cottonwood-heights-roofers/",
+              "title": "Cottonwood Heights Roofers",
+              "isTarget": false
+            },
+            {
+              "rank": 3,
+              "domain": "xperienceroofing.com",
+              "url": "https://xperienceroofing.com/locations/cottonwood-heights-ut",
+              "title": "Roofing in Cottonwood Heights, UT — Roof Repair & Replacement",
+              "isTarget": false
+            }
+          ]
+        },
+        "maps": {
+          "state": "exact-cid-not-returned-in-pack",
+          "packPresent": true,
+          "top": {
+            "rank": 1,
+            "name": "Utah Roofing Pros",
+            "cid": "4118570990011609504",
+            "domain": "utahroofingpros.com",
+            "url": "https://www.utahroofingpros.com/",
+            "isTarget": false
+          },
+          "leaders": [
+            {
+              "rank": 1,
+              "name": "Utah Roofing Pros",
+              "cid": "4118570990011609504",
+              "domain": "utahroofingpros.com",
+              "url": "https://www.utahroofingpros.com/",
+              "isTarget": false
+            },
+            {
+              "rank": 2,
+              "name": "Pioneer Roofing Co",
+              "cid": "8874014093901703868",
+              "domain": "pioneerroofingutah.com",
+              "url": "https://pioneerroofingutah.com/",
+              "isTarget": false
+            },
+            {
+              "rank": 3,
+              "name": "Roof Rite",
+              "cid": "9566358816759746532",
+              "domain": null,
+              "url": null,
+              "isTarget": false
+            }
+          ]
+        },
+        "googleAiOverview": {
+          "state": "not-present",
+          "rivalSources": []
+        }
+      }
+    },
+    {
+      "cohort": "core-weekly",
+      "city": "Cottonwood Heights",
+      "panelId": "utah-cottonwood-heights-google-v1",
+      "queryId": "cottonwood-heights-roof-replacement",
+      "keyword": "roof replacement cottonwood heights",
+      "target": {
+        "organicRank": 4,
+        "rankingUrl": "https://www.framerestorationutah.com/blog/cottonwood-heights/roof-replacement-cottonwood-heights-utah",
+        "exactCidMapRank": null,
+        "aiOverviewCited": false
+      },
+      "surfaces": {
+        "organic": {
+          "state": "target-displaced",
+          "top": {
+            "rank": 1,
+            "domain": "roofingutah.com",
+            "url": "https://roofingutah.com/cottonwood-heights-roofing/",
+            "title": "Roofing Contractor in Cottonwood Heights, UT",
+            "isTarget": false
+          },
+          "leaders": [
+            {
+              "rank": 1,
+              "domain": "roofingutah.com",
+              "url": "https://roofingutah.com/cottonwood-heights-roofing/",
+              "title": "Roofing Contractor in Cottonwood Heights, UT",
+              "isTarget": false
+            },
+            {
+              "rank": 2,
+              "domain": "xperienceroofing.com",
+              "url": "https://xperienceroofing.com/locations/cottonwood-heights-ut",
+              "title": "Roofing in Cottonwood Heights, UT — Roof Repair & Replacement",
               "isTarget": false
             },
             {
@@ -2173,101 +1828,11 @@
       "cohort": "core-weekly",
       "city": "Cottonwood Heights",
       "panelId": "utah-cottonwood-heights-google-v1",
-      "queryId": "cottonwood-heights-roof-replacement",
-      "keyword": "roof replacement cottonwood heights",
-      "target": {
-        "organicRank": 14,
-        "rankingUrl": "https://www.framerestorationutah.com/blog/cottonwood-heights/roof-replacement-cottonwood-heights-utah",
-        "exactCidMapRank": null,
-        "aiOverviewCited": false
-      },
-      "surfaces": {
-        "organic": {
-          "state": "target-displaced",
-          "top": {
-            "rank": 1,
-            "domain": "facebook.com",
-            "url": "https://www.facebook.com/marketplace/item/1208846635042241/",
-            "title": "Roofing Installation & Repair Services|Roof Leak Fix • New Roof Setup",
-            "isTarget": false
-          },
-          "leaders": [
-            {
-              "rank": 1,
-              "domain": "facebook.com",
-              "url": "https://www.facebook.com/marketplace/item/1208846635042241/",
-              "title": "Roofing Installation & Repair Services|Roof Leak Fix • New Roof Setup",
-              "isTarget": false
-            },
-            {
-              "rank": 2,
-              "domain": "bbb.org",
-              "url": "https://www.bbb.org/us/ut/cottonwood-heights/category/roofing-contractors/accredited",
-              "title": "BBB Accredited Roofing Contractors near Cottonwood Heights, UT",
-              "isTarget": false
-            },
-            {
-              "rank": 3,
-              "domain": "houzz.com",
-              "url": "https://www.houzz.com/professionals/general-contractor/cottonwood-heights-ut-us-project-type-soffit-repair-probr1-bo~t_11786~r_5773304~sv_29475",
-              "title": "Best 15 Soffit Repair Companies in Cottonwood Heights, UT",
-              "isTarget": false
-            }
-          ]
-        },
-        "maps": {
-          "state": "exact-cid-not-returned-in-pack",
-          "packPresent": true,
-          "top": {
-            "rank": 1,
-            "name": "Utah Roofing Pros",
-            "cid": "4118570990011609504",
-            "domain": "utahroofingpros.com",
-            "url": "https://www.utahroofingpros.com/",
-            "isTarget": false
-          },
-          "leaders": [
-            {
-              "rank": 1,
-              "name": "Utah Roofing Pros",
-              "cid": "4118570990011609504",
-              "domain": "utahroofingpros.com",
-              "url": "https://www.utahroofingpros.com/",
-              "isTarget": false
-            },
-            {
-              "rank": 2,
-              "name": "Pioneer Roofing Co",
-              "cid": "8874014093901703868",
-              "domain": "pioneerroofingutah.com",
-              "url": "https://pioneerroofingutah.com/",
-              "isTarget": false
-            },
-            {
-              "rank": 3,
-              "name": "Roof Rite",
-              "cid": "9566358816759746532",
-              "domain": null,
-              "url": null,
-              "isTarget": false
-            }
-          ]
-        },
-        "googleAiOverview": {
-          "state": "not-present",
-          "rivalSources": []
-        }
-      }
-    },
-    {
-      "cohort": "core-weekly",
-      "city": "Cottonwood Heights",
-      "panelId": "utah-cottonwood-heights-google-v1",
       "queryId": "cottonwood-heights-roofer",
       "keyword": "roofer cottonwood heights",
       "target": {
-        "organicRank": 3,
-        "rankingUrl": "https://www.framerestorationutah.com/blog/cottonwood-heights/roof-replacement-cottonwood-heights-utah",
+        "organicRank": 22,
+        "rankingUrl": "https://www.framerestorationutah.com/locations/cottonwood-heights",
         "exactCidMapRank": null,
         "aiOverviewCited": false
       },
@@ -2276,32 +1841,32 @@
           "state": "target-displaced",
           "top": {
             "rank": 1,
-            "domain": "bbb.org",
-            "url": "https://www.bbb.org/us/ut/cottonwood/category/roof-inspection",
-            "title": "Roof Inspection near Cottonwood, UT",
+            "domain": "roofingutah.com",
+            "url": "https://roofingutah.com/cottonwood-heights-roofing/",
+            "title": "Roofing Contractor in Cottonwood Heights, UT",
             "isTarget": false
           },
           "leaders": [
             {
               "rank": 1,
-              "domain": "bbb.org",
-              "url": "https://www.bbb.org/us/ut/cottonwood/category/roof-inspection",
-              "title": "Roof Inspection near Cottonwood, UT",
+              "domain": "roofingutah.com",
+              "url": "https://roofingutah.com/cottonwood-heights-roofing/",
+              "title": "Roofing Contractor in Cottonwood Heights, UT",
               "isTarget": false
             },
             {
               "rank": 2,
-              "domain": "bbb.org",
-              "url": "https://www.bbb.org/us/ut/holladay-cottonwood/category/roofing-contractors",
-              "title": "Roofing Contractors near Holladay Cottonwood, UT",
+              "domain": "shingleproroofing.com",
+              "url": "https://www.shingleproroofing.com/areas-we-serve/roofing-in-cottonwood-heights-utah/",
+              "title": "Roofing in Cottonwood Heights, Utah -",
               "isTarget": false
             },
             {
               "rank": 3,
-              "domain": "framerestorationutah.com",
-              "url": "https://www.framerestorationutah.com/blog/cottonwood-heights/roof-replacement-cottonwood-heights-utah",
-              "title": "Roof Replacement Cottonwood Heights Utah",
-              "isTarget": true
+              "domain": "yelp.com",
+              "url": "https://www.yelp.com/search?cflt=roofing&find_loc=Cottonwood+Heights%2C+UT+84047",
+              "title": "THE BEST 10 ROOFING NEAR COTTONWOOD HEIGHTS, UT 84047",
+              "isTarget": false
             }
           ]
         },
@@ -2347,18 +1912,6 @@
           "state": "present-without-frame-citation",
           "rivalSources": [
             {
-              "domain": "alignable.com",
-              "url": "https://www.alignable.com/cottonwood-heights-ut/pioneer-roofing-co-2/commercial-roofing",
-              "title": "Commercial Roofing - Pioneer Roofing Co - Alignable",
-              "isTarget": false
-            },
-            {
-              "domain": "bbb.org",
-              "url": "https://www.bbb.org/us/ut/cottonwood-heights/category/gutters",
-              "title": "Gutters near Cottonwood Heights, UT | Better Business Bureau",
-              "isTarget": false
-            },
-            {
               "domain": "google.com",
               "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWZuaDZzbnlnGAo",
               "title": "Utah Roofing Pros",
@@ -2375,41 +1928,41 @@
       "queryId": "holladay-roofing-contractor",
       "keyword": "roofing contractor holladay",
       "target": {
-        "organicRank": 8,
-        "rankingUrl": "https://www.framerestorationutah.com/blog/holladay/roof-replacement-holladay-utah",
+        "organicRank": null,
+        "rankingUrl": null,
         "exactCidMapRank": null,
         "aiOverviewCited": false
       },
       "surfaces": {
         "organic": {
-          "state": "target-displaced",
+          "state": "target-outside-measured-depth",
           "top": {
             "rank": 1,
-            "domain": "royaldaneroofing.com",
-            "url": "https://royaldaneroofing.com/siding-repair-in-holladay/",
-            "title": "Siding Repair | Holladay, UT - Royal Dane Roofing",
+            "domain": "builtbynorthridge.com",
+            "url": "https://builtbynorthridge.com/roofing-utah/holladay",
+            "title": "Roofing Contractor Holladay, UT | Northridge",
             "isTarget": false
           },
           "leaders": [
             {
               "rank": 1,
-              "domain": "royaldaneroofing.com",
-              "url": "https://royaldaneroofing.com/siding-repair-in-holladay/",
-              "title": "Siding Repair | Holladay, UT - Royal Dane Roofing",
+              "domain": "builtbynorthridge.com",
+              "url": "https://builtbynorthridge.com/roofing-utah/holladay",
+              "title": "Roofing Contractor Holladay, UT | Northridge",
               "isTarget": false
             },
             {
               "rank": 2,
-              "domain": "homeadvisor.com",
-              "url": "https://www.homeadvisor.com/rated.DoneRightExteriors.150481954.html",
-              "title": "Done Right Exteriors Reviews - Holladay, UT",
+              "domain": "m.yelp.com",
+              "url": "https://m.yelp.com/search?cflt=roofing&find_loc=Holladay%2C+UT",
+              "title": "THE BEST 10 ROOFING IN HOLLADAY, UT - (2026 GUIDE)",
               "isTarget": false
             },
             {
               "rank": 3,
-              "domain": "utahroofing.com",
-              "url": "https://utahroofing.com/locations/holladay/",
-              "title": "Roofing Holladay, UT",
+              "domain": "fbcroofing.com",
+              "url": "https://www.fbcroofing.com/holladay-utah",
+              "title": "Roofing Services in Holladay Utah",
               "isTarget": false
             }
           ]
@@ -2453,69 +2006,8 @@
           ]
         },
         "googleAiOverview": {
-          "state": "present-without-frame-citation",
-          "rivalSources": [
-            {
-              "domain": "royaldaneroofing.com",
-              "url": "https://royaldaneroofing.com/siding-repair-in-holladay/",
-              "title": "Siding Repair | Holladay, UT - Royal Dane Roofing",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXd4cHpfM3kxGAo",
-              "title": "Holladay Roofing",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWZuaDZzbnlnGAo",
-              "title": "Utah Roofing Pros",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWowcXhmcHBmGAo",
-              "title": "Courtland Roofing",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWs5dDhkcGpjGAo",
-              "title": "True North Roofing",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSDyoNCgsvZy8xdGR3ZmRreBgK",
-              "title": "Whitaker Roofing Services",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWZwa3JqcnNjGAo",
-              "title": "Bartlett Roofing",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZkZm53eHlfGAo",
-              "title": "Gurr Brothers of Salt Lake City",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXNiM2NnZmI4GAo",
-              "title": "Old Pine Roofing",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSDyoNCgsvZy8xdGRrYms4bRgK",
-              "title": "Olympus Roofing",
-              "isTarget": false
-            }
-          ]
+          "state": "not-present",
+          "rivalSources": []
         }
       }
     },
@@ -2536,31 +2028,31 @@
           "state": "target-outside-measured-depth",
           "top": {
             "rank": 1,
-            "domain": "mapquest.com",
-            "url": "https://www.mapquest.com/us/utah/true-north-roofing-458949994",
-            "title": "True North Roofing - Holladay, UT, 84117",
+            "domain": "builtbynorthridge.com",
+            "url": "https://builtbynorthridge.com/roofing-utah/holladay",
+            "title": "Roofing Contractor Holladay, UT | Northridge",
             "isTarget": false
           },
           "leaders": [
             {
               "rank": 1,
-              "domain": "mapquest.com",
-              "url": "https://www.mapquest.com/us/utah/true-north-roofing-458949994",
-              "title": "True North Roofing - Holladay, UT, 84117",
+              "domain": "builtbynorthridge.com",
+              "url": "https://builtbynorthridge.com/roofing-utah/holladay",
+              "title": "Roofing Contractor Holladay, UT | Northridge",
               "isTarget": false
             },
             {
               "rank": 2,
-              "domain": "utahroofing.com",
-              "url": "https://utahroofing.com/locations/holladay/",
-              "title": "Roofing Holladay, UT",
+              "domain": "xperienceroofing.com",
+              "url": "https://xperienceroofing.com/locations/holladay-ut",
+              "title": "Roofing in Holladay, UT — Roof Repair & Replacement",
               "isTarget": false
             },
             {
               "rank": 3,
               "domain": "m.yelp.com",
-              "url": "https://m.yelp.com/biz/integration-roofing-specialists-holladay",
-              "title": "INTEGRATION ROOFING SPECIALISTS",
+              "url": "https://m.yelp.com/search?cflt=roofing&find_loc=Holladay%2C+UT",
+              "title": "THE BEST 10 ROOFING IN HOLLADAY, UT - (2026 GUIDE)",
               "isTarget": false
             }
           ]
@@ -2616,41 +2108,41 @@
       "queryId": "holladay-roof-replacement",
       "keyword": "roof replacement holladay",
       "target": {
-        "organicRank": null,
-        "rankingUrl": null,
+        "organicRank": 7,
+        "rankingUrl": "https://www.framerestorationutah.com/blog/holladay/roof-replacement-holladay-utah",
         "exactCidMapRank": null,
         "aiOverviewCited": false
       },
       "surfaces": {
         "organic": {
-          "state": "target-outside-measured-depth",
+          "state": "target-displaced",
           "top": {
             "rank": 1,
-            "domain": "nextlevelroofingllc.org",
-            "url": "https://nextlevelroofingllc.org/locations/holladay",
-            "title": "Roofing in Holladay, UT",
+            "domain": "xperienceroofing.com",
+            "url": "https://xperienceroofing.com/locations/holladay-ut",
+            "title": "Roofing in Holladay, UT — Roof Repair & Replacement",
             "isTarget": false
           },
           "leaders": [
             {
               "rank": 1,
-              "domain": "nextlevelroofingllc.org",
-              "url": "https://nextlevelroofingllc.org/locations/holladay",
-              "title": "Roofing in Holladay, UT",
+              "domain": "xperienceroofing.com",
+              "url": "https://xperienceroofing.com/locations/holladay-ut",
+              "title": "Roofing in Holladay, UT — Roof Repair & Replacement",
               "isTarget": false
             },
             {
               "rank": 2,
-              "domain": "rooval-roofing.com",
-              "url": "https://rooval-roofing.com/roofing-holladay-utah/",
-              "title": "Licensed Roofing Contractor in Holladay, UT",
+              "domain": "builtbynorthridge.com",
+              "url": "https://builtbynorthridge.com/roofing-utah/holladay",
+              "title": "Roofing Contractor Holladay, UT | Northridge",
               "isTarget": false
             },
             {
               "rank": 3,
-              "domain": "m.youtube.com",
-              "url": "https://m.youtube.com/watch?v=eq6ggTgNPNQ",
-              "title": "Roofing Services in Holladay UT | Roof Repair, Replacement & Inspections",
+              "domain": "m.yelp.com",
+              "url": "https://m.yelp.com/search?cflt=roofing&find_loc=Holladay%2C+UT",
+              "title": "THE BEST 10 ROOFING IN HOLLADAY, UT - (2026 GUIDE)",
               "isTarget": false
             }
           ]
@@ -2677,25 +2169,44 @@
             },
             {
               "rank": 2,
-              "name": "True North Roofing",
-              "cid": "5387650211366766810",
-              "domain": "truenorthroof.com",
-              "url": "https://truenorthroof.com/",
-              "isTarget": false
-            },
-            {
-              "rank": 3,
               "name": "Holladay Roofing",
               "cid": "4608145956816988456",
               "domain": "holladayroofing.xyz",
               "url": "https://holladayroofing.xyz/",
               "isTarget": false
+            },
+            {
+              "rank": 3,
+              "name": "True North Roofing",
+              "cid": "5387650211366766810",
+              "domain": "truenorthroof.com",
+              "url": "https://truenorthroof.com/",
+              "isTarget": false
             }
           ]
         },
         "googleAiOverview": {
-          "state": "not-present",
-          "rivalSources": []
+          "state": "present-without-frame-citation",
+          "rivalSources": [
+            {
+              "domain": "google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWs5dDhkcGpjGAo",
+              "title": "True North Roofing",
+              "isTarget": false
+            },
+            {
+              "domain": "google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWZuaDZzbnlnGAo",
+              "title": "Utah Roofing Pros",
+              "isTarget": false
+            },
+            {
+              "domain": "google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXd4cHpfM3kxGAo",
+              "title": "Holladay Roofing",
+              "isTarget": false
+            }
+          ]
         }
       }
     },
@@ -2716,31 +2227,31 @@
           "state": "target-outside-measured-depth",
           "top": {
             "rank": 1,
-            "domain": "m.yelp.com",
-            "url": "https://m.yelp.com/biz/the-roof-builders-salt-lake-city",
-            "title": "THE ROOF BUILDERS - Updated November 2026",
+            "domain": "builtbynorthridge.com",
+            "url": "https://builtbynorthridge.com/roofing-utah/holladay",
+            "title": "Roofing Contractor Holladay, UT | Northridge",
             "isTarget": false
           },
           "leaders": [
             {
               "rank": 1,
-              "domain": "m.yelp.com",
-              "url": "https://m.yelp.com/biz/the-roof-builders-salt-lake-city",
-              "title": "THE ROOF BUILDERS - Updated November 2026",
+              "domain": "builtbynorthridge.com",
+              "url": "https://builtbynorthridge.com/roofing-utah/holladay",
+              "title": "Roofing Contractor Holladay, UT | Northridge",
               "isTarget": false
             },
             {
               "rank": 2,
-              "domain": "mapquest.com",
-              "url": "https://www.mapquest.com/us/business/s-and-s-roofing-42437954",
-              "title": "Olympus Roofing Inc, 6400 S 2300 E, Holladay, UT 84121-2361, US",
+              "domain": "xperienceroofing.com",
+              "url": "https://xperienceroofing.com/locations/holladay-ut",
+              "title": "Roofing in Holladay, UT — Roof Repair & Replacement",
               "isTarget": false
             },
             {
               "rank": 3,
-              "domain": "rooval-roofing.com",
-              "url": "https://rooval-roofing.com/roofing-holladay-utah/",
-              "title": "Licensed Roofing Contractor in Holladay, UT",
+              "domain": "thumbtack.com",
+              "url": "https://www.thumbtack.com/ut/holladay/roofing",
+              "title": "The 10 Best Roofing Contractors in Holladay, UT (with Free Estimates)",
               "isTarget": false
             }
           ]
@@ -2750,15 +2261,23 @@
           "packPresent": true,
           "top": {
             "rank": 1,
-            "name": "True North Roofing",
-            "cid": "5387650211366766810",
-            "domain": "truenorthroof.com",
-            "url": "https://truenorthroof.com/",
+            "name": "Holladay Roofing",
+            "cid": "4608145956816988456",
+            "domain": "holladayroofing.xyz",
+            "url": "https://holladayroofing.xyz/",
             "isTarget": false
           },
           "leaders": [
             {
               "rank": 1,
+              "name": "Holladay Roofing",
+              "cid": "4608145956816988456",
+              "domain": "holladayroofing.xyz",
+              "url": "https://holladayroofing.xyz/",
+              "isTarget": false
+            },
+            {
+              "rank": 2,
               "name": "True North Roofing",
               "cid": "5387650211366766810",
               "domain": "truenorthroof.com",
@@ -2766,25 +2285,17 @@
               "isTarget": false
             },
             {
-              "rank": 2,
+              "rank": 3,
               "name": "Utah Roofing Pros",
               "cid": "4118570990011609504",
               "domain": "utahroofingpros.com",
               "url": "https://www.utahroofingpros.com/",
               "isTarget": false
-            },
-            {
-              "rank": 3,
-              "name": "Holladay Roofing",
-              "cid": "4608145956816988456",
-              "domain": "holladayroofing.xyz",
-              "url": "https://holladayroofing.xyz/",
-              "isTarget": false
             }
           ]
         },
         "googleAiOverview": {
-          "state": "present-without-frame-citation",
+          "state": "not-present",
           "rivalSources": []
         }
       }
@@ -2806,351 +2317,31 @@
           "state": "target-outside-measured-depth",
           "top": {
             "rank": 1,
-            "domain": "todayshomeowner.com",
-            "url": "https://todayshomeowner.com/near-me/utah/millcreek/roofing/",
-            "title": "10 Best Roofers in Millcreek, UT",
+            "domain": "threebrothersllc.com",
+            "url": "https://www.threebrothersllc.com/millcreek-ut",
+            "title": "Millcreek, UT - Roofing, Siding & Window Services - Three Brothers",
             "isTarget": false
           },
           "leaders": [
             {
               "rank": 1,
-              "domain": "todayshomeowner.com",
-              "url": "https://todayshomeowner.com/near-me/utah/millcreek/roofing/",
-              "title": "10 Best Roofers in Millcreek, UT",
+              "domain": "threebrothersllc.com",
+              "url": "https://www.threebrothersllc.com/millcreek-ut",
+              "title": "Millcreek, UT - Roofing, Siding & Window Services - Three Brothers",
               "isTarget": false
             },
             {
               "rank": 2,
-              "domain": "reimagineroofing.com",
-              "url": "https://www.reimagineroofing.com/locations/millcreek-utah/",
-              "title": "Millcreek, Utah",
-              "isTarget": false
-            },
-            {
-              "rank": 3,
-              "domain": "homeadvisor.com",
-              "url": "https://www.homeadvisor.com/rated.RoofTekLLC.61959626.html",
-              "title": "RoofTek, LLC Reviews - Millcreek, UT",
-              "isTarget": false
-            }
-          ]
-        },
-        "maps": {
-          "state": "exact-cid-not-returned-in-pack",
-          "packPresent": true,
-          "top": {
-            "rank": 1,
-            "name": "Whitaker Roofing Services",
-            "cid": "11316815627233980109",
-            "domain": "whitakerroofing.com",
-            "url": "http://whitakerroofing.com/",
-            "isTarget": false
-          },
-          "leaders": [
-            {
-              "rank": 1,
-              "name": "Whitaker Roofing Services",
-              "cid": "11316815627233980109",
-              "domain": "whitakerroofing.com",
-              "url": "http://whitakerroofing.com/",
-              "isTarget": false
-            },
-            {
-              "rank": 2,
-              "name": "RoofTek",
-              "cid": "2008385778269964311",
-              "domain": null,
-              "url": null,
-              "isTarget": false
-            },
-            {
-              "rank": 3,
-              "name": "Stone Ranch Roofing",
-              "cid": "7284969079979382065",
-              "domain": "stoneranchroofing.com",
-              "url": "https://stoneranchroofing.com/",
-              "isTarget": false
-            }
-          ]
-        },
-        "googleAiOverview": {
-          "state": "present-without-frame-citation",
-          "rivalSources": [
-            {
-              "domain": "homeadvisor.com",
-              "url": "https://www.homeadvisor.com/rated.RoofTekLLC.61959626.html",
-              "title": "RoofTek, LLC Reviews - Millcreek, UT | HomeAdvisor",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWYzbmwybDZoGAo",
-              "title": "RoofTek",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSDyoNCgsvZy8xdGR3ZmRreBgK",
-              "title": "Whitaker Roofing Services",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXc3bGxyeTB5GAo",
-              "title": "Stone Ranch Roofing",
-              "isTarget": false
-            }
-          ]
-        }
-      }
-    },
-    {
-      "cohort": "core-weekly",
-      "city": "Millcreek",
-      "panelId": "utah-millcreek-google-v1",
-      "queryId": "millcreek-roof-repair",
-      "keyword": "roof repair millcreek",
-      "target": {
-        "organicRank": null,
-        "rankingUrl": null,
-        "exactCidMapRank": null,
-        "aiOverviewCited": false
-      },
-      "surfaces": {
-        "organic": {
-          "state": "target-outside-measured-depth",
-          "top": {
-            "rank": 1,
-            "domain": "bbb.org",
-            "url": "https://www.bbb.org/us/ut/millcreek/category/roofing-contractors/accredited",
-            "title": "BBB Accredited Roofing Contractors near Millcreek, UT | Better Business ...",
-            "isTarget": false
-          },
-          "leaders": [
-            {
-              "rank": 1,
-              "domain": "bbb.org",
-              "url": "https://www.bbb.org/us/ut/millcreek/category/roofing-contractors/accredited",
-              "title": "BBB Accredited Roofing Contractors near Millcreek, UT | Better Business ...",
-              "isTarget": false
-            },
-            {
-              "rank": 2,
-              "domain": "tht.pfz.mybluehost.me",
-              "url": "https://tht.pfz.mybluehost.me/Utah/top-3-Millcreek/",
-              "title": "Top 3 Best Roofing Companies in Millcreek | Local & Trusted",
-              "isTarget": false
-            },
-            {
-              "rank": 3,
-              "domain": "reimagineroofing.com",
-              "url": "https://www.reimagineroofing.com/locations/millcreek-utah/",
-              "title": "Millcreek, Utah",
-              "isTarget": false
-            }
-          ]
-        },
-        "maps": {
-          "state": "exact-cid-not-returned-in-pack",
-          "packPresent": true,
-          "top": {
-            "rank": 1,
-            "name": "Whitaker Roofing Services",
-            "cid": "11316815627233980109",
-            "domain": "whitakerroofing.com",
-            "url": "http://whitakerroofing.com/",
-            "isTarget": false
-          },
-          "leaders": [
-            {
-              "rank": 1,
-              "name": "Whitaker Roofing Services",
-              "cid": "11316815627233980109",
-              "domain": "whitakerroofing.com",
-              "url": "http://whitakerroofing.com/",
-              "isTarget": false
-            },
-            {
-              "rank": 2,
-              "name": "RoofTek",
-              "cid": "2008385778269964311",
-              "domain": null,
-              "url": null,
-              "isTarget": false
-            },
-            {
-              "rank": 3,
-              "name": "Stone Ranch Roofing",
-              "cid": "7284969079979382065",
-              "domain": "stoneranchroofing.com",
-              "url": "https://stoneranchroofing.com/",
-              "isTarget": false
-            }
-          ]
-        },
-        "googleAiOverview": {
-          "state": "present-without-frame-citation",
-          "rivalSources": [
-            {
-              "domain": "bbb.org",
-              "url": "https://www.bbb.org/us/ut/millcreek/category/roofing-contractors/accredited",
-              "title": "BBB Accredited Roofing Contractors near Millcreek, UT | Better Business ...",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSDyoNCgsvZy8xdGR3ZmRreBgK",
-              "title": "Whitaker Roofing Services",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWYzbmwybDZoGAo",
-              "title": "RoofTek",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXc3bGxyeTB5GAo",
-              "title": "Stone Ranch Roofing",
-              "isTarget": false
-            }
-          ]
-        }
-      }
-    },
-    {
-      "cohort": "core-weekly",
-      "city": "Millcreek",
-      "panelId": "utah-millcreek-google-v1",
-      "queryId": "millcreek-roof-replacement",
-      "keyword": "roof replacement millcreek",
-      "target": {
-        "organicRank": 17,
-        "rankingUrl": "https://www.framerestorationutah.com/locations/millcreek",
-        "exactCidMapRank": null,
-        "aiOverviewCited": false
-      },
-      "surfaces": {
-        "organic": {
-          "state": "target-displaced",
-          "top": {
-            "rank": 1,
-            "domain": "yelp.com",
-            "url": "https://www.yelp.com/search?cflt=roofing&find_loc=Millcreek%2C+UT",
-            "title": "THE BEST 10 ROOFING IN MILLCREEK, UT - (2026 GUIDE)",
-            "isTarget": false
-          },
-          "leaders": [
-            {
-              "rank": 1,
               "domain": "yelp.com",
               "url": "https://www.yelp.com/search?cflt=roofing&find_loc=Millcreek%2C+UT",
               "title": "THE BEST 10 ROOFING IN MILLCREEK, UT - (2026 GUIDE)",
               "isTarget": false
             },
             {
-              "rank": 2,
-              "domain": "rooftek.com",
-              "url": "https://rooftek.com/location-home/northern-utah/millcreek-ut/roof-repair/",
-              "title": "Roof Repair Millcreek, UT | Free Estimates",
-              "isTarget": false
-            },
-            {
               "rank": 3,
-              "domain": "whiteridgeroofing.com",
-              "url": "https://whiteridgeroofing.com/millcreek-ut-roofing",
-              "title": "Roofing in Millcreek, UT",
-              "isTarget": false
-            }
-          ]
-        },
-        "maps": {
-          "state": "exact-cid-not-returned-in-pack",
-          "packPresent": true,
-          "top": {
-            "rank": 1,
-            "name": "Whitaker Roofing Services",
-            "cid": "11316815627233980109",
-            "domain": "whitakerroofing.com",
-            "url": "http://whitakerroofing.com/",
-            "isTarget": false
-          },
-          "leaders": [
-            {
-              "rank": 1,
-              "name": "Whitaker Roofing Services",
-              "cid": "11316815627233980109",
-              "domain": "whitakerroofing.com",
-              "url": "http://whitakerroofing.com/",
-              "isTarget": false
-            },
-            {
-              "rank": 2,
-              "name": "RoofTek",
-              "cid": "2008385778269964311",
-              "domain": null,
-              "url": null,
-              "isTarget": false
-            },
-            {
-              "rank": 3,
-              "name": "Stone Ranch Roofing",
-              "cid": "7284969079979382065",
-              "domain": "stoneranchroofing.com",
-              "url": "https://stoneranchroofing.com/",
-              "isTarget": false
-            }
-          ]
-        },
-        "googleAiOverview": {
-          "state": "not-present",
-          "rivalSources": []
-        }
-      }
-    },
-    {
-      "cohort": "core-weekly",
-      "city": "Millcreek",
-      "panelId": "utah-millcreek-google-v1",
-      "queryId": "millcreek-roofer",
-      "keyword": "roofer millcreek",
-      "target": {
-        "organicRank": null,
-        "rankingUrl": null,
-        "exactCidMapRank": null,
-        "aiOverviewCited": false
-      },
-      "surfaces": {
-        "organic": {
-          "state": "target-outside-measured-depth",
-          "top": {
-            "rank": 1,
-            "domain": "reimagineroofing.com",
-            "url": "https://www.reimagineroofing.com/locations/millcreek-utah/",
-            "title": "Millcreek, Utah",
-            "isTarget": false
-          },
-          "leaders": [
-            {
-              "rank": 1,
-              "domain": "reimagineroofing.com",
-              "url": "https://www.reimagineroofing.com/locations/millcreek-utah/",
-              "title": "Millcreek, Utah",
-              "isTarget": false
-            },
-            {
-              "rank": 2,
-              "domain": "tht.pfz.mybluehost.me",
-              "url": "https://tht.pfz.mybluehost.me/Utah/top-3-Millcreek/",
-              "title": "Top 3 Best Roofing Companies in Millcreek | Local & Trusted",
-              "isTarget": false
-            },
-            {
-              "rank": 3,
-              "domain": "millcreekroofrepair.one",
-              "url": "https://millcreekroofrepair.one/service-area/",
-              "title": "Service Area | Millcreek Roof Repair",
+              "domain": "garnteeroofing.com",
+              "url": "https://garnteeroofing.com/roofing-contractors-millcreek/",
+              "title": "Residential Roofing Contractors in Millcreek, UT",
               "isTarget": false
             }
           ]
@@ -3197,21 +2388,9 @@
           "state": "present-without-frame-citation",
           "rivalSources": [
             {
-              "domain": "reimagineroofing.com",
-              "url": "https://www.reimagineroofing.com/locations/millcreek-utah/",
-              "title": "Millcreek, Utah - Reimagine Roofing",
-              "isTarget": false
-            },
-            {
               "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSDyoNCgsvZy8xdG5ncXM2NhgK",
-              "title": "Shingle Pro Roofing",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXRqMzlkZDI1GAo",
-              "title": "Legacy Roofing",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWYzbmwybDZoGAo",
+              "title": "RoofTek",
               "isTarget": false
             },
             {
@@ -3222,10 +2401,204 @@
             },
             {
               "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXFxNmJ3a2YwGAo",
-              "title": "Utah Roofing & Exteriors",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXc3bGxyeTB5GAo",
+              "title": "Stone Ranch Roofing",
+              "isTarget": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cohort": "core-weekly",
+      "city": "Millcreek",
+      "panelId": "utah-millcreek-google-v1",
+      "queryId": "millcreek-roof-repair",
+      "keyword": "roof repair millcreek",
+      "target": {
+        "organicRank": null,
+        "rankingUrl": null,
+        "exactCidMapRank": null,
+        "aiOverviewCited": false
+      },
+      "surfaces": {
+        "organic": {
+          "state": "target-outside-measured-depth",
+          "top": {
+            "rank": 1,
+            "domain": "yelp.com",
+            "url": "https://www.yelp.com/search?cflt=roofing&find_loc=Millcreek%2C+UT",
+            "title": "THE BEST 10 ROOFING IN MILLCREEK, UT - (2026 GUIDE)",
+            "isTarget": false
+          },
+          "leaders": [
+            {
+              "rank": 1,
+              "domain": "yelp.com",
+              "url": "https://www.yelp.com/search?cflt=roofing&find_loc=Millcreek%2C+UT",
+              "title": "THE BEST 10 ROOFING IN MILLCREEK, UT - (2026 GUIDE)",
               "isTarget": false
             },
+            {
+              "rank": 2,
+              "domain": "dryinside.com",
+              "url": "https://dryinside.com/locations/millcreek-ut/",
+              "title": "Roofing Millcreek UT | Roof Repair & Replacement | DryInside",
+              "isTarget": false
+            },
+            {
+              "rank": 3,
+              "domain": "spmroofing.com",
+              "url": "https://spmroofing.com/millcreek-ut-roofing-company",
+              "title": "Roofing Company in Millcreek, UT",
+              "isTarget": false
+            }
+          ]
+        },
+        "maps": {
+          "state": "exact-cid-not-returned-in-pack",
+          "packPresent": true,
+          "top": {
+            "rank": 1,
+            "name": "Whitaker Roofing Services",
+            "cid": "11316815627233980109",
+            "domain": "whitakerroofing.com",
+            "url": "http://whitakerroofing.com/",
+            "isTarget": false
+          },
+          "leaders": [
+            {
+              "rank": 1,
+              "name": "Whitaker Roofing Services",
+              "cid": "11316815627233980109",
+              "domain": "whitakerroofing.com",
+              "url": "http://whitakerroofing.com/",
+              "isTarget": false
+            },
+            {
+              "rank": 2,
+              "name": "Stone Ranch Roofing",
+              "cid": "7284969079979382065",
+              "domain": "stoneranchroofing.com",
+              "url": "https://stoneranchroofing.com/",
+              "isTarget": false
+            },
+            {
+              "rank": 3,
+              "name": "RoofTek",
+              "cid": "2008385778269964311",
+              "domain": null,
+              "url": null,
+              "isTarget": false
+            }
+          ]
+        },
+        "googleAiOverview": {
+          "state": "present-without-frame-citation",
+          "rivalSources": [
+            {
+              "domain": "google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSDyoNCgsvZy8xdGR3ZmRreBgK",
+              "title": "Whitaker Roofing Services",
+              "isTarget": false
+            },
+            {
+              "domain": "google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWYzbmwybDZoGAo",
+              "title": "RoofTek",
+              "isTarget": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cohort": "core-weekly",
+      "city": "Millcreek",
+      "panelId": "utah-millcreek-google-v1",
+      "queryId": "millcreek-roof-replacement",
+      "keyword": "roof replacement millcreek",
+      "target": {
+        "organicRank": null,
+        "rankingUrl": null,
+        "exactCidMapRank": null,
+        "aiOverviewCited": false
+      },
+      "surfaces": {
+        "organic": {
+          "state": "target-outside-measured-depth",
+          "top": {
+            "rank": 1,
+            "domain": "yelp.com",
+            "url": "https://www.yelp.com/search?cflt=roofing&find_loc=Millcreek%2C+UT",
+            "title": "THE BEST 10 ROOFING IN MILLCREEK, UT - (2026 GUIDE)",
+            "isTarget": false
+          },
+          "leaders": [
+            {
+              "rank": 1,
+              "domain": "yelp.com",
+              "url": "https://www.yelp.com/search?cflt=roofing&find_loc=Millcreek%2C+UT",
+              "title": "THE BEST 10 ROOFING IN MILLCREEK, UT - (2026 GUIDE)",
+              "isTarget": false
+            },
+            {
+              "rank": 2,
+              "domain": "dryinside.com",
+              "url": "https://dryinside.com/locations/millcreek-ut/",
+              "title": "Roofing Millcreek UT | Roof Repair & Replacement | DryInside",
+              "isTarget": false
+            },
+            {
+              "rank": 3,
+              "domain": "squaredash.com",
+              "url": "https://www.squaredash.com/cities/millcreek-ut/",
+              "title": "Roof Replacement in Millcreek, UT",
+              "isTarget": false
+            }
+          ]
+        },
+        "maps": {
+          "state": "exact-cid-not-returned-in-pack",
+          "packPresent": true,
+          "top": {
+            "rank": 1,
+            "name": "Whitaker Roofing Services",
+            "cid": "11316815627233980109",
+            "domain": "whitakerroofing.com",
+            "url": "http://whitakerroofing.com/",
+            "isTarget": false
+          },
+          "leaders": [
+            {
+              "rank": 1,
+              "name": "Whitaker Roofing Services",
+              "cid": "11316815627233980109",
+              "domain": "whitakerroofing.com",
+              "url": "http://whitakerroofing.com/",
+              "isTarget": false
+            },
+            {
+              "rank": 2,
+              "name": "RoofTek",
+              "cid": "2008385778269964311",
+              "domain": null,
+              "url": null,
+              "isTarget": false
+            },
+            {
+              "rank": 3,
+              "name": "Stone Ranch Roofing",
+              "cid": "7284969079979382065",
+              "domain": "stoneranchroofing.com",
+              "url": "https://stoneranchroofing.com/",
+              "isTarget": false
+            }
+          ]
+        },
+        "googleAiOverview": {
+          "state": "present-without-frame-citation",
+          "rivalSources": [
             {
               "domain": "google.com",
               "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWYzbmwybDZoGAo",
@@ -3234,26 +2607,111 @@
             },
             {
               "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXNrMzNzdnhfGAo",
-              "title": "Vault Roofing LLC",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSDyoNCgsvZy8xdGR3ZmRreBgK",
+              "title": "Whitaker Roofing Services",
+              "isTarget": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cohort": "core-weekly",
+      "city": "Millcreek",
+      "panelId": "utah-millcreek-google-v1",
+      "queryId": "millcreek-roofer",
+      "keyword": "roofer millcreek",
+      "target": {
+        "organicRank": null,
+        "rankingUrl": null,
+        "exactCidMapRank": null,
+        "aiOverviewCited": false
+      },
+      "surfaces": {
+        "organic": {
+          "state": "target-outside-measured-depth",
+          "top": {
+            "rank": 1,
+            "domain": "yelp.com",
+            "url": "https://www.yelp.com/search?cflt=roofing&find_loc=Millcreek%2C+UT",
+            "title": "THE BEST 10 ROOFING IN MILLCREEK, UT - (2026 GUIDE)",
+            "isTarget": false
+          },
+          "leaders": [
+            {
+              "rank": 1,
+              "domain": "yelp.com",
+              "url": "https://www.yelp.com/search?cflt=roofing&find_loc=Millcreek%2C+UT",
+              "title": "THE BEST 10 ROOFING IN MILLCREEK, UT - (2026 GUIDE)",
+              "isTarget": false
+            },
+            {
+              "rank": 2,
+              "domain": "threebrothersllc.com",
+              "url": "https://www.threebrothersllc.com/millcreek-ut",
+              "title": "Millcreek, UT - Roofing, Siding & Window Services - Three Brothers",
+              "isTarget": false
+            },
+            {
+              "rank": 3,
+              "domain": "spmroofing.com",
+              "url": "https://spmroofing.com/millcreek-ut-roofing-company",
+              "title": "Roofing Company in Millcreek, UT",
+              "isTarget": false
+            }
+          ]
+        },
+        "maps": {
+          "state": "exact-cid-not-returned-in-pack",
+          "packPresent": true,
+          "top": {
+            "rank": 1,
+            "name": "Whitaker Roofing Services",
+            "cid": "11316815627233980109",
+            "domain": "whitakerroofing.com",
+            "url": "http://whitakerroofing.com/",
+            "isTarget": false
+          },
+          "leaders": [
+            {
+              "rank": 1,
+              "name": "Whitaker Roofing Services",
+              "cid": "11316815627233980109",
+              "domain": "whitakerroofing.com",
+              "url": "http://whitakerroofing.com/",
+              "isTarget": false
+            },
+            {
+              "rank": 2,
+              "name": "RoofTek",
+              "cid": "2008385778269964311",
+              "domain": null,
+              "url": null,
+              "isTarget": false
+            },
+            {
+              "rank": 3,
+              "name": "Stone Ranch Roofing",
+              "cid": "7284969079979382065",
+              "domain": "stoneranchroofing.com",
+              "url": "https://stoneranchroofing.com/",
+              "isTarget": false
+            }
+          ]
+        },
+        "googleAiOverview": {
+          "state": "present-without-frame-citation",
+          "rivalSources": [
+            {
+              "domain": "google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSDyoNCgsvZy8xdGR3ZmRreBgK",
+              "title": "Whitaker Roofing Services",
               "isTarget": false
             },
             {
               "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMW03bjcxaF82GAo",
-              "title": "Timberline Roofing",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSDyoNCgsvZy8xdGgwYnkweRgK",
-              "title": "Milne Brothers Roofing",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWZ0MWxrMXB2GAo",
-              "title": "Bighorn Roofing",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSDyoNCgsvZy8xdG5ncXM2NhgK",
+              "title": "Shingle Pro Roofing",
               "isTarget": false
             }
           ]
@@ -3277,31 +2735,31 @@
           "state": "target-outside-measured-depth",
           "top": {
             "rank": 1,
-            "domain": "utahroofing.com",
-            "url": "https://utahroofing.com/locations/sandy/",
-            "title": "Roofing Sandy, UT",
+            "domain": "m.yelp.com",
+            "url": "https://m.yelp.com/search?find_desc=Roofing&find_loc=Sandy%2C+UT",
+            "title": "TOP 10 BEST Roofing in Sandy, UT - (2026 Guide) - Quality & Affordability",
             "isTarget": false
           },
           "leaders": [
             {
               "rank": 1,
-              "domain": "utahroofing.com",
-              "url": "https://utahroofing.com/locations/sandy/",
-              "title": "Roofing Sandy, UT",
+              "domain": "m.yelp.com",
+              "url": "https://m.yelp.com/search?find_desc=Roofing&find_loc=Sandy%2C+UT",
+              "title": "TOP 10 BEST Roofing in Sandy, UT - (2026 Guide) - Quality & Affordability",
               "isTarget": false
             },
             {
               "rank": 2,
-              "domain": "homeadvisor.com",
-              "url": "https://www.homeadvisor.com/c.Roofing.Sandy.UT.-12061.html",
-              "title": "Top-Rated Roofing Services Experts in Sandy, UT",
+              "domain": "gaf.com",
+              "url": "https://www.gaf.com/en-us/roofing-contractors/residential/usa/ut/sandy?srsltid=AY6E960I2UQGrkPpXun9ajOhjEYv2xOD3v6hHGC237ZzfmjLUhCOoYaW",
+              "title": "Best Roofers in Sandy, UT | GAF Roofing Contractors",
               "isTarget": false
             },
             {
               "rank": 3,
-              "domain": "m.yelp.com",
-              "url": "https://m.yelp.com/search?find_desc=Residential+Roofers&find_loc=Sandy%2C+UT",
-              "title": "TOP 10 BEST Residential Roofers in Sandy, UT - (2026 Guide)",
+              "domain": "homeadvisor.com",
+              "url": "https://www.homeadvisor.com/c.Roofing.Sandy.UT.-12061.html",
+              "title": "Top-Rated Roofing Services Experts in Sandy, UT",
               "isTarget": false
             }
           ]
@@ -3348,21 +2806,21 @@
           "state": "present-without-frame-citation",
           "rivalSources": [
             {
-              "domain": "utahroofing.com",
-              "url": "https://utahroofing.com/locations/sandy/",
-              "title": "Roofing Sandy, UT - Utah Roofing Experts",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZ4eTMzNzRrGAo",
-              "title": "JLB Roofing Utah",
+              "domain": "thesaltlakevalley.com",
+              "url": "https://thesaltlakevalley.com/services/best-roofing-sandy/",
+              "title": "Best Roofing Companies in Sandy, UT: 9 We Checked",
               "isTarget": false
             },
             {
               "domain": "google.com",
               "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWY0X25zajNtGAo",
               "title": "The Roofing Center",
+              "isTarget": false
+            },
+            {
+              "domain": "google.com",
+              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWo1dnZnNncxGAo",
+              "title": "Alta Roofing",
               "isTarget": false
             }
           ]
@@ -3386,31 +2844,31 @@
           "state": "target-outside-measured-depth",
           "top": {
             "rank": 1,
-            "domain": "northsaltlakeroofing.com",
-            "url": "https://northsaltlakeroofing.com/roof-service-sandy-ut",
-            "title": "Reliable Roof Service in Sandy, UT for Repairs & Maintenance",
+            "domain": "gaf.com",
+            "url": "https://www.gaf.com/en-us/roofing-contractors/residential/usa/ut/sandy?srsltid=AY6E9637984BMwGmBFQEGbfC8ohf5Gl_ERfFLJMbB_uTpLLnPex3wCgJ",
+            "title": "Best Roofers in Sandy, UT | GAF Roofing Contractors",
             "isTarget": false
           },
           "leaders": [
             {
               "rank": 1,
-              "domain": "northsaltlakeroofing.com",
-              "url": "https://northsaltlakeroofing.com/roof-service-sandy-ut",
-              "title": "Reliable Roof Service in Sandy, UT for Repairs & Maintenance",
+              "domain": "gaf.com",
+              "url": "https://www.gaf.com/en-us/roofing-contractors/residential/usa/ut/sandy?srsltid=AY6E9637984BMwGmBFQEGbfC8ohf5Gl_ERfFLJMbB_uTpLLnPex3wCgJ",
+              "title": "Best Roofers in Sandy, UT | GAF Roofing Contractors",
               "isTarget": false
             },
             {
               "rank": 2,
-              "domain": "northsaltlakeroofing.com",
-              "url": "https://northsaltlakeroofing.com/roof-installation-sandy-ut",
-              "title": "Get Roof Installation in Sandy, UT",
+              "domain": "homeadvisor.com",
+              "url": "https://www.homeadvisor.com/c.Roofing.Sandy.UT.-12061.html",
+              "title": "Top-Rated Roofing Services Experts in Sandy, UT",
               "isTarget": false
             },
             {
               "rank": 3,
-              "domain": "nationalroofingdirectory.com",
-              "url": "https://www.nationalroofingdirectory.com/roofing-contractors/utah/sandy",
-              "title": "Roofing Contractors in Sandy, UT",
+              "domain": "m.yelp.com",
+              "url": "https://m.yelp.com/search?find_desc=Roofing&find_loc=Sandy%2C+UT",
+              "title": "TOP 10 BEST Roofing in Sandy, UT - (2026 Guide) - Quality & Affordability",
               "isTarget": false
             }
           ]
@@ -3467,12 +2925,6 @@
               "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXZ4eTMzNzRrGAo",
               "title": "JLB Roofing Utah",
               "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMW12NHFobTlrGAo",
-              "title": "Red Star Roofing",
-              "isTarget": false
             }
           ]
         }
@@ -3485,7 +2937,7 @@
       "queryId": "sandy-roof-replacement",
       "keyword": "roof replacement sandy",
       "target": {
-        "organicRank": 7,
+        "organicRank": 13,
         "rankingUrl": "https://www.framerestorationutah.com/locations/sandy",
         "exactCidMapRank": null,
         "aiOverviewCited": false
@@ -3510,16 +2962,16 @@
             },
             {
               "rank": 2,
-              "domain": "gaf.com",
-              "url": "https://www.gaf.com/en-us/roofing-contractors/residential/usa/ut/sandy?srsltid=AY6E962rAZDhO1yTgHPsNTHTsiQeibGkF9HNwtnqlwOW1EuSW_tdIq29",
-              "title": "Best Roofers in Sandy, UT | GAF Roofing Contractors",
+              "domain": "builtbynorthridge.com",
+              "url": "https://builtbynorthridge.com/roofing-utah/sandy",
+              "title": "Roofing Contractor Sandy, UT | Roof Repair & Replacement | Northridge",
               "isTarget": false
             },
             {
               "rank": 3,
-              "domain": "m.yelp.com",
-              "url": "https://m.yelp.com/search?find_desc=Roofing&find_loc=Sandy%2C+UT",
-              "title": "TOP 10 BEST Roofing in Sandy, UT - (2026 Guide) - Quality & Affordability",
+              "domain": "gaf.com",
+              "url": "https://www.gaf.com/en-us/roofing-contractors/residential/usa/ut/sandy?srsltid=AY6E963mW5ERTZPlPiaKIReTMFZJK3njqDlz_xD0Ab7kM0SZLX70ZGnd",
+              "title": "Best Roofers in Sandy, UT | GAF Roofing Contractors",
               "isTarget": false
             }
           ]
@@ -3586,30 +3038,30 @@
           "top": {
             "rank": 1,
             "domain": "m.yelp.com",
-            "url": "https://m.yelp.com/search?find_desc=Roofing+Companies&find_loc=Sandy%2C+UT",
-            "title": "TOP 10 BEST Roofing Companies in Sandy, UT - (2026 Guide)",
+            "url": "https://m.yelp.com/search?find_desc=Roofing&find_loc=Sandy%2C+UT",
+            "title": "TOP 10 BEST Roofing in Sandy, UT - (2026 Guide) - Quality & Affordability",
             "isTarget": false
           },
           "leaders": [
             {
               "rank": 1,
               "domain": "m.yelp.com",
-              "url": "https://m.yelp.com/search?find_desc=Roofing+Companies&find_loc=Sandy%2C+UT",
-              "title": "TOP 10 BEST Roofing Companies in Sandy, UT - (2026 Guide)",
+              "url": "https://m.yelp.com/search?find_desc=Roofing&find_loc=Sandy%2C+UT",
+              "title": "TOP 10 BEST Roofing in Sandy, UT - (2026 Guide) - Quality & Affordability",
               "isTarget": false
             },
             {
               "rank": 2,
-              "domain": "westpeakroofing.com",
-              "url": "https://westpeakroofing.com/locations/sandy",
-              "title": "Roofing in Sandy, Utah",
+              "domain": "angi.com",
+              "url": "https://www.angi.com/companylist/us/ut/sandy/roofing.htm",
+              "title": "Top 10 Best Roofers in Sandy, UT",
               "isTarget": false
             },
             {
               "rank": 3,
-              "domain": "homeadvisor.com",
-              "url": "https://www.homeadvisor.com/c.Roofing.Sandy.UT.-12061.html",
-              "title": "Top-Rated Roofing Services Experts in Sandy, UT",
+              "domain": "xperienceroofing.com",
+              "url": "https://xperienceroofing.com/locations/sandy-ut",
+              "title": "Roofing in Sandy, UT — Roof Repair & Replacement",
               "isTarget": false
             }
           ]
@@ -3654,26 +3106,7 @@
         },
         "googleAiOverview": {
           "state": "present-without-frame-citation",
-          "rivalSources": [
-            {
-              "domain": "westpeakroofing.com",
-              "url": "https://westpeakroofing.com/locations/sandy",
-              "title": "Roofing in Sandy, Utah",
-              "isTarget": false
-            },
-            {
-              "domain": "m.yelp.com",
-              "url": "https://m.yelp.com/search?find_desc=Roofing+Companies&find_loc=Sandy%2C+UT",
-              "title": "TOP 10 BEST Roofing Companies in Sandy, UT - (2026 Guide) - Yelp",
-              "isTarget": false
-            },
-            {
-              "domain": "olympusroofing.com",
-              "url": "https://olympusroofing.com/top-roof-repair-contractors-sandy-ut/",
-              "title": "Top Roof Repair Contractors in Sandy, UT (2026) - Olympus Roofing",
-              "isTarget": false
-            }
-          ]
+          "rivalSources": []
         }
       }
     },
@@ -3694,31 +3127,31 @@
           "state": "target-outside-measured-depth",
           "top": {
             "rank": 1,
-            "domain": "todayshomeowner.com",
-            "url": "https://todayshomeowner.com/near-me/utah/draper/roofing/",
-            "title": "10 Best Roofers in Draper, UT",
+            "domain": "yelp.com",
+            "url": "https://www.yelp.com/search?cflt=roofing&find_loc=Draper%2C+UT+84020",
+            "title": "THE BEST 10 ROOFING NEAR DRAPER, UT 84020 - (2026 GUIDE)",
             "isTarget": false
           },
           "leaders": [
             {
               "rank": 1,
-              "domain": "todayshomeowner.com",
-              "url": "https://todayshomeowner.com/near-me/utah/draper/roofing/",
-              "title": "10 Best Roofers in Draper, UT",
+              "domain": "yelp.com",
+              "url": "https://www.yelp.com/search?cflt=roofing&find_loc=Draper%2C+UT+84020",
+              "title": "THE BEST 10 ROOFING NEAR DRAPER, UT 84020 - (2026 GUIDE)",
               "isTarget": false
             },
             {
               "rank": 2,
-              "domain": "cbuxtonexteriors.com",
-              "url": "https://www.cbuxtonexteriors.com/draper-utah-home-exterior-contractor/",
-              "title": "Draper, Utah Home Exterior Contractor",
+              "domain": "legacyroofingutah.com",
+              "url": "https://www.legacyroofingutah.com/draper",
+              "title": "Draper Roofer & Roofing Contractor",
               "isTarget": false
             },
             {
               "rank": 3,
-              "domain": "directorii.com",
-              "url": "https://directorii.com/us/ut/draper/stone-coated-steel/",
-              "title": "Best Stone coated steel Contractors in Draper, UT | Full Coverage up to $30K",
+              "domain": "shingleproroofing.com",
+              "url": "https://www.shingleproroofing.com/areas-we-serve/draper-ut-roofing/",
+              "title": "Roofing Company in Draper, Utah",
               "isTarget": false
             }
           ]
@@ -3787,41 +3220,41 @@
       "queryId": "draper-roof-repair",
       "keyword": "roof repair draper",
       "target": {
-        "organicRank": null,
-        "rankingUrl": null,
+        "organicRank": 25,
+        "rankingUrl": "https://www.framerestorationutah.com/locations/draper",
         "exactCidMapRank": null,
         "aiOverviewCited": false
       },
       "surfaces": {
         "organic": {
-          "state": "target-outside-measured-depth",
+          "state": "target-displaced",
           "top": {
             "rank": 1,
-            "domain": "modernize.com",
-            "url": "https://modernize.com/near-me?find=local-roofing-repair&location=Draper,UT",
-            "title": "Top Local Roofing Repair Pros In Draper, UT",
+            "domain": "yelp.com",
+            "url": "https://www.yelp.com/search?cflt=roofing&find_loc=Draper%2C+UT+84020",
+            "title": "THE BEST 10 ROOFING NEAR DRAPER, UT 84020 - (2026 GUIDE)",
             "isTarget": false
           },
           "leaders": [
             {
               "rank": 1,
-              "domain": "modernize.com",
-              "url": "https://modernize.com/near-me?find=local-roofing-repair&location=Draper,UT",
-              "title": "Top Local Roofing Repair Pros In Draper, UT",
+              "domain": "yelp.com",
+              "url": "https://www.yelp.com/search?cflt=roofing&find_loc=Draper%2C+UT+84020",
+              "title": "THE BEST 10 ROOFING NEAR DRAPER, UT 84020 - (2026 GUIDE)",
               "isTarget": false
             },
             {
               "rank": 2,
-              "domain": "utahroofing.com",
-              "url": "https://utahroofing.com/locations/draper/",
-              "title": "Roofing Draper, UT",
+              "domain": "masterroofingutah.com",
+              "url": "https://www.masterroofingutah.com/roofing-draper-ut/",
+              "title": "Expert Roofing Contractor in Draper, UT - Master Roofing",
               "isTarget": false
             },
             {
               "rank": 3,
-              "domain": "bbb.org",
-              "url": "https://www.bbb.org/us/ut/draper/category/roofing-contractors",
-              "title": "Roofing Contractors near Draper, UT",
+              "domain": "dryinside.com",
+              "url": "https://dryinside.com/locations/draper-ut/",
+              "title": "Roofing Draper UT | Roof Repair & Replacement | DryInside",
               "isTarget": false
             }
           ]
@@ -3856,30 +3289,17 @@
             },
             {
               "rank": 3,
-              "name": "Patriot Roofing & Construction",
-              "cid": "103033090419837437",
-              "domain": "prcroofingpro.com",
-              "url": "https://prcroofingpro.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp",
+              "name": "Legacy Roofing",
+              "cid": "2263621246550931916",
+              "domain": "legacyroofingutah.com",
+              "url": "https://legacyroofingutah.com/draper-utah-roofer/",
               "isTarget": false
             }
           ]
         },
         "googleAiOverview": {
-          "state": "present-without-frame-citation",
-          "rivalSources": [
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWY1ZGN6aGNqGAo",
-              "title": "Rocky Mountain Roofing UT, LLC",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWt0MXo3ZzBwGAo",
-              "title": "Pride Roofing & Contracting, LLC",
-              "isTarget": false
-            }
-          ]
+          "state": "not-present",
+          "rivalSources": []
         }
       }
     },
@@ -3890,150 +3310,41 @@
       "queryId": "draper-roof-replacement",
       "keyword": "roof replacement draper",
       "target": {
-        "organicRank": null,
-        "rankingUrl": null,
+        "organicRank": 20,
+        "rankingUrl": "https://www.framerestorationutah.com/locations/draper",
         "exactCidMapRank": null,
         "aiOverviewCited": false
       },
       "surfaces": {
         "organic": {
-          "state": "target-outside-measured-depth",
+          "state": "target-displaced",
           "top": {
             "rank": 1,
-            "domain": "modernize.com",
-            "url": "https://modernize.com/near-me?find=local-roofing-repair&location=Draper,UT",
-            "title": "Top Local Roofing Repair Pros In Draper, UT",
+            "domain": "yelp.com",
+            "url": "https://www.yelp.com/search?cflt=roofing&find_loc=Draper%2C+UT+84020",
+            "title": "THE BEST 10 ROOFING NEAR DRAPER, UT 84020 - (2026 GUIDE)",
             "isTarget": false
           },
           "leaders": [
             {
               "rank": 1,
-              "domain": "modernize.com",
-              "url": "https://modernize.com/near-me?find=local-roofing-repair&location=Draper,UT",
-              "title": "Top Local Roofing Repair Pros In Draper, UT",
+              "domain": "yelp.com",
+              "url": "https://www.yelp.com/search?cflt=roofing&find_loc=Draper%2C+UT+84020",
+              "title": "THE BEST 10 ROOFING NEAR DRAPER, UT 84020 - (2026 GUIDE)",
               "isTarget": false
             },
             {
               "rank": 2,
-              "domain": "todayshomeowner.com",
-              "url": "https://todayshomeowner.com/near-me/utah/draper/roofing/",
-              "title": "10 Best Roofers in Draper, UT",
+              "domain": "squaredash.com",
+              "url": "https://www.squaredash.com/cities/draper-ut/",
+              "title": "Roof Replacement in Draper, UT - SquareDash",
               "isTarget": false
             },
             {
               "rank": 3,
-              "domain": "signatureroofingut.com",
-              "url": "https://www.signatureroofingut.com/draper/",
-              "title": "Roof Repair & Replacement in Draper, UT | Signature Roofing",
-              "isTarget": false
-            }
-          ]
-        },
-        "maps": {
-          "state": "exact-cid-not-returned-in-pack",
-          "packPresent": true,
-          "top": {
-            "rank": 1,
-            "name": "Pride Roofing & Contracting, LLC",
-            "cid": "15206834657984643450",
-            "domain": "prideroofing.net",
-            "url": "https://prideroofing.net/?utm_source=google&utm_medium=local&utm_campaign=1&utm_content=primary",
-            "isTarget": false
-          },
-          "leaders": [
-            {
-              "rank": 1,
-              "name": "Pride Roofing & Contracting, LLC",
-              "cid": "15206834657984643450",
-              "domain": "prideroofing.net",
-              "url": "https://prideroofing.net/?utm_source=google&utm_medium=local&utm_campaign=1&utm_content=primary",
-              "isTarget": false
-            },
-            {
-              "rank": 2,
-              "name": "Rocky Mountain Roofing UT, LLC",
-              "cid": "11642763325802433097",
-              "domain": "rockymountainroofingut.net",
-              "url": "https://www.rockymountainroofingut.net/",
-              "isTarget": false
-            },
-            {
-              "rank": 3,
-              "name": "Patriot Roofing & Construction",
-              "cid": "103033090419837437",
-              "domain": "prcroofingpro.com",
-              "url": "https://prcroofingpro.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp",
-              "isTarget": false
-            }
-          ]
-        },
-        "googleAiOverview": {
-          "state": "present-without-frame-citation",
-          "rivalSources": [
-            {
-              "domain": "modernize.com",
-              "url": "https://modernize.com/near-me?find=local-roofing-repair&location=Draper,UT",
-              "title": "Top Local Roofing Repair Pros In Draper, UT - Modernize",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWt0MXo3ZzBwGAo",
-              "title": "Pride Roofing & Contracting, LLC",
-              "isTarget": false
-            },
-            {
-              "domain": "google.com",
-              "url": "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWY1ZGN6aGNqGAo",
-              "title": "Rocky Mountain Roofing UT, LLC",
-              "isTarget": false
-            }
-          ]
-        }
-      }
-    },
-    {
-      "cohort": "core-weekly",
-      "city": "Draper",
-      "panelId": "utah-draper-google-v1",
-      "queryId": "draper-roofer",
-      "keyword": "roofer draper",
-      "target": {
-        "organicRank": null,
-        "rankingUrl": null,
-        "exactCidMapRank": null,
-        "aiOverviewCited": false
-      },
-      "surfaces": {
-        "organic": {
-          "state": "target-outside-measured-depth",
-          "top": {
-            "rank": 1,
-            "domain": "draperroofers.com",
-            "url": "https://draperroofers.com/commercial-roof-installation-american-fork-ut",
-            "title": "Get Commercial Roof Installation in American Fork, UT",
-            "isTarget": false
-          },
-          "leaders": [
-            {
-              "rank": 1,
-              "domain": "draperroofers.com",
-              "url": "https://draperroofers.com/commercial-roof-installation-american-fork-ut",
-              "title": "Get Commercial Roof Installation in American Fork, UT",
-              "isTarget": false
-            },
-            {
-              "rank": 2,
-              "domain": "draperroofers.com",
-              "url": "https://draperroofers.com/commercial-roof-installation-midway-ut",
-              "title": "Commercial Roof Installation Services in Midway, UT - Draper Roofing",
-              "isTarget": false
-            },
-            {
-              "rank": 3,
-              "domain": "draperroofers.com",
-              "url": "https://draperroofers.com/commercial-roof-installation-tooele-ut",
-              "title": "Commercial Roof Installation Services in Tooele, UT - Draper Roofing",
+              "domain": "dryinside.com",
+              "url": "https://dryinside.com/locations/draper-ut/",
+              "title": "Roofing Draper UT | Roof Repair & Replacement | DryInside",
               "isTarget": false
             }
           ]
@@ -4078,6 +3389,96 @@
         },
         "googleAiOverview": {
           "state": "not-present",
+          "rivalSources": []
+        }
+      }
+    },
+    {
+      "cohort": "core-weekly",
+      "city": "Draper",
+      "panelId": "utah-draper-google-v1",
+      "queryId": "draper-roofer",
+      "keyword": "roofer draper",
+      "target": {
+        "organicRank": null,
+        "rankingUrl": null,
+        "exactCidMapRank": null,
+        "aiOverviewCited": false
+      },
+      "surfaces": {
+        "organic": {
+          "state": "target-outside-measured-depth",
+          "top": {
+            "rank": 1,
+            "domain": "yelp.com",
+            "url": "https://www.yelp.com/search?cflt=roofing&find_loc=Draper%2C+UT+84020",
+            "title": "THE BEST 10 ROOFING NEAR DRAPER, UT 84020 - (2026 GUIDE)",
+            "isTarget": false
+          },
+          "leaders": [
+            {
+              "rank": 1,
+              "domain": "yelp.com",
+              "url": "https://www.yelp.com/search?cflt=roofing&find_loc=Draper%2C+UT+84020",
+              "title": "THE BEST 10 ROOFING NEAR DRAPER, UT 84020 - (2026 GUIDE)",
+              "isTarget": false
+            },
+            {
+              "rank": 2,
+              "domain": "gaf.com",
+              "url": "https://www.gaf.com/en-us/roofing-contractors/residential/usa/ut/draper?srsltid=AY6E961AFit_jxTV-zrrsuuYlxDk-XT_yOaPnfHIfsbiZ94gosvDW1uc",
+              "title": "Best Roofers in Draper, UT | GAF Roofing Contractors",
+              "isTarget": false
+            },
+            {
+              "rank": 3,
+              "domain": "legacyroofingutah.com",
+              "url": "https://www.legacyroofingutah.com/draper",
+              "title": "Draper Roofer & Roofing Contractor",
+              "isTarget": false
+            }
+          ]
+        },
+        "maps": {
+          "state": "exact-cid-not-returned-in-pack",
+          "packPresent": true,
+          "top": {
+            "rank": 1,
+            "name": "Pride Roofing & Contracting, LLC",
+            "cid": "15206834657984643450",
+            "domain": "prideroofing.net",
+            "url": "https://prideroofing.net/?utm_source=google&utm_medium=local&utm_campaign=1&utm_content=primary",
+            "isTarget": false
+          },
+          "leaders": [
+            {
+              "rank": 1,
+              "name": "Pride Roofing & Contracting, LLC",
+              "cid": "15206834657984643450",
+              "domain": "prideroofing.net",
+              "url": "https://prideroofing.net/?utm_source=google&utm_medium=local&utm_campaign=1&utm_content=primary",
+              "isTarget": false
+            },
+            {
+              "rank": 2,
+              "name": "Rocky Mountain Roofing UT, LLC",
+              "cid": "11642763325802433097",
+              "domain": "rockymountainroofingut.net",
+              "url": "https://www.rockymountainroofingut.net/",
+              "isTarget": false
+            },
+            {
+              "rank": 3,
+              "name": "Patriot Roofing & Construction",
+              "cid": "103033090419837437",
+              "domain": "prcroofingpro.com",
+              "url": "https://prcroofingpro.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp",
+              "isTarget": false
+            }
+          ]
+        },
+        "googleAiOverview": {
+          "state": "present-without-frame-citation",
           "rivalSources": []
         }
       }
