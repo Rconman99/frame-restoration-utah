@@ -13,7 +13,7 @@
         "Holladay",
         "Herriman"
       ],
-      "activeSnapshotSha256": "abdbc2217f296f7eb2d08f7402afefb32426e349a02ab57bd41a69f633dc6813",
+      "activeSnapshotSha256": "5653d67ff09285890f9c6804a322e6648c3fc167d04e475a5e4d85d7361cfbcc",
       "diagnosisSnapshotSha256": "a1b7d5aa2acc3a5b663da345ba6eb7242e411661807ae1296f50854702b1a7eb",
       "behavior": "Ignore the stale split-URL disposition and keep affected URL-competition cities in the diagnosis lane; do not suppress, redirect, canonicalize, noindex, delete, or rewrite a route from stale evidence.",
       "requiredAction": "Refresh the bounded Holladay/Herriman split-URL diagnosis against the current GSC attribution snapshot."
@@ -88,7 +88,7 @@
     },
     "gscAttribution": {
       "file": "data/rank-tracker/SLV-GSC-URL-ATTRIBUTION-LATEST.json",
-      "sha256": "760bfa945a84b6e80890f0cef5fa6edc97c076bb2041115df0a36ea11fc0c877"
+      "sha256": "5c170a80809f23dedf09b4d1078ddc0e4a2ac2b907776797bf983643259a5fff"
     },
     "gscSplitUrlDiagnosis": {
       "file": "data/rank-tracker/SLV-GSC-SPLIT-URL-DIAGNOSIS-2026-08-12.json",
@@ -108,7 +108,7 @@
     },
     "expansionArchitecture": {
       "file": "data/rank-tracker/SLV-EXPANSION-ARCHITECTURE-2026-08-12.json",
-      "sha256": "f4b97f00bdd0f3a1add2b41adf6303abdc00d3206e91d5737a8a756374243830"
+      "sha256": "af0842f36211f1aff6e69f5195180fd132e931e060e4b7fab643ffc277c13339"
     },
     "corePriority": {
       "file": "data/rank-tracker/SLV-PRIORITY-2026-08-12.json",
@@ -691,7 +691,7 @@
         "intendedPageSelectedForEveryMeasuredRank": true,
         "gscState": "complete-request-with-unreturned-rows",
         "gscRequestedQueries": 4,
-        "gscReturnedQueries": 3,
+        "gscReturnedQueries": 2,
         "gscAlternateNormalizedUrls": [],
         "gscUrlDiagnosis": null,
         "serviceAreaStatus": "pending-current-profile-service-area-verification",
@@ -798,8 +798,7 @@
         "gscRequestedQueries": 4,
         "gscReturnedQueries": 4,
         "gscAlternateNormalizedUrls": [
-          "framerestorationutah.com/blog/holladay/roof-replacement-holladay-utah",
-          "framerestorationutah.com/locations/vineyard"
+          "framerestorationutah.com/blog/holladay/roof-replacement-holladay-utah"
         ],
         "gscUrlDiagnosis": null,
         "serviceAreaStatus": "pending-current-profile-service-area-verification",
