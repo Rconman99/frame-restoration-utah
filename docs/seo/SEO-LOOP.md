@@ -189,3 +189,20 @@ step, and Compliance Gate when the newest indexable page added under `blog/`,
 clone fails that check instead of skipping it. `blog-publish.py` also refuses
 to finish if the URL it just inserted is not in the sitemap.
 
+## Generative AI clicks (Utah, report only)
+
+Added as a draft. `scripts/gsc-ai-clicks.mjs` pulls this market's Search Console generative-AI performance with the same `GSC_SERVICE_ACCOUNT_JSON` secret and optional `GSC_SITE_URL` variable the SEO loop already uses. No new secret.
+
+Google's Search Analytics API accepts `scope: "generativeAi"` on `searchanalytics.query` (documented 2026-12-09). With `type: "web"` it returns clicks, impressions and CTR from generative AI features only. Data starts 2026-05-18. Average position and query breakdowns are not returned. If the property has no generative AI impressions in the window, the response has no rows; this script records `no_generative_ai_data` and leaves clicks null rather than writing zero.
+
+Output, committed with the rest of `data/seo/`:
+
+- `data/seo/gsc-ai/<YYYY-MM-DD>.json`
+- `data/seo/gsc-ai/latest.json`
+- `data/seo/gsc-ai/latest.md`
+
+The file stores the current 28-day window and the previous 28-day window so a later click-drop alert can compare them. This script does not evaluate alerts, and `scripts/seo-diff.mjs` is unchanged.
+
+Dry run (writes nothing): `node scripts/gsc-ai-clicks.mjs --dry-run`
+Offline fixture: `node scripts/gsc-ai-clicks.mjs --dry-run --fixture path.json`
+

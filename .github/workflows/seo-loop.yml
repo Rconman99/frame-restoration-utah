@@ -45,6 +45,8 @@ on:
       - 'scripts/evaluate-homepage-title-experiment.mjs'
       - 'scripts/lib/gsc.mjs'
       - 'scripts/lib/gsc.test.mjs'
+      - 'scripts/gsc-ai-clicks.mjs'
+      - 'scripts/gsc-ai-clicks.test.mjs'
       - 'scripts/lib/close-to-page-one.mjs'
       - 'scripts/lib/close-to-page-one.test.mjs'
       - 'scripts/close-to-page-one.mjs'
@@ -74,7 +76,7 @@ jobs:
         with:
           node-version: '22'
       - name: Unit tests
-        run: node --test scripts/seo-diff.test.mjs scripts/seo-crawl.test.mjs scripts/lib/gsc.test.mjs scripts/lib/close-to-page-one.test.mjs scripts/check-published-sitemap.test.mjs scripts/lib/slv-gsc-attribution.test.mjs scripts/seo-snapshot.test.mjs scripts/seo-growth-operations.test.mjs scripts/lib/slv-intervention-queue.test.mjs scripts/seo-experiment-review.test.mjs
+        run: node --test scripts/seo-diff.test.mjs scripts/seo-crawl.test.mjs scripts/lib/gsc.test.mjs scripts/gsc-ai-clicks.test.mjs scripts/lib/close-to-page-one.test.mjs scripts/check-published-sitemap.test.mjs scripts/lib/slv-gsc-attribution.test.mjs scripts/seo-snapshot.test.mjs scripts/seo-growth-operations.test.mjs scripts/lib/slv-intervention-queue.test.mjs scripts/seo-experiment-review.test.mjs
       - name: Verify retained homepage experiment decision
         run: node scripts/evaluate-homepage-title-experiment.mjs --check
 
@@ -98,6 +100,14 @@ jobs:
 
       - name: Diff + readout (regressions first)
         run: node scripts/seo-diff.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Generative AI Search Console pull (report only)
+        continue-on-error: true
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+        run: node scripts/gsc-ai-clicks.mjs
+
 
       - name: Refresh the 18-city exact-query URL attribution ledger
         run: |
