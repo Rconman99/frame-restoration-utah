@@ -130,7 +130,7 @@ for (const fact of numericEvidence) {
 }
 assert.match(
   html,
-  /"dateModified": "2026-07-25"/,
+  /"dateModified": "2027-01-01"/,
   "Structured data dateModified must reflect this review",
 );
 
