@@ -4,13 +4,14 @@
 // the free-text `address`, so the weekly city rollup could not place a web
 // lead in a city. `leads.city` already exists; `zip` and `city_source` ship in
 // migration 20261122230000 and may reach a market after this code does.
+// `idea_id` ships in migration 20261223200000 and is tolerated the same way.
 //
 // `leads.city` also sets the commission rate (GENERATED column: 5% for
 // Heber / Heber City / Midway, 10% elsewhere). Writing it at intake means the
 // rate follows what the homeowner typed until the owner corrects it in the
 // CRM. The value is stored as typed: no ZIP lookup and no spelling repair, so
 // nothing here guesses a city the customer did not give.
-export const PENDING_LEAD_COLUMNS = ["zip", "city_source"] as const;
+export const PENDING_LEAD_COLUMNS = ["zip", "city_source", "idea_id"] as const;
 
 // Same value Texas uses for a city the customer entered on the form. The
 // rollup treats any source other than `caller_locality` as a stated city.
@@ -65,7 +66,7 @@ export async function insertLeadRow<R extends { error: WriteError }>(
   console.warn(
     `[handle-lead] leads lacks ${
       pending.join(", ")
-    }; apply migration 20261122230000. Saved without them.`,
+    }; apply migrations 20261122230000 and 20261223200000. Saved without them.`,
   );
   const second = await insert(withoutPendingLeadColumns(row));
   return { ...second, retriedWithout: [...pending] };

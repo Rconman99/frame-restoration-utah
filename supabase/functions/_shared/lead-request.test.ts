@@ -150,6 +150,36 @@ Deno.test("honeypot detects bot-filled values but ignores the blank field", () =
   );
 });
 
+Deno.test("accepts idea_id without rejecting the lead when the value is invalid or oversized", async () => {
+  const valid = await parseLeadRequest(
+    new Request("https://example.test", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: "Test Homeowner",
+        phone: "435-555-0100",
+        utm_campaign: "gbp",
+        idea_id: "ut-2026q4-hail-inspection-01",
+      }),
+    }),
+  );
+  assertEquals(valid.payload.idea_id, "ut-2026q4-hail-inspection-01");
+  assertEquals(valid.payload.utm_campaign, "gbp");
+
+  const oversized = await parseLeadRequest(
+    new Request("https://example.test", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: "Test Homeowner",
+        phone: "435-555-0100",
+        idea_id: "x".repeat(200),
+      }),
+    }),
+  );
+  assertEquals(oversized.payload.idea_id, "x".repeat(200));
+});
+
 Deno.test("rejects oversized bodies, oversized fields, duplicate and unknown fields", async () => {
   await expectRequestError(
     new Request("https://example.test", {

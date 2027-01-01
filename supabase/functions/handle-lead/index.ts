@@ -96,6 +96,7 @@ import {
   parseLeadRequest,
   validateLeadContact,
 } from "../_shared/lead-request.ts";
+import { normalizeIdeaId } from "../_shared/idea-id.ts";
 
 const SUPABASE_URL = "https://hdcflshhomzildwqlmwh.supabase.co";
 const SUPABASE_SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
@@ -633,6 +634,9 @@ Deno.serve(async (req: Request) => {
     const utm_content = textField("utm_content", 500);
     const landing_page = textField("landing_page", 1000);
     const referrer = textField("referrer", 1000);
+    // Read the raw field without the 40-char store cap so a long value is
+    // dropped, not truncated into a different ID. Invalid → NULL.
+    const idea_id = normalizeIdeaId(textField("idea_id", 1000));
     const leadName = name;
     const firstName = first_name || (name ? name.split(" ")[0] : "");
     const leadService = service || issue || "Not specified";
@@ -747,6 +751,7 @@ Deno.serve(async (req: Request) => {
             utm_content: utm_content || null,
             landing_page: landing_page || null,
             referrer: referrer || null,
+            idea_id: idea_id,
             sms_consent: sms_consent === true || sms_consent === "true" ||
               sms_consent === "yes" || sms_consent === "on" ||
               sms_consent === "1" || sms_consent === 1,
