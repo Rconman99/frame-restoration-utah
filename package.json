@@ -22,6 +22,8 @@
     "audit:sitemap-images": "node scripts/sync-sitemap-images.mjs --check",
     "audit:sitemap-images:strict": "node scripts/sync-sitemap-images.mjs --check --strict",
     "sync:sitemap-images": "node scripts/sync-sitemap-images.mjs --write",
+    "audit:blog-integrity": "node scripts/check-blog-integrity.mjs",
+    "test:blog-integrity": "node scripts/check-blog-integrity.mjs --selftest && node --test scripts/blog-integrity.test.mjs",
     "test:sitemap-images": "node --test scripts/lib/sitemap-images.test.mjs",
     "audit:image-location": "node scripts/audit-image-location-metadata.mjs",
     "test:image-location": "node --test scripts/image-location-metadata.test.mjs",
